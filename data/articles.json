@@ -58,7 +58,8 @@
       { "label": "GINZA SIX 公式サイト", "url": "https://ginza6.tokyo/" },
       { "label": "PR TIMES プレスリリース", "url": "https://prtimes.jp/main/html/rd/p/000000055.000138594.html" },
       { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2043362/" },
-      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e372053/" }
+      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e372053/" },
+      { "label": "FASHIONSNAP 記事", "url": "https://www.fashionsnap.com/article/2026-11-27/ginza-six-xmas-2026/" }
     ],
     "event": {
       "venue": "GINZA SIX",
