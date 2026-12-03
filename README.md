@@ -35,6 +35,8 @@ pnpm harvest:auto        # 収集 → Claude Code で記事化 → 検証（要 
 - `/events/today/` 今日行けるイベント
 - `/events/this-weekend/` 今週末のイベント
 - `/events/upcoming/` これから始まるイベント
+- `/events/month/[YYYY-MM]/` 月別のイベント（その月に1日でも開催されるもの）
+- `/spots/`、`/spots/[spot]/` スポット（会場）別のイベント
 - `/areas/`、`/areas/[area]/` エリア別
 - `/tags/`、`/tags/[id]/` タグ別
 - `/search/` 記事検索（クライアントサイド、`noindex`）
@@ -48,6 +50,7 @@ pnpm harvest:auto        # 収集 → Claude Code で記事化 → 検証（要 
 - `data/articles.json`: 記事（イベント情報を含む）
 - `data/tags.json`: タグマスタ
 - `data/areas.json`: エリアマスタ（`ginza` / `yurakucho-hibiya` / `higashi-ginza` / `kyobashi`）
+- `data/spots.json`: スポット（会場）マスタ。`event.venue`（イベント以外の記事は `title`）に `match` のいずれかを含む記事が、そのスポットのページに載ります。記事が増えた会場は、ここに追加すると「（スポット名） イベント」向けのページが自動で作られます
 - `public/images/articles/`: 記事サムネイル
 
 記事の形式・執筆ルールは `.claude/skills/ginza-article-writer/SKILL.md`、情報源の一覧は同ディレクトリの `references/source-list.md` を参照してください。型定義は `lib/articles.ts` にあります。
@@ -78,6 +81,6 @@ scripts/      検証スクリプト
 ## 今後の拡張候補
 
 - 英語・中国語ページ（akiba の `en` / `zh` フィールド方式）
-- 会場（スポット）マスタと地図表示
+- スポットページへの地図表示
 - 記事収集の定期実行（GitHub Actions）
 - アクセス解析・広告の導入

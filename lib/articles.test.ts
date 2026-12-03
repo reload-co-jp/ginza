@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest"
 import {
   type ArticleEvent,
+  formatJaMonth,
   getAllArticles,
   getArticleBySlug,
   getEventBadge,
+  getEventMonths,
+  getEventsInMonth,
   getEventStatus,
+  getMonthRange,
   getOngoingEvents,
   getRelatedArticles,
   getSeoTitle,
@@ -84,5 +88,22 @@ describe("getRelatedArticles", () => {
     const related = getRelatedArticles(article)
     expect(related.length).toBeGreaterThan(0)
     expect(related.some((a) => a.slug === article.slug)).toBe(false)
+  })
+})
+
+describe("months", () => {
+  it("returns month range and label", () => {
+    expect(getMonthRange("2027-02")).toEqual({
+      start: "2027-02-01",
+      end: "2027-02-28",
+    })
+    expect(formatJaMonth("2026-12")).toBe("2026年12月")
+  })
+
+  it("lists months that have events, in order", () => {
+    const months = getEventMonths("2026-12-03")
+    expect(months).toEqual([...months].sort())
+    expect(months.every((m) => getEventsInMonth(m).length > 0)).toBe(true)
+    expect(months.at(-1)! <= "2027-06").toBe(true)
   })
 })
