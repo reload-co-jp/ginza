@@ -24,7 +24,8 @@
       { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2042533/" },
       { "label": "TOKYO FRONTLINE 記事", "url": "https://tokyofrontline.com/archives/124870" },
       { "label": "PR TIMES プレスリリース（点灯式）", "url": "https://prtimes.jp/main/html/rd/p/000000005.000171873.html" },
-      { "label": "PR TIMES プレスリリース（三井住友トラストクラブ）", "url": "https://prtimes.jp/main/html/rd/p/000000340.000030208.html" }
+      { "label": "PR TIMES プレスリリース（三井住友トラストクラブ）", "url": "https://prtimes.jp/main/html/rd/p/000000340.000030208.html" },
+      { "label": "GINZA OFFICIAL イベントページ", "url": "https://www.ginza.jp/event/36170" }
     ],
     "event": {
       "venue": "銀座通り・晴海通り沿道",
@@ -128,7 +129,8 @@
     "sources": [
       { "label": "公式サイト", "url": "https://www.gc-kabaneri-ten.com/" },
       { "label": "公式X", "url": "https://x.com/gc_kabaneri_ten" },
-      { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2081723/" }
+      { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2081723/" },
+      { "label": "コラボカフェ 記事", "url": "https://collabo-cafe.com/events/collabo/guilty-crown-kabaneri-gengaten-tenjikai-ginza-mirai-museum-2026/" }
     ],
     "event": {
       "venue": "ギンザミライミュージアム（松屋銀座 並木通り館）",
@@ -164,7 +166,8 @@
     "sources": [
       { "label": "アートアクアリウム 公式サイト", "url": "http://artaquarium.jp/" },
       { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2008216/" },
-      { "label": "PR TIMES プレスリリース", "url": "https://prtimes.jp/main/html/rd/p/000000294.000060756.html" }
+      { "label": "PR TIMES プレスリリース", "url": "https://prtimes.jp/main/html/rd/p/000000294.000060756.html" },
+      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e521282/" }
     ],
     "event": {
       "venue": "アートアクアリウム美術館 GINZA（銀座三越 新館8F）",
@@ -270,7 +273,8 @@
       { "label": "レッツエンジョイ東京 イベントページ（HIBIYA AREA ILLUMINATION）", "url": "https://www.enjoytokyo.jp/event/2087257/" },
       { "label": "レッツエンジョイ東京 イベントページ（PARK VIEW WINTER GARDEN）", "url": "https://www.enjoytokyo.jp/event/2087258/" },
       { "label": "ウォーカープラス イベントページ（HIBIYA AREA ILLUMINATION）", "url": "https://www.walkerplus.com/event/ar0313e618579/" },
-      { "label": "ウォーカープラス イベントページ（PARK VIEW WINTER GARDEN）", "url": "https://www.walkerplus.com/event/ar0313e618580/" }
+      { "label": "ウォーカープラス イベントページ（PARK VIEW WINTER GARDEN）", "url": "https://www.walkerplus.com/event/ar0313e618580/" },
+      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e372394/" }
     ],
     "event": {
       "venue": "東京ミッドタウン日比谷・日比谷仲通り",
@@ -306,7 +310,8 @@
       { "label": "公式サイト", "url": "https://expo.mappa.co.jp/infomation/20260619" },
       { "label": "ローソンチケット", "url": "https://l-tike.com/event/mevent/?mid=786144" },
       { "label": "公式X", "url": "https://x.com/MAPPAEXPO_15th" },
-      { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2075421/" }
+      { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2075421/" },
+      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e606987/" }
     ],
     "event": {
       "venue": "YURAKUCHO MUSEUM（東京国際フォーラム B1F）",
@@ -757,6 +762,14 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2091267/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e209947/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e624064/"
       }
     ],
     "event": {
@@ -948,6 +961,10 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2090193/"
+      },
+      {
+        "label": "レッツエンジョイ東京 イベントページ",
+        "url": "https://www.enjoytokyo.jp/event/2092119/"
       }
     ],
     "event": {
@@ -987,6 +1004,10 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/1445876/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e329828/"
       }
     ],
     "event": {
@@ -1031,6 +1052,10 @@
       {
         "label": "コラボカフェ 記事",
         "url": "https://collabo-cafe.com/events/collabo/meiji-milk-chocolate-100th-exhibition-tokyo-international-forum-2026/"
+      },
+      {
+        "label": "東京国際フォーラム イベントページ",
+        "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261223_1023"
       }
     ],
     "event": {
@@ -1143,7 +1168,9 @@
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001864.000018324.html"
     },
     "sources": [
-      { "label": "PR TIMES プレスリリース（株式会社ロフト）", "url": "https://prtimes.jp/main/html/rd/p/000001864.000018324.html" }
+      { "label": "PR TIMES プレスリリース（株式会社ロフト）", "url": "https://prtimes.jp/main/html/rd/p/000001864.000018324.html" },
+      { "label": "レッツエンジョイ東京 イベントページ", "url": "https://www.enjoytokyo.jp/event/2093169/" },
+      { "label": "ウォーカープラス イベントページ", "url": "https://www.walkerplus.com/event/ar0313e624905/" }
     ],
     "event": {
       "venue": "銀座ロフト（1階・4階・5階）",
@@ -1969,6 +1996,14 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2049006/"
+      },
+      {
+        "label": "レッツエンジョイ東京 イベントページ",
+        "url": "https://www.enjoytokyo.jp/event/2093152/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e624595/"
       }
     ],
     "event": {
@@ -3312,6 +3347,14 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2092377/"
+      },
+      {
+        "label": "レッツエンジョイ東京 イベントページ",
+        "url": "https://www.enjoytokyo.jp/event/2094751/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e623871/"
       }
     ],
     "event": {
@@ -3521,6 +3564,10 @@
       {
         "label": "いこーよニュース 記事",
         "url": "https://report.iko-yo.net/articles/35751"
+      },
+      {
+        "label": "レッツエンジョイ東京 イベントページ",
+        "url": "https://www.enjoytokyo.jp/event/1479044/"
       }
     ],
     "event": {
@@ -3704,6 +3751,10 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/717071/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e331434/"
       }
     ],
     "event": {
@@ -3747,6 +3798,10 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2008417/"
+      },
+      {
+        "label": "中央区観光協会 イベントページ",
+        "url": "https://www.chuo-kanko.or.jp/blogs/event/202611191011"
       }
     ],
     "event": {
@@ -4647,6 +4702,14 @@
       {
         "label": "レッツエンジョイ東京 イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2093146/"
+      },
+      {
+        "label": "東京国際フォーラム イベントページ",
+        "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261205Fr-H202612004"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e624891/"
       }
     ],
     "event": {
@@ -4661,5 +4724,638 @@
       "reservation": false
     },
     "id": 118
-  }
+  },
+    {
+      "title": "Ginza Sony Parkで80人のニットを展示販売「knit is a warm friend.」12月13日まで",
+      "seoTitle": "knit is a warm friend. 80人の編みものがたり Ginza Sony Park",
+      "slug": "knit-is-a-warm-friend-ginza-sony-park-2026",
+      "summary": "Ginza Sony Parkで、クリエイターら80人が大切にしてきた編みものをその物語とともに展示・販売するチャリティプログラム「knit is a warm friend. 80人の編みものがたり」が12月1日から13日まで開催。売上の一部は寄付される。入場無料。",
+      "content": "## 概要\n\nGinza Sony Parkで、チャリティプログラムの第2弾「knit is a warm friend. 80人の編みものがたり」が2026年12月1日（火）から12月13日（日）まで開かれている。人とモノのあいだにある物語を紹介しながら、編みものを展示・販売する冬の期間限定プログラム。\n\n## 内容\n\nセーターやマフラー、ニット帽、ブランケットなど、参加メンバーそれぞれが大切にしてきた編みものが、その物語とともに並ぶ。\n\n- 会場の編みものは実際に購入でき、売上の一部は寄付される\n- 参加メンバーはネイルアーティスト、建築家、スタイリスト、アーティスト、ショップオーナーなど80人\n- 誰かが大切にしてきた編みものを、次の誰かへつなぐという趣旨\n\n## 開催情報\n\n- **期間**: 2026年12月1日（火）〜12月13日（日）\n- **時間**: 11:00〜19:00\n- **会場**: Ginza Sony Park 3階・4階\n- **住所**: 東京都中央区銀座5-3-1\n- **料金**: 入場無料（展示品は購入可）\n\n## こんな人におすすめ\n\n- 一点ものの古着ニットや小物を探している人\n- モノにまつわる物語を読むのが好きな人\n- 買い物でチャリティに参加したい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        8,
+        11
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/knit-is-a-warm-friend-ginza-sony-park-2026.jpg",
+        "alt": "「knit is a warm friend. 80人の編みものがたり」のビジュアル",
+        "width": 1200,
+        "height": 630,
+        "sourceLabel": "Ginza Sony Park 公式サイト",
+        "sourceUrl": "https://www.ginzasonypark.com/activity/032/"
+      },
+      "sources": [
+        {
+          "label": "Ginza Sony Park 公式サイト",
+          "url": "https://www.ginzasonypark.com/activity/032/"
+        },
+        {
+          "label": "GINZA OFFICIAL 新着情報",
+          "url": "https://www.ginza.jp/shopnews/shopnews-ginza-sony-park/36356"
+        }
+      ],
+      "event": {
+        "venue": "Ginza Sony Park 3階・4階",
+        "address": "東京都中央区銀座5-3-1",
+        "latitude": 35.672276,
+        "longitude": 139.763245,
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-13",
+        "hours": "11:00〜19:00",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 119
+    },
+    {
+      "title": "銀座ロフトで「TENTIAL POP UP」12月27日まで、BAKUNEの限定色も",
+      "seoTitle": "TENTIAL POP UP 銀座ロフト 2026",
+      "slug": "tential-popup-ginza-loft-2026",
+      "summary": "銀座ロフト2階で、リカバリーウェア「BAKUNE」などを展開するTENTIALのポップアップが12月3日から27日まで開催。ロフトでは銀座ロフトだけで扱うBAKUNEベロアのボルドーや「BAKUNE ナイトインナー」など約70アイテムがそろう。",
+      "content": "## 概要\n\n銀座ロフトで、コンディショニングブランド「TENTIAL（テンシャル）」のポップアップが2026年12月3日（木）から12月27日（日）まで開かれる。着用による疲労回復を目的としたリカバリーウェア「BAKUNE（バクネ）」などを販売する。\n\n## 内容\n\nウェアから小物まで約70種類のアイテムを取りそろえる。\n\n- ロフトでは銀座ロフトのみで扱う「BAKUNE ベロア ロングスリーブ」のボルドーカラー\n- 同じく銀座ロフト限定の「BAKUNE ナイトインナー」\n- 会期中、TENTIALの商品を税込5,000円以上購入した人にプレゼントあり\n\n## 開催情報\n\n- **期間**: 2026年12月3日（木）〜12月27日（日）※最終日は19:00閉場\n- **会場**: 銀座ロフト 2階 美と健康雑貨売場 特設会場\n- **住所**: 東京都中央区銀座2-4-6 銀座ベルビア館\n- **料金**: 入場無料（商品は有料）\n\n## こんな人におすすめ\n\n- 寝るときのウェアを見直したい人\n- リカバリーウェアを試着して選びたい人\n- 年末のギフトを探している人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        8
+      ],
+      "areaId": "kyobashi",
+      "image": {
+        "src": "/images/articles/tential-popup-ginza-loft-2026.jpg",
+        "alt": "銀座ロフト「TENTIAL POP UP」の告知画像",
+        "width": 400,
+        "height": 400,
+        "sourceLabel": "PR TIMES（株式会社ロフト）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001871.000018324.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（株式会社ロフト）",
+          "url": "https://prtimes.jp/main/html/rd/p/000001871.000018324.html"
+        }
+      ],
+      "event": {
+        "venue": "銀座ロフト 2階 美と健康雑貨売場 特設会場",
+        "address": "東京都中央区銀座2-4-6 銀座ベルビア館",
+        "latitude": 35.673977,
+        "longitude": 139.766556,
+        "startDate": "2026-12-03",
+        "endDate": "2026-12-27",
+        "price": "入場無料（商品は有料）",
+        "reservation": false
+      },
+      "id": 120
+    },
+    {
+      "title": "「ごきげんぱんだ」のにしむらゆうじ展、銀座で2027年2月5日から",
+      "seoTitle": "にしむらゆうじのひみつ展 ギンザミライミュージアム 2027",
+      "slug": "nishimura-yuji-himitsu-ten-ginza-2027",
+      "summary": "「ごきげんぱんだ」「こねずみ」を生んだクリエイター・にしむらゆうじの展覧会「にしむらゆうじのひみつ展」が、2027年2月5日から28日まで銀座のギンザミライミュージアムで開催。作品300点以上を「過去・現在・未来」の切り口で紹介する。",
+      "content": "## 概要\n\nクリエイター・にしむらゆうじの展覧会「にしむらゆうじのひみつ展」が、2027年2月5日（金）から2月28日（日）まで、銀座のギンザミライミュージアムで開かれる。「ごきげんぱんだ」「こねずみ」などで知られる作者の作品を300点以上紹介する。\n\n## 内容\n\n「過去・現在・未来」を切り口に、独特の視点や言葉選びから生まれた作品を通して、創作のこだわりに迫る。\n\n- イラストなど300点以上を展示\n- にしむらゆうじ本人が作品やキャラクターへの思いを語る音声ガイド（600円）。会場の二次元コードを読み取り、手持ちのスマートフォンで聴ける\n\n## 開催情報\n\n- **期間**: 2027年2月5日（金）〜2月28日（日）\n- **時間**: 11:00〜20:00\n- **会場**: ギンザミライミュージアム\n- **住所**: 東京都中央区銀座2-3-6 銀座並木通りビル\n- **料金**: 一般・大学生1,800円、高校生1,400円、中学生1,200円、小学生1,000円（前売りは各200円引き）。未就学児は無料（18歳以上の保護者1名につき2名まで）\n- **チケット**: ローソンチケットで抽選受付（2026年12月3日12:00〜12月9日23:59）、一般前売券は2027年1月6日発売\n\n## こんな人におすすめ\n\n- 「ごきげんぱんだ」「こねずみ」のファン\n- キャラクターの生まれた背景を知りたい人\n- 子どもと一緒に楽しめる展覧会を探している人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        5,
+        21,
+        22
+      ],
+      "areaId": "kyobashi",
+      "image": {
+        "src": "/images/articles/nishimura-yuji-himitsu-ten-ginza-2027.jpg",
+        "alt": "「にしむらゆうじのひみつ展」のビジュアル",
+        "width": 1379,
+        "height": 918,
+        "sourceLabel": "ファッションプレス",
+        "sourceUrl": "https://www.fashion-press.net/news/154111"
+      },
+      "sources": [
+        {
+          "label": "ファッションプレス 記事",
+          "url": "https://www.fashion-press.net/news/154111"
+        }
+      ],
+      "event": {
+        "venue": "ギンザミライミュージアム",
+        "address": "東京都中央区銀座2-3-6 銀座並木通りビル",
+        "latitude": 35.674278,
+        "longitude": 139.766144,
+        "startDate": "2027-02-05",
+        "endDate": "2027-02-28",
+        "hours": "11:00〜20:00",
+        "price": "一般・大学生1,800円、高校生1,400円、中学生1,200円、小学生1,000円",
+        "reservation": false
+      },
+      "id": 121
+    },
+    {
+      "title": "銀座三越で予約なしで買えるクリスマスケーキ、約140種が12月23日から集結",
+      "seoTitle": "銀座三越 当日買えるクリスマスケーキ 2026",
+      "slug": "ginza-mitsukoshi-christmas-cake-2026",
+      "summary": "銀座三越は12月23日から25日まで、クリスマスケーキを含むすべてのケーキを新館7階催物会場で販売。15ブランド約140種類以上がそろい、予約なしで購入できる。日本橋 千疋屋総本店やフレデリック・カッセル、ルノートルなどが並ぶ。",
+      "content": "## 概要\n\n銀座三越が、2026年12月23日（水）から25日（金）までの3日間、クリスマスケーキを含むすべてのケーキを新館7階の催物会場に集めて販売する。15ブランド約140種類以上がそろい、予約がなくても購入できる。\n\n## 内容\n\n王道のショートケーキから遊び心のあるデザインケーキまで、一か所で見比べて選べる。価格は税込。\n\n- 日本橋 千疋屋総本店「クリスマス ストロベリースクエア ツイン」5,400円\n- アンテノール「ノエル・フルーツデコレーション」4,320円、「ノエル・フレーズショート」994円（1個）\n- フレデリック・カッセル「エトワール・ノワール」6,480円\n- ルノートル「ブシェット・スー・ラ・ネージュ」1,458円（1個）\n- ザ ヴィーガン マシュマロ「ホワイトモンブラン」1,899円、「ブッシュ・ド・ノエル」7,377円\n- 西洋菓子舗 不二家「苺のショートケーキ（13cm）」4,104円\n\n期間中は本館地下2階でのケーキ販売はない。商品は数量限定で、品切れになる場合がある。\n\n## 開催情報\n\n- **期間**: 2026年12月23日（水）〜12月25日（金）\n- **時間**: 各日10:00〜20:00\n- **会場**: 銀座三越 新館7階 催物会場\n- **住所**: 東京都中央区銀座4-6-16\n- **料金**: 入場無料（商品は有料）\n- **予約**: 不要\n\n## こんな人におすすめ\n\n- クリスマスケーキの予約をし忘れた人\n- 複数ブランドのケーキを見比べて選びたい人\n- 1人用のカットケーキを探している人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        3,
+        7,
+        12,
+        15
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/ginza-mitsukoshi-christmas-cake-2026.jpg",
+        "alt": "銀座三越の当日販売クリスマスケーキ",
+        "width": 920,
+        "height": 610,
+        "sourceLabel": "PR TIMES（三越伊勢丹ホールディングス）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000003142.000008372.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（三越伊勢丹ホールディングス）",
+          "url": "https://prtimes.jp/main/html/rd/p/000003142.000008372.html"
+        },
+        {
+          "label": "RBB TODAY 記事",
+          "url": "https://www.rbbtoday.com/article/2026/12/02/256774.html"
+        }
+      ],
+      "event": {
+        "venue": "銀座三越 新館7階 催物会場",
+        "address": "東京都中央区銀座4-6-16",
+        "latitude": 35.671577,
+        "longitude": 139.765594,
+        "startDate": "2026-12-23",
+        "endDate": "2026-12-25",
+        "hours": "10:00〜20:00",
+        "price": "入場無料（商品は有料）",
+        "reservation": false
+      },
+      "id": 122
+    },
+    {
+      "title": "JINS銀座店の地下ギャラリーでアーティスト展示、神谷遼展が1月29日まで",
+      "seoTitle": "JINS MAGNIFY PROJECT JINS銀座店 アートギャラリー",
+      "slug": "jins-magnify-project-ginza-2026",
+      "summary": "JINSがアーティスト支援の「JINS MAGNIFY PROJECT」を始動。JINS銀座店地下1階のアートギャラリーで、12月3日から2027年1月29日まで神谷遼、2月1日から3月26日まで日向悠の展示を順に開く。入場無料・予約不要。",
+      "content": "## 概要\n\nメガネブランドのJINSが、アーティストの創作を支える「JINS MAGNIFY PROJECT」を始めた。最初の舞台はJINS銀座店の地下1階アートギャラリーで、2026年12月3日（木）から2人のアーティストの展示を順に開催する。\n\n## 内容\n\n制作環境のサポートから展示・販売の場づくりまでを通じて、アーティスト自身の視点や表現を紹介するプロジェクト。\n\n- 神谷遼展（2026年12月3日〜2027年1月29日）: デジタル映像と人間の視覚のずれから生じる「視覚的なバグ」を探求。立つ位置や視点によって色や像が変わる作品で、「見る」という行為を問い直す\n- 日向悠展（2027年2月1日〜3月26日）: 自然や生き物との対話から生まれる、生命感にあふれた木彫作品\n\n## 開催情報\n\n- **期間**: 2026年12月3日（木）〜2027年1月29日（金）神谷遼／2027年2月1日（月）〜3月26日（金）日向悠\n- **時間**: 10:00〜21:00（JINS銀座店の営業時間）\n- **会場**: JINS銀座店 地下1階 アートギャラリー\n- **住所**: 東京都中央区銀座4-5-1\n- **料金**: 入場無料\n- **予約**: 不要\n\n## こんな人におすすめ\n\n- 買い物ついでに現代アートを見たい人\n- 視覚や知覚をテーマにした作品が好きな人\n- 木彫作品に興味がある人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        4,
+        11
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/jins-magnify-project-ginza-2026.jpg",
+        "alt": "「JINS MAGNIFY PROJECT」のビジュアル",
+        "width": 1732,
+        "height": 802,
+        "sourceLabel": "PR TIMES（ジンズホールディングス）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000406.000027384.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（ジンズホールディングス）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000406.000027384.html"
+        }
+      ],
+      "event": {
+        "venue": "JINS銀座店 地下1階 アートギャラリー",
+        "address": "東京都中央区銀座4-5-1",
+        "latitude": 35.672237,
+        "longitude": 139.765518,
+        "startDate": "2026-12-03",
+        "endDate": "2027-03-26",
+        "hours": "10:00〜21:00",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 123
+    },
+    {
+      "title": "4℃ 銀座本店で日比谷花壇とのホリデー企画、試着でお花のプレゼントも",
+      "seoTitle": "4℃ 銀座本店×日比谷花壇 Jewelry meets Flower 2026",
+      "slug": "yondoshi-ginza-hibiya-kadan-holiday-2026",
+      "summary": "ジュエリーブランド「4℃」の銀座本店で、日比谷花壇とのコラボ企画「4℃ 銀座本店×日比谷花壇 -Jewelry meets Flower-」が12月1日から27日まで開催。公式Instagramのフォローか店頭での試着で、白や淡いイエローの花がもらえる。",
+      "content": "## 概要\n\nジュエリーブランド「4℃」の銀座本店で、日比谷花壇とのコラボレーションによる店頭イベント「4℃ 銀座本店×日比谷花壇 -Jewelry meets Flower-」が2026年12月1日（火）から12月27日（日）まで開かれている。第4弾となるホリデーシーズン企画。\n\n## 内容\n\n- 期間中、4℃ 銀座本店の公式Instagramアカウントをフォロー、または店頭でジュエリーを試着した人に花をプレゼント\n- 花は雪を思わせるホワイトや、イルミネーションをイメージした淡いイエロー\n- ブライダル商品の試着も対象\n- 公式サイトから事前予約すると、来店時にスムーズに案内してもらえる\n\n## 開催情報\n\n- **期間**: 2026年12月1日（火）〜12月27日（日）\n- **時間**: 11:00〜20:00\n- **会場**: 4℃ 銀座本店\n- **住所**: 東京都中央区銀座2-6-4 竹中銀座ビルディング1F/2F\n- **料金**: 入店無料\n- **予約**: 不要（事前予約も可）\n\n## こんな人におすすめ\n\n- クリスマスのジュエリーギフトを選びたい人\n- 婚約・結婚指輪を探している人\n- 銀座のイルミネーション散策とあわせて立ち寄りたい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        3,
+        8
+      ],
+      "areaId": "kyobashi",
+      "image": {
+        "src": "/images/articles/yondoshi-ginza-hibiya-kadan-holiday-2026.jpg",
+        "alt": "4℃ 銀座本店×日比谷花壇のホリデー企画",
+        "width": 1440,
+        "height": 1080,
+        "sourceLabel": "PR TIMES（エフ・ディ・シィ・プロダクツ）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000494.000019046.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（エフ・ディ・シィ・プロダクツ）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000494.000019046.html"
+        }
+      ],
+      "event": {
+        "venue": "4℃ 銀座本店",
+        "address": "東京都中央区銀座2-6-4 竹中銀座ビルディング",
+        "latitude": 35.67371,
+        "longitude": 139.767456,
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-27",
+        "hours": "11:00〜20:00",
+        "price": "入店無料",
+        "reservation": false
+      },
+      "id": 124
+    },
+    {
+      "title": "漫画「青と碧」のコラボカフェ、有楽町マルイで12月4日から",
+      "seoTitle": "青と碧 コラボカフェ 洒落CAFE 有楽町マルイ",
+      "slug": "aotomidori-cafe-yurakucho-marui-2026",
+      "summary": "ろじの漫画「青と碧」のコラボカフェが、12月4日から13日まで有楽町マルイ8階の洒落CAFE théâtreで開催。キャラクターをイメージしたフード・ドリンクのほか、ツリーに飾れるオーナメント仕様のコースター特典や描き下ろしグッズが登場する。先着制の来店予約あり。",
+      "content": "## 概要\n\nBS朝日で実写ドラマが放送中の漫画「青と碧」（ろじ）のコラボカフェが、2026年12月4日（金）から12月13日（日）まで、有楽町マルイ8階の「洒落CAFE théâtre 有楽町マルイ店」で開かれる。全日程で先着制の来店予約を受け付ける。\n\n## 内容\n\nコラボメニューはフード3品・ドリンク3品。価格は税込。\n\n- 「碧の特製お子様カレーサンド」「青のわがままオムライス風パフェ」「青と碧のクリスマスサンド」各1,430円（フードピック付き）\n- 「碧の疾走メロンフロート」「青のパステルラムネソーダ」「『青と碧』ふたりのホットショコラ」各1,100円（ホットショコラはマグカップ付きSET 3,300円も）\n- コラボメニュー1品ごとに、ツリーやリースに飾れるオーナメント仕様のペーパーコースター（全6種）をランダムで1枚\n- 描き下ろしのアクリルコースター（全2種、770円）やアクリルアートボードなどのグッズも販売\n\n## 開催情報\n\n- **期間**: 2026年12月4日（金）〜12月13日（日）\n- **時間**: 11:00〜20:00（コラボメニューL.O. 19:00）\n- **会場**: 洒落CAFE théâtre 有楽町マルイ店（有楽町マルイ8階）\n- **住所**: 東京都千代田区有楽町2-7-1 有楽町マルイ8F\n- **料金**: 来店予約はデポジット1,100円（ドリンク1品と引き換え）\n- **予約**: 先着制の来店予約\n\n## こんな人におすすめ\n\n- 「青と碧」の原作やドラマのファン\n- クリスマス仕様のコラボ特典を集めたい人\n- 有楽町で買い物ついでにカフェに寄りたい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        6,
+        7,
+        17
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/aotomidori-cafe-yurakucho-marui-2026.jpg",
+        "alt": "「青と碧」コラボカフェのメインビジュアル",
+        "width": 1200,
+        "height": 600,
+        "sourceLabel": "コラボカフェ",
+        "sourceUrl": "https://collabo-cafe.com/events/collabo/aotomidori-cafe-share-cafe-yurakucho-2026/"
+      },
+      "sources": [
+        {
+          "label": "コラボカフェ 記事",
+          "url": "https://collabo-cafe.com/events/collabo/aotomidori-cafe-share-cafe-yurakucho-2026/"
+        }
+      ],
+      "event": {
+        "venue": "洒落CAFE théâtre 有楽町マルイ店（有楽町マルイ8階）",
+        "address": "東京都千代田区有楽町2-7-1",
+        "latitude": 35.674213,
+        "longitude": 139.763657,
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-13",
+        "hours": "11:00〜20:00",
+        "price": "来店予約デポジット1,100円",
+        "reservation": true
+      },
+      "id": 125
+    },
+    {
+      "title": "松井優征の原画展、有楽町マルイで2027年1月15日から 東京会場が決定",
+      "seoTitle": "松井優征 原画展 The Appeal of Human 有楽町マルイ",
+      "slug": "matsui-yusei-gengaten-yurakucho-marui-2027",
+      "summary": "「魔人探偵脳噛ネウロ」「暗殺教室」「逃げ上手の若君」の漫画家・松井優征の原画展「～The Appeal of Human～」東京会場が、2027年1月15日から24日まで有楽町マルイ8階で開催。詳細とチケット販売は12月4日18時に解禁。",
+      "content": "## 概要\n\n漫画家・松井優征の原画展「松井優征 原画展 ～The Appeal of Human～」の東京会場が、2027年1月15日（金）から1月24日（日）まで有楽町マルイ8階で開かれる。2026年9〜10月の大阪会場（なんばマルイ）に続く開催。\n\n## 内容\n\n- 対象作品は「魔人探偵脳噛ネウロ」「暗殺教室」「逃げ上手の若君」\n- 大阪会場では、「ネウロ」「暗殺教室」の直筆原画と「逃げ上手の若君」の複製原画をあわせて約300点を展示した\n- 東京会場の展示内容・入場料・グッズ、チケット販売は2026年12月4日（金）18時に特設サイトで発表される\n\n## 開催情報\n\n- **期間**: 2027年1月15日（金）〜1月24日（日）\n- **会場**: 有楽町マルイ 8階\n- **住所**: 東京都千代田区有楽町2-7-1\n- **料金**: 12月4日（金）18時に発表\n- **予約**: チケットは12月4日（金）18時から販売\n\n## こんな人におすすめ\n\n- 「暗殺教室」「逃げ上手の若君」などのファン\n- 漫画の直筆原画をじっくり見たい人\n- 大阪会場に行けなかった人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        5,
+        6,
+        17
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/matsui-yusei-gengaten-yurakucho-marui-2027.jpg",
+        "alt": "「松井優征 原画展」のビジュアル",
+        "width": 2000,
+        "height": 1050,
+        "sourceLabel": "コラボカフェ",
+        "sourceUrl": "https://collabo-cafe.com/events/collabo/matsui-yusei-gengaten-tokyo-2027/"
+      },
+      "sources": [
+        {
+          "label": "コラボカフェ 記事",
+          "url": "https://collabo-cafe.com/events/collabo/matsui-yusei-gengaten-tokyo-2027/"
+        }
+      ],
+      "event": {
+        "venue": "有楽町マルイ 8階",
+        "address": "東京都千代田区有楽町2-7-1",
+        "latitude": 35.674213,
+        "longitude": 139.763657,
+        "startDate": "2027-01-15",
+        "endDate": "2027-01-24",
+        "price": "12月4日に発表",
+        "reservation": true
+      },
+      "id": 126
+    },
+    {
+      "title": "「ときめきメモリアル」ポップアップ、有楽町マルイで12月10日から",
+      "seoTitle": "ときめきメモリアル POP UP SHOP 2026 Winter 有楽町マルイ",
+      "slug": "tokimeki-memorial-popup-yurakucho-marui-2026",
+      "summary": "KONAMIの恋愛シミュレーションゲーム「ときめきメモリアル」のポップアップ「POP UP SHOP 2026 Winter」が、12月10日から27日まで有楽町マルイ7階で開催。冬の装いのキャラクターを描いた新作グッズを販売し、2,000円購入ごとにブロマイド特典がある。",
+      "content": "## 概要\n\nKONAMIの恋愛シミュレーションゲーム「ときめきメモリアル」のポップアップショップ「ときめきメモリアル POP UP SHOP 2026 Winter」が、2026年12月10日（木）から12月27日（日）まで有楽町マルイ7階で開かれる。\n\n## 内容\n\n冬の装いをテーマにした新作グッズを販売する。価格は税込。\n\n- カンバッジ（ランダム、550円）、オーロラアクリルキューブ（ランダム、880円）。各グループの全種セットもあり\n- アクリルマスコット（各1,100円）、ダイカットステッカー（各550円）、A4クリアファイル（550円）\n- ブランケット（4,950円）、クリアポーチ（2,200円）、クリアボトル（1,540円）、アルミ名刺ケース（1,320円）、自己紹介カード（各1,100円）\n- 税込2,000円購入ごとに「ましかくブロマイド」を1枚プレゼント\n\n## 開催情報\n\n- **期間**: 2026年12月10日（木）〜12月27日（日）\n- **会場**: 有楽町マルイ 7階\n- **住所**: 東京都千代田区有楽町2-7-1\n- **料金**: 入場無料（商品は有料）\n\n## こんな人におすすめ\n\n- 「ときめきメモリアル」シリーズのファン\n- 冬限定のキャラクターグッズを集めたい人\n- 有楽町で年末の買い物をする人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        6,
+        8,
+        17
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/tokimeki-memorial-popup-yurakucho-marui-2026.webp",
+        "alt": "「ときめきメモリアル POP UP SHOP 2026 Winter」のビジュアル",
+        "width": 1060,
+        "height": 707,
+        "sourceLabel": "レッツエンジョイ東京",
+        "sourceUrl": "https://www.enjoytokyo.jp/event/2094757/"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（コンテンツシード、Game*Spark掲載）",
+          "url": "https://www.gamespark.jp/release/prtimes/20261118/329286.html"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2094757/"
+        }
+      ],
+      "event": {
+        "venue": "有楽町マルイ 7階",
+        "address": "東京都千代田区有楽町2-7-1",
+        "latitude": 35.674213,
+        "longitude": 139.763657,
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-27",
+        "price": "入場無料（商品は有料）",
+        "reservation": false
+      },
+      "id": 127
+    },
+    {
+      "title": "日比谷OKUROJIのクリスマス、巨大アドベントカレンダーが12月1日から",
+      "seoTitle": "日比谷OKUROJI Christmas 2026 アドベントカレンダー",
+      "slug": "hibiya-okuroji-christmas-2026",
+      "summary": "日比谷の高架下「日比谷OKUROJI」で「日比谷OKUROJI Christmas 2026」を開催。12月1日から毎日扉が開く巨大アドベントカレンダーのオブジェ、12月19日のゴスペルコンサート、18日からのストリートピアノ、各店の限定メニューなどがそろう。",
+      "content": "## 概要\n\nJR高架下の商業空間「日比谷OKUROJI」で、「日比谷OKUROJI Christmas 2026」が開かれている。装飾の点灯は2026年11月20日（金）18時から2027年2月28日（日）まで。12月はアドベントカレンダーやコンサートなどの企画が続く。\n\n## 内容\n\n- **アドベントカレンダーオブジェ**（12月1日〜25日）: 巨大なアドベントカレンダーの扉が毎日1つずつ開き、各店のこだわり商品とミニチュアの世界が少しずつ完成する。場所はTrattoria La Puglia前\n- **ゴスペル・クリスマスコンサート**（12月19日（土）19:00〜／20:00〜の2公演）: 出演はゴスペル・スパークル。場所は岐阜トーキョー前\n- **ストリートピアノ**（12月18日〜2027年1月11日、11:00〜22:00）: 誰でも自由に演奏できる\n- **J-CULTURE FEST特別展示**（12月15日〜2027年1月11日）: 東京国際フォーラム開館30周年にあわせ、詩楽劇『浮雲は天に濡れつつ～源氏物語より葵上～』出演者の等身大パネルなどを展示\n- 各店でクリスマス限定のディナーコースやスイーツ、ギフト向け商品を用意（提供期間は店舗により異なる）\n\n## 開催情報\n\n- **期間**: 2026年11月20日（金）〜2027年2月28日（日）（点灯期間）。アドベントカレンダーは12月1日〜25日\n- **会場**: 日比谷OKUROJI\n- **住所**: 東京都千代田区内幸町1-7-1\n- **料金**: 観覧無料（飲食・商品は有料）\n\n## こんな人におすすめ\n\n- 日比谷・有楽町でクリスマスの雰囲気を楽しみたい人\n- 毎日変わるアドベントカレンダーを見に通いたい人\n- 高架下の飲食店でクリスマスディナーを探している人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        3,
+        11,
+        16
+      ],
+      "areaId": "yurakucho-hibiya",
+      "sources": [
+        {
+          "label": "日比谷OKUROJI 公式サイト",
+          "url": "https://www.jrtk.jp/hibiya-okuroji/"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2043402/"
+        }
+      ],
+      "event": {
+        "venue": "日比谷OKUROJI",
+        "address": "東京都千代田区内幸町1-7-1",
+        "latitude": 35.66959,
+        "longitude": 139.758957,
+        "startDate": "2026-11-20",
+        "endDate": "2027-02-28",
+        "price": "観覧無料",
+        "reservation": false
+      },
+      "id": 128
+    },
+    {
+      "title": "帝国ホテルアーケードで「スイーツアート展2026」、砂糖の芸術作品22点",
+      "seoTitle": "帝国ホテルアーケード スイーツアート展2026",
+      "slug": "imperial-arcade-sweets-art-2026",
+      "summary": "帝国ホテル 東京の本館地下1階「帝国ホテルアーケード」で、砂糖などでつくるお菓子のアートコンペ「スイーツアート展2026」が12月1日から25日まで開催。一次審査を通過した22作品が並び、一般投票は12月8日まで。入場無料。",
+      "content": "## 概要\n\n帝国ホテル 東京の本館地下1階にある帝国ホテルアーケードで、「スイーツアート展2026」が2026年12月1日（火）から12月25日（金）まで開かれている。砂糖などを使った華やかなお菓子のアート作品が並ぶ、恒例のコンペティション。\n\n## 内容\n\n- 一次審査を通過した22作品をアーケード内に展示\n- 一般投票は12月1日〜8日。対象店舗で税込1,000円以上購入すると投票用紙がもらえる\n- 入賞作品は12月13日（日）に会場とホームページで発表\n- 同時開催で特別展示「帝国ホテル ピエスモンテの世界」\n- 期間中、対象店舗で税込1万円購入ごとに抽選応募券1枚（上限100枚）。賞品は帝国ホテル 東京のスイートルーム宿泊ペア券など計225本。当選番号は2027年1月22日に発表\n\n## 開催情報\n\n- **期間**: 2026年12月1日（火）〜12月25日（金）\n- **時間**: 月〜土10:00〜19:00、日・祝10:00〜17:00（一部店舗を除く）\n- **会場**: 帝国ホテルアーケード（帝国ホテル 東京 本館地下1階）\n- **住所**: 東京都千代田区内幸町1-1-1\n- **料金**: 入場無料\n- **予約**: 不要\n\n## こんな人におすすめ\n\n- 精巧なシュガーアートやピエスモンテを見てみたい人\n- 日比谷でクリスマスらしい展示を楽しみたい人\n- 帝国ホテルのアーケードを散策したい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        3,
+        4,
+        11,
+        16
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/imperial-arcade-sweets-art-2026.webp",
+        "alt": "スイーツアート展の受賞作品（2025年）",
+        "width": 1200,
+        "height": 800,
+        "sourceLabel": "レッツエンジョイ東京",
+        "sourceUrl": "https://www.enjoytokyo.jp/event/2044314/"
+      },
+      "sources": [
+        {
+          "label": "帝国ホテルアーケード 公式イベントページ",
+          "url": "https://www.imperial-arcade.co.jp/eventnews/detail/?cd=000148"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2044314/"
+        }
+      ],
+      "event": {
+        "venue": "帝国ホテルアーケード（帝国ホテル 東京 本館地下1階）",
+        "address": "東京都千代田区内幸町1-1-1",
+        "latitude": 35.671375,
+        "longitude": 139.758057,
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-25",
+        "hours": "月〜土10:00〜19:00、日・祝10:00〜17:00",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 129
+    },
+    {
+      "title": "東京ミッドタウン日比谷にプラントベースのドーナツ店、12月25日まで",
+      "seoTitle": "HOLLY JOLLY DONUTS by Vee Sweets 日比谷ステップ広場 2026",
+      "slug": "holly-jolly-donuts-vee-sweets-hibiya-2026",
+      "summary": "プラントベーススイーツの「Vee Sweets」による期間限定ドーナツショップ「HOLLY JOLLY DONUTS」が、東京ミッドタウン日比谷の日比谷ステップ広場（大階段上）に12月25日まで登場。小麦粉・乳製品・卵不使用で、新作グレーズドーナツ5種を販売する。",
+      "content": "## 概要\n\nプラントベーススイーツブランド「Vee Sweets」の期間限定ドーナツショップ「HOLLY JOLLY DONUTS by Vee Sweets」が、2026年11月27日（金）から12月25日（金）まで、東京ミッドタウン日比谷の日比谷ステップ広場（大階段上）で営業している。\n\n## 内容\n\n植物由来の素材を使い、小麦粉・乳製品・卵を使わないドーナツを提供する。価格は税込。\n\n- 新作グレーズドーナツ（ショコラ、抹茶、カシス、ストロベリー、レモン）各580円\n- プレーンドーナツ（メイプル、ココア）各480円\n- コーヒー、アールグレイティー（HOT/ICE）、抹茶ラテ（HOT）など各420円\n- 「HIBIYA Magic Time Illumination 2026」のイルミネーションとあわせて楽しめる\n\n## 開催情報\n\n- **期間**: 2026年11月27日（金）〜12月25日（金）\n- **時間**: 16:00〜20:30\n- **会場**: 東京ミッドタウン日比谷 日比谷ステップ広場（大階段上）\n- **住所**: 東京都千代田区有楽町1-1-2\n- **料金**: ドーナツ480円〜\n\n## こんな人におすすめ\n\n- 小麦・乳・卵のアレルギーがある人や、その家族\n- イルミネーション散策のお供にスイーツを探している人\n- プラントベースのスイーツを試してみたい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        3,
+        7,
+        16
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/holly-jolly-donuts-vee-sweets-hibiya-2026.webp",
+        "alt": "HOLLY JOLLY DONUTS by Vee Sweetsのドーナツ",
+        "width": 1200,
+        "height": 800,
+        "sourceLabel": "レッツエンジョイ東京",
+        "sourceUrl": "https://www.enjoytokyo.jp/event/2045198/"
+      },
+      "sources": [
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2045198/"
+        },
+        {
+          "label": "Holiday Travel 記事",
+          "url": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026"
+        }
+      ],
+      "event": {
+        "venue": "東京ミッドタウン日比谷 日比谷ステップ広場（大階段上）",
+        "address": "東京都千代田区有楽町1-1-2",
+        "latitude": 35.674088,
+        "longitude": 139.759552,
+        "startDate": "2026-11-27",
+        "endDate": "2026-12-25",
+        "hours": "16:00〜20:30",
+        "price": "ドーナツ480円〜",
+        "reservation": false
+      },
+      "id": 130
+    },
+    {
+      "title": "歌舞伎座「十二月大歌舞伎」25日まで、玉三郎・團十郎の『与話情浮名横櫛』",
+      "seoTitle": "十二月大歌舞伎 2026 歌舞伎座 演目",
+      "slug": "kabukiza-december-2026",
+      "summary": "歌舞伎座で「十二月大歌舞伎」が12月2日から25日まで三部制で上演中。第三部は坂東玉三郎のお富、市川團十郎の与三郎による『与話情浮名横櫛』。第二部の新作歌舞伎『忠僕元助』には中村梅雀が出演している。9日・17日は休演。",
+      "content": "## 概要\n\n東銀座の歌舞伎座で、「十二月大歌舞伎」が2026年12月2日（水）から12月25日（金）まで上演されている。第一部・第二部・第三部の三部制で、9日（水）・17日（木）は休演。\n\n## 内容\n\n- **第一部**（11:00〜）: 舞踊劇『お国山三 春霞歌舞伎草紙』（中村時蔵ほか）、長谷川伸作『刺青奇偶』（中村獅童、中村七之助ほか）\n- **第二部**（14:30〜）: 新作歌舞伎『赤穂義士外伝の内 忠僕元助』（尾上松緑ほか。中村梅雀が出演）、『身替座禅』（中村勘九郎、尾上松緑、市川團十郎ほか）\n- **第三部**（18:00〜）: 『与話情浮名横櫛』見染め・源氏店（与三郎＝市川團十郎、お富＝坂東玉三郎ほか）、『櫓のお七』（中村七之助）\n- 30歳以下は当日残席がある場合に全等級半額の「U30当日半額チケット」あり\n- 4階の幕見席は一演目から鑑賞でき、観劇前日正午から指定席を販売（当日窓口販売もあり）\n\n## 開催情報\n\n- **期間**: 2026年12月2日（水）〜12月25日（金）※9日（水）・17日（木）休演\n- **時間**: 第一部11:00〜、第二部14:30〜、第三部18:00〜\n- **会場**: 歌舞伎座\n- **住所**: 東京都中央区銀座4-12-15\n- **料金**: 特等席・1階桟敷席17,000円、1等席16,000円、2等A席13,000円、2等B席12,000円、2等C席8,000円、3階A席6,000円、3階B席4,500円\n- **予約**: チケットが必要\n\n## こんな人におすすめ\n\n- 玉三郎と團十郎の共演を見たい人\n- 討入りの季節に赤穂義士ものを楽しみたい人\n- 幕見席で気軽に歌舞伎を体験したい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1
+      ],
+      "areaId": "higashi-ginza",
+      "image": {
+        "src": "/images/articles/kabukiza-december-2026.jpg",
+        "alt": "歌舞伎座「十二月大歌舞伎」の公演チラシ",
+        "width": 1200,
+        "height": 1697,
+        "sourceLabel": "歌舞伎美人（松竹）",
+        "sourceUrl": "https://www.kabuki-bito.jp/theaters/kabukiza/play/987/"
+      },
+      "sources": [
+        {
+          "label": "歌舞伎美人 公演ページ",
+          "url": "https://www.kabuki-bito.jp/theaters/kabukiza/play/987/"
+        },
+        {
+          "label": "ぴあ 記事",
+          "url": "https://lp.p.pia.jp/article/news/499268/index.html"
+        },
+        {
+          "label": "サンケイスポーツ 記事",
+          "url": "https://www.sanspo.com/article/20261203-JGFNZEBAOJJYTPAPG7FCBGT2TQ/"
+        }
+      ],
+      "event": {
+        "venue": "歌舞伎座",
+        "address": "東京都中央区銀座4-12-15",
+        "latitude": 35.669304,
+        "longitude": 139.767654,
+        "startDate": "2026-12-02",
+        "endDate": "2026-12-25",
+        "hours": "第一部11:00〜、第二部14:30〜、第三部18:00〜",
+        "price": "4,500円〜17,000円",
+        "reservation": true
+      },
+      "id": 131
+    },
+    {
+      "title": "日比谷公園で「千代田区防災フェスタ2026」12月13日、パウ・パトロールも",
+      "seoTitle": "千代田区防災フェスタ2026 日比谷公園 12月13日",
+      "slug": "chiyoda-bousai-festa-2026",
+      "summary": "千代田区が12月13日、日比谷公園と日比谷図書文化館で「千代田区防災フェスタ2026」を開催。消防・警察・自衛隊など約50の出展者が集まり、はたらく車や防災ナゾときラリー、パウ・パトロールのステージやグリーティングなどを楽しめる。入場無料。",
+      "content": "## 概要\n\n千代田区が、子ども・子育て世代をはじめ多世代が楽しみながら防災を学べる参加型イベント「千代田区防災フェスタ2026」を、2026年12月13日（日）に日比谷公園と日比谷図書文化館で開く。2回目の開催で、入場無料。\n\n## 内容\n\n会場は「ステージ」「フード」「ブース」の3エリア。消防・警察・自衛隊、企業・団体など約50の出展者が集まり、「乗る・着る・解く・食べる」などの体験ができる。\n\n- 高さ約5.8mの「パウ・パトロール ビッグバルーン」が登場。ステージやグリーティング（当日抽選制）、ぬりえブースも\n- TOKYO MER「ERカー T01」が会場に来る\n- 新企画「防災ナゾときラリー」。冊子は日比谷門前・草地広場前園路のインフォメーションで配布し、クリアすると景品あり\n- キッチンカーも出店（飲食は有料）\n\n## 開催情報\n\n- **日程**: 2026年12月13日（日）※雨天決行・荒天中止\n- **時間**: 10:00〜15:00\n- **会場**: 日比谷公園（にれのき広場、芝庭広場、草地広場ほか）、日比谷図書文化館\n- **住所**: 東京都千代田区日比谷公園1-6\n- **料金**: 無料（一部コンテンツは事前抽選制・当日抽選制、飲食は有料）\n\n## こんな人におすすめ\n\n- 子どもと一緒に防災を学びたい家族\n- パウ・パトロールが好きな子ども\n- はたらく車を間近で見たい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        11,
+        16,
+        22
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/chiyoda-bousai-festa-2026.webp",
+        "alt": "千代田区防災フェスタの会場の様子",
+        "width": 640,
+        "height": 427,
+        "sourceLabel": "レッツエンジョイ東京",
+        "sourceUrl": "https://www.enjoytokyo.jp/event/2093978/"
+      },
+      "sources": [
+        {
+          "label": "千代田区防災フェスタ 公式サイト",
+          "url": "https://www.chiyoda-bosai.tokyo/"
+        },
+        {
+          "label": "PR TIMES プレスリリース（リセマム掲載）",
+          "url": "https://resemom.jp/release/prtimes/20261120/231554.html"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2093978/"
+        }
+      ],
+      "event": {
+        "venue": "日比谷公園（にれのき広場、芝庭広場、草地広場ほか）、日比谷図書文化館",
+        "address": "東京都千代田区日比谷公園1-6",
+        "latitude": 35.672764,
+        "longitude": 139.754089,
+        "startDate": "2026-12-13",
+        "endDate": "2026-12-13",
+        "hours": "10:00〜15:00",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 132
+    },
+    {
+      "title": "有楽町の「大江戸骨董市」12月は12日・20日、東京国際フォーラムで",
+      "seoTitle": "大江戸骨董市 東京国際フォーラム 2026年12月",
+      "slug": "oedo-antique-market-yurakucho-2026-12",
+      "summary": "日本最大級の屋外骨董市「大江戸骨董市」が、12月12日（土）と20日（日）に東京国際フォーラム地上広場で開かれる。和洋の骨董店が250店以上出店し、入場無料。雨天中止。",
+      "content": "## 概要\n\n有楽町駅前の東京国際フォーラム地上広場で、2026年12月12日（土）と12月20日（日）に「大江戸骨董市」が開催される。和洋の骨董店が250店以上参加する日本最大級の屋外骨董市で、入場は無料。\n\n## 内容\n\n器や家具、古道具などの和洋骨董が並ぶ屋外の市で、毎月2回開かれる。年末の贈り物や正月用の器探しにも使える。\n\n- 和洋骨董店が250店以上参加\n- 雨天中止。天候や他の催事の都合で終了が早まる場合あり\n- 開催の可否は、前日夕方から案内電話（03-6407-6011）で確認できる\n- 2027年1月は9日（土）・17日（日）に開催予定\n\n## 開催情報\n\n- **日程**: 2026年12月12日（土）、12月20日（日）\n- **時間**: 9:00〜16:00\n- **会場**: 東京国際フォーラム 地上広場\n- **住所**: 東京都千代田区丸の内3-5-1\n- **料金**: 入場無料\n- **予約**: 不要\n\n## こんな人におすすめ\n\n- 骨董やアンティーク、古道具が好きな人\n- 正月に使う器や飾りを探している人\n- 週末の朝に有楽町を散策したい人",
+      "publishedAt": "2026-12-03",
+      "tagIds": [
+        1,
+        8,
+        11,
+        17
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/oedo-antique-market-yurakucho-2026-11.jpg",
+        "alt": "東京国際フォーラム地上広場の大江戸骨董市",
+        "width": 1200,
+        "height": 900,
+        "sourceLabel": "大江戸骨董市 公式サイト",
+        "sourceUrl": "https://www.antique-market.jp/"
+      },
+      "sources": [
+        {
+          "label": "大江戸骨董市 公式サイト",
+          "url": "https://www.antique-market.jp/"
+        },
+        {
+          "label": "東京国際フォーラム イベントページ",
+          "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261212_1002"
+        }
+      ],
+      "event": {
+        "venue": "東京国際フォーラム 地上広場",
+        "address": "東京都千代田区丸の内3-5-1",
+        "latitude": 35.676849,
+        "longitude": 139.76387,
+        "startDate": "2026-12-12",
+        "endDate": "2026-12-20",
+        "hours": "9:00〜16:00（雨天中止）",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 133
+    }
 ]
