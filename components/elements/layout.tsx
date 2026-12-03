@@ -7,6 +7,7 @@ export const navItems = [
   { href: "/events/", label: "開催中" },
   { href: "/events/this-weekend/", label: "今週末" },
   { href: "/events/upcoming/", label: "これから" },
+  { href: "/spots/", label: "スポット" },
   { href: "/articles/", label: "新着記事" },
   { href: "/areas/", label: "エリア" },
   { href: "/search/", label: "検索" },

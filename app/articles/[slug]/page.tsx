@@ -23,6 +23,7 @@ import { formatDateRange, formatDotDate, getToday } from "@/lib/date"
 import { googleMapsUrl, PlaceMap } from "@/components/elements/place-map"
 import { jsonLdScript, toOffer, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
+import { getArticleSpot } from "@/lib/spots"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -40,12 +41,14 @@ export const generateMetadata = async ({
   const image = getArticleImage(article)
   const title = getSeoTitle(article)
   const url = `/articles/${slug}/`
+  const spot = getArticleSpot(article)
   return {
     title,
     description: article.summary,
     keywords: [
       "銀座",
       "銀座 イベント",
+      ...(spot ? [`${spot.name} イベント`] : []),
       ...getArticleTags(article).map((t) => t.name),
     ],
     alternates: { canonical: url },
@@ -87,6 +90,7 @@ const Page = async ({ params }: Props) => {
   const image = getArticleImage(article)
   const tags = getArticleTags(article)
   const area = getAreaById(article.areaId)
+  const spot = getArticleSpot(article)
   const related = getRelatedArticles(article)
   const sources = getArticleLinkSources(article)
   const event = article.event
@@ -153,6 +157,9 @@ const Page = async ({ params }: Props) => {
       <Breadcrumbs
         items={[
           ...(area ? [{ label: area.name, href: `/areas/${area.id}/` }] : []),
+          ...(spot
+            ? [{ label: `${spot.name}のイベント`, href: `/spots/${spot.id}/` }]
+            : []),
           { label: article.title },
         ]}
       />
@@ -225,7 +232,17 @@ const Page = async ({ params }: Props) => {
               </>
             )}
             <dt>会場</dt>
-            <dd>{event.venue}</dd>
+            <dd>
+              {event.venue}
+              {spot && (
+                <>
+                  <br />
+                  <Link href={`/spots/${spot.id}/`}>
+                    {spot.name}のイベントをもっと見る →
+                  </Link>
+                </>
+              )}
+            </dd>
             {event.address && (
               <>
                 <dt>住所</dt>

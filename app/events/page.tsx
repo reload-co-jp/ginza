@@ -2,28 +2,48 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
+import { MonthLinks, SpotLinks } from "@/components/elements/event-nav"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import {
+  formatJaMonth,
+  getAllAreas,
   getAllEvents,
   getEventStatus,
   getOngoingEvents,
   getUpcomingEvents,
+  getWeekendEvents,
 } from "@/lib/articles"
 import { getToday } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "銀座のイベント一覧（開催中・開催予定）",
-  description:
-    "銀座・有楽町・日比谷で開催中のイベントと、これから始まるイベントの一覧。展覧会、イルミネーション、催事、ポップアップなど。",
-  alternates: { canonical: "/events/" },
+// 「銀座 イベント」の検索向け。月名をタイトルに入れて鮮度を伝える（毎日再ビルド）
+export const generateMetadata = (): Metadata => {
+  const today = getToday()
+  const ongoing = getOngoingEvents(today).length
+  const upcoming = getUpcomingEvents(today, 365).length
+  const title = `銀座のイベント情報【${formatJaMonth(today.slice(0, 7))}】開催中・今週末・これからの一覧`
+  const description = `銀座・有楽町・日比谷で開催中のイベント${ongoing}件と、これから始まるイベント${upcoming}件をまとめて紹介。展覧会、イルミネーション、百貨店の催事、ポップアップ、マーケットなど。GINZA SIXや銀座三越などスポット別、月別にも探せます。`
+  return {
+    title,
+    description,
+    keywords: [
+      "銀座 イベント",
+      "銀座 イベント 今日",
+      "銀座 イベント 今週末",
+      "有楽町 イベント",
+      "日比谷 イベント",
+    ],
+    alternates: { canonical: "/events/" },
+    openGraph: { title, description, url: "/events/", siteName },
+  }
 }
 
 const Page = () => {
   const today = getToday()
   const ongoing = getOngoingEvents(today)
   const upcoming = getUpcomingEvents(today, 365)
+  const weekend = getWeekendEvents(today)
   const ended = getAllEvents().filter(
     (a) => getEventStatus(a.event, today) === "ended"
   )
@@ -35,7 +55,7 @@ const Page = () => {
     "@type": "CollectionPage",
     "@id": pageUrl,
     url: pageUrl,
-    name: "銀座のイベント一覧（開催中・開催予定）",
+    name: "銀座のイベント情報（開催中・開催予定）",
     inLanguage: "ja",
     dateModified: today,
     isPartOf: { "@type": "WebSite", name: siteName, url: absoluteUrl("/") },
@@ -59,10 +79,16 @@ const Page = () => {
       <Breadcrumbs items={[{ label: "イベント" }]} />
       <PageHeader
         eyebrow="Events"
-        title="銀座のイベント"
+        title="銀座のイベント情報"
         lead={
           <>
-            開催中のイベントは終了が近い順、これから始まるイベントは開始が近い順に並べています。
+            {formatJaMonth(today.slice(0, 7))}
+            {Number(today.slice(8))}
+            日時点、銀座・有楽町・日比谷で開催中のイベントは
+            <strong>{ongoing.length}件</strong>、今週末に開催されるイベントは
+            <strong>{weekend.length}件</strong>
+            です。開催中は終了が近い順、開催予定は開始が近い順に並べています。
+            <Link href="/events/today/">今日行けるイベント</Link>・
             <Link href="/events/this-weekend/">今週末のイベント</Link>
             もチェック。
           </>
@@ -82,6 +108,27 @@ const Page = () => {
           today={today}
           emptyMessage="開催予定のイベント記事はありません。"
         />
+      </Section>
+      <Section
+        eyebrow="Spots"
+        title="スポット別に探す"
+        more={<Link href="/spots/">スポット一覧 →</Link>}
+      >
+        <SpotLinks />
+      </Section>
+      <Section eyebrow="Monthly" title="月別に探す">
+        <MonthLinks today={today} />
+      </Section>
+      <Section eyebrow="Area" title="エリア別に探す">
+        <ul className="tag-cloud">
+          {getAllAreas().map((area) => (
+            <li key={area.id}>
+              <Link href={`/areas/${area.id}/`} className="tag-cloud__link">
+                {area.name}のイベント
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
       {ended.length > 0 && (
         <Section eyebrow="Archive" title="終了したイベント">

@@ -234,3 +234,49 @@ export const getArticleLinkSources = (article: Article) => {
     (s, i, all) => s.url == null || all.findIndex((c) => c.url === s.url) === i
   )
 }
+
+// ---- months ----
+
+/** YYYY-MM の月初と月末。 */
+export const getMonthRange = (month: string) => {
+  const [y, m] = month.split("-").map(Number)
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate()
+  return {
+    start: `${month}-01`,
+    end: `${month}-${String(last).padStart(2, "0")}`,
+  }
+}
+
+/** 2026-12 → 2026年12月 */
+export const formatJaMonth = (month: string) => {
+  const [y, m] = month.split("-").map(Number)
+  return `${y}年${m}月`
+}
+
+const nextMonth = (month: string) => {
+  const [y, m] = month.split("-").map(Number)
+  return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`
+}
+
+/** その月に1日でも開催されるイベント。開始が早い順。 */
+export const getEventsInMonth = (month: string): EventArticle[] => {
+  const { start, end } = getMonthRange(month)
+  return getEventsInRange(start, end).sort(byStartDateAsc)
+}
+
+/**
+ * 月別ページを作る月（YYYY-MM）。イベントの開始月から、
+ * 今月の `ahead` か月先までのうちイベントがある月。
+ */
+export const getEventMonths = (today: string, ahead = 6): string[] => {
+  const events = getAllEvents()
+  if (events.length === 0) return []
+  const first = events.map((a) => a.event.startDate.slice(0, 7)).sort()[0]
+  let limit = today.slice(0, 7)
+  for (let i = 0; i < ahead; i++) limit = nextMonth(limit)
+  const months: string[] = []
+  for (let m = first; m <= limit; m = nextMonth(m)) {
+    if (getEventsInMonth(m).length > 0) months.push(m)
+  }
+  return months
+}

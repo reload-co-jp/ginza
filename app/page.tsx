@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArticleGrid } from "@/components/elements/article-card"
+import { SpotLinks } from "@/components/elements/event-nav"
 import { Section } from "@/components/elements/page-header"
 import {
   getAllAreas,
@@ -86,7 +87,7 @@ const Page = () => {
 
       <Section
         eyebrow="Now on"
-        title="開催中のイベント"
+        title="銀座で開催中のイベント"
         more={<Link href="/events/">すべて見る →</Link>}
       >
         <ArticleGrid
@@ -127,6 +128,14 @@ const Page = () => {
         more={<Link href="/articles/">記事一覧 →</Link>}
       >
         <ArticleGrid articles={latest.slice(0, 6)} today={today} />
+      </Section>
+
+      <Section
+        eyebrow="Spots"
+        title="スポットからイベントを探す"
+        more={<Link href="/spots/">スポット一覧 →</Link>}
+      >
+        <SpotLinks limit={12} />
       </Section>
 
       <Section eyebrow="Area" title="エリアから探す">

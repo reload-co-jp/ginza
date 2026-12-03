@@ -1,0 +1,145 @@
+[
+  {
+    "id": "ginza-six",
+    "name": "GINZA SIX",
+    "aliases": ["ギンザシックス", "銀座シックス"],
+    "match": ["GINZA SIX"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座6-10-1",
+    "officialUrl": "https://ginza6.tokyo/",
+    "description": "銀座6丁目、中央通り沿いの大型商業施設。館内のアートや地下2階のポップアップスペース、銀座 蔦屋書店、屋上庭園などで期間限定のイベントが開かれます。"
+  },
+  {
+    "id": "ginza-mitsukoshi",
+    "name": "銀座三越",
+    "aliases": ["三越銀座店"],
+    "match": ["銀座三越"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-6-16",
+    "description": "銀座4丁目交差点に建つ百貨店。新館7階の催物会場や本館のGINZAステージで、物産展やクリスマスマーケットなどの催事が行われます。"
+  },
+  {
+    "id": "matsuya-ginza",
+    "name": "松屋銀座",
+    "aliases": ["松屋", "ギンザミライミュージアム"],
+    "match": ["松屋銀座", "ギンザミライミュージアム"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座3-6-1",
+    "officialUrl": "https://www.matsuyaginza.com/jp/ginza/",
+    "description": "銀座3丁目の百貨店。8階イベントスクエアの展覧会・催事に加え、並木通り館のギンザミライミュージアムでもアニメやゲームの展示が開かれます。"
+  },
+  {
+    "id": "tokyo-international-forum",
+    "name": "東京国際フォーラム",
+    "aliases": ["国際フォーラム"],
+    "match": ["東京国際フォーラム"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区丸の内3-5-1",
+    "officialUrl": "https://www.t-i-forum.co.jp/",
+    "description": "有楽町駅前のコンベンション施設。ホールでの展示会・コンサートのほか、地上広場ではマーケットや屋外イベントが開かれます。"
+  },
+  {
+    "id": "tokyo-midtown-hibiya",
+    "name": "東京ミッドタウン日比谷",
+    "aliases": ["ミッドタウン日比谷"],
+    "match": ["東京ミッドタウン日比谷"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-1-2",
+    "officialUrl": "https://www.hibiya.tokyo-midtown.com/jp/",
+    "description": "日比谷公園の向かいにある複合施設。日比谷ステップ広場や地下の日比谷アーケードで、季節のイルミネーションやマーケットが行われます。"
+  },
+  {
+    "id": "yurakucho-marui",
+    "name": "有楽町マルイ",
+    "aliases": ["マルイ有楽町"],
+    "match": ["有楽町マルイ"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-7-1",
+    "description": "有楽町駅前の商業施設。8階のイベントスペースを中心に、アニメ・マンガの原画展やポップアップストア、コラボカフェが続々と開かれます。"
+  },
+  {
+    "id": "ginza-sony-park",
+    "name": "Ginza Sony Park",
+    "aliases": ["銀座ソニーパーク", "ソニーパーク"],
+    "match": ["Ginza Sony Park"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-3-1",
+    "description": "数寄屋橋交差点の角にある、ソニーが運営する公園のような施設。展示や音楽イベントなどの企画が入れ替わりで行われます。"
+  },
+  {
+    "id": "hibiya-park",
+    "name": "日比谷公園",
+    "aliases": ["日比谷公園 にれのき広場"],
+    "match": ["日比谷公園"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区日比谷公園1-6",
+    "description": "皇居と銀座の間に広がる都立公園。にれのき広場や草地広場で、フードフェスや季節のマーケットなど大型の屋外イベントが開かれます。"
+  },
+  {
+    "id": "kabukiza",
+    "name": "歌舞伎座",
+    "aliases": ["銀座 歌舞伎座"],
+    "match": ["歌舞伎座"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座4-12-15",
+    "officialUrl": "https://www.kabuki-bito.jp/theaters/kabukiza/",
+    "description": "東銀座駅直結の歌舞伎専用劇場。毎月の公演に加え、周辺の東銀座エリアと連動した催しも行われます。"
+  },
+  {
+    "id": "lumine-yurakucho",
+    "name": "ルミネ有楽町",
+    "aliases": ["有楽町ルミネ"],
+    "match": ["ルミネ有楽町"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-5-1",
+    "officialUrl": "https://www.lumine.ne.jp/yurakucho/",
+    "description": "有楽町駅前の商業施設。1階の屋外スペース「ルミネパサージュ」などで、季節の装飾やポップアップイベントが行われます。"
+  },
+  {
+    "id": "tsukiji-outer-market",
+    "name": "築地場外市場",
+    "aliases": ["築地", "築地魚河岸"],
+    "match": ["築地場外市場", "築地魚河岸"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区築地4丁目",
+    "officialUrl": "https://www.tsukiji.or.jp/",
+    "description": "食の専門店や飲食店が集まる築地の商店街。築地魚河岸のイベントスペースや通り沿いで、食にまつわる催しが開かれます。"
+  },
+  {
+    "id": "kyobashi-edogrand",
+    "name": "京橋エドグラン",
+    "aliases": ["エドグラン"],
+    "match": ["京橋エドグラン"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋2-2-1",
+    "description": "京橋駅直結の複合施設。地下1階には中央区観光情報センターがあり、季節の展示や地域の催しが行われます。"
+  },
+  {
+    "id": "ginza-graphic-gallery",
+    "name": "ギンザ・グラフィック・ギャラリー（ggg）",
+    "aliases": ["ggg", "ギンザグラフィックギャラリー"],
+    "match": ["ギンザ・グラフィック・ギャラリー"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座7-7-2 DNP銀座ビル",
+    "description": "銀座7丁目にあるグラフィックデザイン専門のギャラリー。国内外のデザイナーの企画展を入場無料で開催しています。"
+  },
+  {
+    "id": "ginza-loft",
+    "name": "銀座ロフト",
+    "aliases": ["ロフト銀座"],
+    "match": ["銀座ロフト"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座2-4-6 銀座ベルビア館",
+    "description": "銀座2丁目の生活雑貨店。売場の特設会場で、コスメや文具のポップアップ、キャラクターグッズの期間限定ショップが開かれます。"
+  },
+  {
+    "id": "imperial-hotel-tokyo",
+    "name": "帝国ホテル 東京",
+    "aliases": ["帝国ホテル"],
+    "match": ["帝国ホテル"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区内幸町1-1-1",
+    "officialUrl": "https://www.imperialhotel.co.jp/tokyo/",
+    "description": "日比谷公園の向かいに建つホテル。クリスマスなど季節の企画や、地下の帝国ホテルアーケードでの催しがあります。"
+  }
+]

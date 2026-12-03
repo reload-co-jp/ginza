@@ -5,10 +5,14 @@ import {
   getArticleModifiedIso,
   getArticlesByAreaId,
   getArticlesByTagId,
+  getEventMonths,
+  getEventsInMonth,
   getLatestModifiedIso,
   getUsedTags,
 } from "@/lib/articles"
+import { getToday } from "@/lib/date"
 import { absoluteUrl } from "@/lib/site"
+import { getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
 
 export const dynamic = "force-static"
 
@@ -19,6 +23,7 @@ const staticPaths = [
   "/events/today/",
   "/events/this-weekend/",
   "/events/upcoming/",
+  "/spots/",
   "/areas/",
   "/tags/",
   "/about/",
@@ -47,6 +52,21 @@ const sitemap = (): MetadataRoute.Sitemap => {
       .map((area) => ({
         url: absoluteUrl(`/areas/${area.id}/`),
         lastModified: getLatestModifiedIso(getArticlesByAreaId(area.id)),
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      })),
+    ...getUsedSpots().map((spot) => ({
+      url: absoluteUrl(`/spots/${spot.id}/`),
+      lastModified: getLatestModifiedIso(getArticlesBySpotId(spot.id)),
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
+    // 終了した月は検索需要が薄いので、今月以降だけ載せる
+    ...getEventMonths(getToday())
+      .filter((month) => month >= getToday().slice(0, 7))
+      .map((month) => ({
+        url: absoluteUrl(`/events/month/${month}/`),
+        lastModified: getLatestModifiedIso(getEventsInMonth(month)),
         changeFrequency: "daily" as const,
         priority: 0.6,
       })),

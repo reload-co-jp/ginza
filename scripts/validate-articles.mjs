@@ -90,6 +90,24 @@ for (const a of articles) {
   }
 }
 
+// スポットマスタ（data/spots.json）
+const spotIds = new Set()
+for (const spot of read("data/spots.json")) {
+  const where = `spots.json ${spot.id ?? "(id なし)"}`
+  const err = (msg) => errors.push(`${where}: ${msg}`)
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(spot.id ?? ""))
+    err("id は英小文字・数字・ハイフンのみ")
+  if (spotIds.has(spot.id)) err("id が重複しています")
+  spotIds.add(spot.id)
+  if (!spot.name) err("name がありません")
+  if (!spot.description) err("description がありません")
+  if (!areaIds.has(spot.areaId)) err(`areaId "${spot.areaId}" が存在しません`)
+  if (!Array.isArray(spot.match) || spot.match.length === 0)
+    err("match に1つ以上の文字列が必要です")
+  if (spot.officialUrl && !/^https?:\/\//.test(spot.officialUrl))
+    err("officialUrl は http(s) の URL")
+}
+
 if (errors.length) {
   console.error(errors.join("\n"))
   console.error(`\n${errors.length} 件のエラー`)
