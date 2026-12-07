@@ -5,6 +5,7 @@ import {
   getAllArticles,
   getEventStatus,
 } from "./articles"
+import { distanceMeters, getNearbyStations, walkMinutes } from "./geo"
 
 /**
  * 会場（スポット）マスタ。記事は event.venue（イベント以外は title）に
@@ -20,7 +21,38 @@ export type Spot = {
   address?: string
   officialUrl?: string
   description: string
+  /** 施設の種類（劇場・ホール、美術館・ギャラリーなど）。 */
+  category: string
+  /** 見どころ・どんなイベントが開かれるか。 */
+  highlights?: string[]
+  latitude?: number
+  longitude?: number
+  /** 緯度経度から最寄り駅を出せない場合のアクセス（手書き）。 */
+  access?: string[]
 }
+
+/** category に対応する schema.org の型。 */
+const schemaTypes: Record<string, string> = {
+  百貨店: "DepartmentStore",
+  商業施設: "ShoppingCenter",
+  "美術館・ギャラリー": "ArtGallery",
+  "図書館・博物館": "Museum",
+  "劇場・ホール": "PerformingArtsTheater",
+  映画館: "MovieTheater",
+  "公園・庭園": "Park",
+  寺社: "PlaceOfWorship",
+  ホテル: "Hotel",
+  飲食店: "FoodEstablishment",
+  ショップ: "Store",
+  アンテナショップ: "Store",
+  "市場・商店街": "TouristAttraction",
+  屋外空間: "TouristAttraction",
+}
+
+export const getSpotSchemaType = (spot: Spot) =>
+  schemaTypes[spot.category] ?? "Place"
+
+export const spotCategories = Object.keys(schemaTypes)
 
 const spots = spotsData as Spot[]
 
@@ -86,6 +118,64 @@ export const getSameSpotArticles = (
     .filter((a) => a.slug !== article.slug)
     .sort(
       (a, b) => rank(a) - rank(b) || b.publishedAt.localeCompare(a.publishedAt)
+    )
+    .slice(0, limit)
+}
+
+const hasCoords = (x: {
+  latitude?: number
+  longitude?: number
+}): x is { latitude: number; longitude: number } =>
+  x.latitude != null && x.longitude != null
+
+/** スポットへのアクセス（最寄り駅と徒歩の目安）。 */
+export const getSpotAccess = (spot: Spot): string[] => {
+  if (spot.access?.length) return spot.access
+  if (!hasCoords(spot)) return []
+  return getNearbyStations(spot).map(
+    (s) => `${s.lines} ${s.name}から徒歩約${s.minutes}分`
+  )
+}
+
+/** 近くのスポット（距離の近い順）。 */
+export const getNearbySpots = (spot: Spot, limit = 6) => {
+  if (!hasCoords(spot)) return []
+  return spots
+    .filter(
+      (s): s is Spot & { latitude: number; longitude: number } =>
+        s.id !== spot.id && hasCoords(s)
+    )
+    .map((s) => ({ ...s, meters: distanceMeters(spot, s) }))
+    .sort((a, b) => a.meters - b.meters)
+    .slice(0, limit)
+    .map((s) => ({ ...s, minutes: walkMinutes(s.meters) }))
+}
+
+/** スポットの周辺（maxMeters 以内）で開催中・開催予定のイベント。スポット自身の記事は除く。 */
+export const getEventsNearSpot = (
+  spot: Spot,
+  today: string,
+  limit = 6,
+  maxMeters = 500
+): EventArticle[] => {
+  if (!hasCoords(spot)) return []
+  const own = new Set(getArticlesBySpotId(spot.id).map((a) => a.slug))
+  return getAllArticles()
+    .filter(isEvent)
+    .filter(
+      (a) =>
+        !own.has(a.slug) &&
+        hasCoords(a.event) &&
+        getEventStatus(a.event, today) !== "ended" &&
+        distanceMeters(spot, a.event) <= maxMeters
+    )
+    .sort(
+      (a, b) =>
+        distanceMeters(
+          spot,
+          a.event as { latitude: number; longitude: number }
+        ) -
+        distanceMeters(spot, b.event as { latitude: number; longitude: number })
     )
     .slice(0, limit)
 }

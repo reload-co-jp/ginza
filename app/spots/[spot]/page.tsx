@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
-import { SpotLinks } from "@/components/elements/event-nav"
+import { PlaceMap, googleMapsUrl } from "@/components/elements/place-map"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import { formatJaMonth, getAreaById, getArticleTags } from "@/lib/articles"
 import { getToday } from "@/lib/date"
@@ -11,10 +11,13 @@ import { jsonLdScript, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getAllSpots,
-  getUsedSpots,
   getArticlesBySpotId,
+  getEventsNearSpot,
+  getNearbySpots,
+  getSpotAccess,
   getSpotArticlesByStatus,
   getSpotById,
+  getSpotSchemaType,
 } from "@/lib/spots"
 
 type Props = { params: Promise<{ spot: string }> }
@@ -31,22 +34,31 @@ export const generateMetadata = async ({
   if (!spot) return {}
   const today = getToday()
   const { ongoing, upcoming } = getSpotArticlesByStatus(spot.id, today)
-  const title = `${spot.name}のイベント情報【${formatJaMonth(today.slice(0, 7))}】開催中・開催予定`
-  const description = `${spot.name}で開催中のイベント${ongoing.length}件、これから始まるイベント${upcoming.length}件を、期間・料金・予約の有無とあわせて紹介。${spot.description}`
+  const month = formatJaMonth(today.slice(0, 7))
+  const title =
+    ongoing.length + upcoming.length > 0
+      ? `${spot.name}のイベント情報【${month}】開催中・開催予定・アクセス`
+      : `${spot.name}のイベント情報・アクセス【${month}】`
+  const [nearest] = getSpotAccess(spot)
+  const description = [
+    ongoing.length + upcoming.length > 0
+      ? `${spot.name}（${spot.category}）で開催中のイベント${ongoing.length}件、これから始まるイベント${upcoming.length}件と、周辺のイベント・アクセスを紹介。`
+      : `${spot.name}（${spot.category}）のイベント情報と、周辺で開催中のイベント・アクセスを紹介。`,
+    spot.description,
+    nearest && `アクセス：${nearest}。`,
+  ]
+    .filter(Boolean)
+    .join("")
   const url = `/spots/${spot.id}/`
   return {
     title,
     description,
     keywords: [spot.name, ...(spot.aliases ?? [])].flatMap((name) => [
       `${name} イベント`,
-      `${name} 催事`,
+      `${name} アクセス`,
     ]),
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName, locale: "ja_JP" },
-    // 記事が1件もないスポットは薄いページになるため検索結果に出さない
-    ...(getArticlesBySpotId(spot.id).length === 0 && {
-      robots: { index: false, follow: true },
-    }),
   }
 }
 
@@ -59,6 +71,13 @@ const Page = async ({ params }: Props) => {
     spot.id,
     today
   )
+  const access = getSpotAccess(spot)
+  const nearbyEvents = getEventsNearSpot(spot, today)
+  const nearbySpots = getNearbySpots(spot)
+  const coords =
+    spot.latitude != null && spot.longitude != null
+      ? { latitude: spot.latitude, longitude: spot.longitude }
+      : undefined
   const pageUrl = absoluteUrl(`/spots/${spot.id}/`)
   // スポットの記事に付いたタグ（多い順）
   const tagCounts = new Map<
@@ -74,9 +93,6 @@ const Page = async ({ params }: Props) => {
   const spotTags = [...tagCounts.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, 12)
-  const hasNearby = getUsedSpots().some(
-    (s) => s.id !== spot.id && s.areaId === spot.areaId
-  )
   const listed = [...ongoing, ...upcoming]
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,14 +100,20 @@ const Page = async ({ params }: Props) => {
     "@id": pageUrl,
     url: pageUrl,
     name: `${spot.name}のイベント情報`,
+    description: spot.description,
     inLanguage: "ja",
     dateModified: today,
     isPartOf: { "@type": "WebSite", name: siteName, url: absoluteUrl("/") },
     about: {
-      "@type": "Place",
+      "@type": getSpotSchemaType(spot),
       name: spot.name,
+      description: spot.description,
       ...(spot.aliases?.length && { alternateName: spot.aliases }),
       ...(spot.address && { address: toPostalAddress(spot.address) }),
+      ...(coords && {
+        geo: { "@type": "GeoCoordinates", ...coords },
+        hasMap: googleMapsUrl(coords.latitude, coords.longitude),
+      }),
       ...(spot.officialUrl && { url: spot.officialUrl }),
     },
     mainEntity: {
@@ -116,11 +138,12 @@ const Page = async ({ params }: Props) => {
         items={[
           { label: "イベント", href: "/events/" },
           { label: "スポット別", href: "/spots/" },
+          ...(area ? [{ label: area.name, href: `/areas/${area.id}/` }] : []),
           { label: spot.name },
         ]}
       />
       <PageHeader
-        eyebrow="Spot"
+        eyebrow={`Spot · ${spot.category}`}
         title={`${spot.name}のイベント`}
         lead={
           <>
@@ -137,7 +160,7 @@ const Page = async ({ params }: Props) => {
           articles={ongoing}
           today={today}
           eagerCount={3}
-          emptyMessage={`現在${spot.name}で開催中のイベント記事はありません。`}
+          emptyMessage={`現在${spot.name}で開催中のイベント記事はありません。周辺のイベントは下の「${spot.name}周辺のイベント」をご覧ください。`}
         />
       </Section>
       <Section
@@ -157,8 +180,10 @@ const Page = async ({ params }: Props) => {
       )}
 
       <aside className="event-box" aria-label={`${spot.name}の基本情報`}>
-        <h2 className="event-box__title">{spot.name}の基本情報</h2>
+        <h2 className="event-box__title">{spot.name}の基本情報・アクセス</h2>
         <dl className="event-box__list">
+          <dt>種類</dt>
+          <dd>{spot.category}</dd>
           {spot.aliases && spot.aliases.length > 0 && (
             <>
               <dt>別名</dt>
@@ -187,6 +212,23 @@ const Page = async ({ params }: Props) => {
               </dd>
             </>
           )}
+          {access.length > 0 && (
+            <>
+              <dt>アクセス</dt>
+              <dd>
+                <ul className="spot-access">
+                  {access.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                {!spot.access && (
+                  <small>
+                    徒歩時間は直線距離から算出した目安です。出口によって異なります。
+                  </small>
+                )}
+              </dd>
+            </>
+          )}
           {spot.officialUrl && (
             <>
               <dt>公式サイト</dt>
@@ -202,7 +244,35 @@ const Page = async ({ params }: Props) => {
             </>
           )}
         </dl>
+        {coords && <PlaceMap {...coords} name={spot.name} />}
       </aside>
+
+      {spot.highlights && spot.highlights.length > 0 && (
+        <Section eyebrow="About" title={`${spot.name}の見どころ`}>
+          <ul>
+            {spot.highlights.map((text) => (
+              <li key={text}>{text}。</li>
+            ))}
+          </ul>
+          <p>
+            営業時間・休館日・イベントの詳細は変更される場合があります。お出かけ前に公式サイトをご確認ください。
+          </p>
+        </Section>
+      )}
+
+      {nearbyEvents.length > 0 && (
+        <Section
+          eyebrow="Nearby events"
+          title={`${spot.name}周辺のイベント`}
+          more={<Link href="/events/">イベント一覧 →</Link>}
+        >
+          <p>
+            {spot.name}
+            から徒歩圏内（約500m以内）で開催中・開催予定のイベントです。
+          </p>
+          <ArticleGrid articles={nearbyEvents} today={today} />
+        </Section>
+      )}
 
       {ended.length > 0 && (
         <Section eyebrow="Archive" title={`${spot.name}で終了したイベント`}>
@@ -212,22 +282,31 @@ const Page = async ({ params }: Props) => {
 
       <Section
         eyebrow="Nearby"
-        title={
-          area && hasNearby ? `${area.name}のほかのスポット` : "ほかのスポット"
-        }
+        title={`${spot.name}の近くのスポット`}
         more={<Link href="/spots/">スポット一覧 →</Link>}
       >
-        {hasNearby ? (
-          <SpotLinks excludeId={spot.id} areaId={spot.areaId} />
-        ) : (
-          <SpotLinks excludeId={spot.id} limit={12} />
+        {nearbySpots.length > 0 && (
+          <ul className="area-list">
+            {nearbySpots.map((s) => (
+              <li key={s.id}>
+                <Link href={`/spots/${s.id}/`} className="area-list__link">
+                  <span className="area-list__name">{s.name}のイベント</span>
+                  <span className="area-list__count">
+                    {s.category}・徒歩約{s.minutes}分
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
         <p>
           <Link href="/events/">銀座のイベント一覧</Link>・
+          <Link href="/events/today/">今日行けるイベント</Link>・
           <Link href="/events/this-weekend/">今週末のイベント</Link>
           もあわせてチェック。
         </p>
       </Section>
+
       {spotTags.length > 0 && (
         <Section eyebrow="Tags" title={`${spot.name}のイベントに関連するタグ`}>
           <ul className="tag-cloud">

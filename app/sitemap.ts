@@ -12,7 +12,7 @@ import {
 } from "@/lib/articles"
 import { getToday } from "@/lib/date"
 import { absoluteUrl } from "@/lib/site"
-import { getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
+import { getAllSpots, getArticlesBySpotId } from "@/lib/spots"
 
 export const dynamic = "force-static"
 
@@ -55,12 +55,15 @@ const sitemap = (): MetadataRoute.Sitemap => {
         changeFrequency: "daily" as const,
         priority: 0.6,
       })),
-    ...getUsedSpots().map((spot) => ({
-      url: absoluteUrl(`/spots/${spot.id}/`),
-      lastModified: getLatestModifiedIso(getArticlesBySpotId(spot.id)),
-      changeFrequency: "daily" as const,
-      priority: 0.7,
-    })),
+    ...getAllSpots().map((spot) => {
+      const list = getArticlesBySpotId(spot.id)
+      return {
+        url: absoluteUrl(`/spots/${spot.id}/`),
+        lastModified: getLatestModifiedIso(list),
+        changeFrequency: "daily" as const,
+        priority: list.length > 0 ? 0.7 : 0.5,
+      }
+    }),
     // 終了した月は検索需要が薄いので、今月以降だけ載せる
     ...getEventMonths(getToday())
       .filter((month) => month >= getToday().slice(0, 7))

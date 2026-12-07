@@ -970,3 +970,8 @@ h3 {
   list-style: none;
   padding: 0;
 }
+
+.spot-access {
+  margin: 0;
+  padding-left: 1.2em;
+}

@@ -4,10 +4,10 @@ import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import { getAllAreas, getEventStatus } from "@/lib/articles"
 import { getToday } from "@/lib/date"
-import { getAllSpots, getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
+import { getAllSpots, getArticlesBySpotId } from "@/lib/spots"
 
 export const metadata: Metadata = {
-  title: "スポット別 銀座のイベント情報",
+  title: "スポット別 銀座のイベント情報・アクセス",
   description:
     "GINZA SIX、銀座三越、松屋銀座、和光、東京国際フォーラム、東京ミッドタウン日比谷、有楽町マルイ、築地本願寺など、銀座・有楽町・日比谷の施設・会場ごとに開催中と開催予定のイベントをまとめています。",
   alternates: { canonical: "/spots/" },
@@ -15,14 +15,19 @@ export const metadata: Metadata = {
 
 const Page = () => {
   const today = getToday()
-  const spots = getUsedSpots().map((spot) => ({
-    ...spot,
-    active: getArticlesBySpotId(spot.id).filter(
-      (a) => a.event && getEventStatus(a.event, today) !== "ended"
-    ).length,
-  }))
-  // まだ記事がないスポット（個別ページは noindex）
-  const others = getAllSpots().filter((s) => !spots.some((u) => u.id === s.id))
+  // 開催中・開催予定の多い順、次に記事数の多い順
+  const spots = getAllSpots()
+    .map((spot) => {
+      const list = getArticlesBySpotId(spot.id)
+      return {
+        ...spot,
+        count: list.length,
+        active: list.filter(
+          (a) => a.event && getEventStatus(a.event, today) !== "ended"
+        ).length,
+      }
+    })
+    .sort((a, b) => b.active - a.active || b.count - a.count)
   return (
     <div id="content">
       <Breadcrumbs
@@ -34,7 +39,7 @@ const Page = () => {
       <PageHeader
         eyebrow="Spots"
         title="スポット別 銀座のイベント"
-        lead="百貨店・商業施設・ホール・公園など、会場ごとに開催中と開催予定のイベントをまとめています。"
+        lead={`百貨店・商業施設・美術館・劇場・公園など、銀座・有楽町・日比谷・築地・京橋の${spots.length}スポットについて、開催中と開催予定のイベント、アクセスをまとめています。`}
       />
       {getAllAreas().map((area) => {
         const list = spots.filter((s) => s.areaId === area.id)
@@ -49,7 +54,7 @@ const Page = () => {
                       {spot.name}のイベント
                     </span>
                     <span className="area-list__count">
-                      開催中・予定 {spot.active}件
+                      {spot.category}・開催中・予定 {spot.active}件
                     </span>
                     <span className="area-list__desc">{spot.description}</span>
                   </Link>
@@ -59,22 +64,6 @@ const Page = () => {
           </Section>
         )
       })}
-      {others.length > 0 && (
-        <Section eyebrow="More spots" title="そのほかの銀座周辺スポット">
-          <p>
-            美術館・劇場・ホールなど、イベント記事を掲載したときに一覧へ加わるスポットです。
-          </p>
-          <ul className="tag-cloud">
-            {others.map((spot) => (
-              <li key={spot.id}>
-                <Link href={`/spots/${spot.id}/`} className="tag-cloud__link">
-                  {spot.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
     </div>
   )
 }
