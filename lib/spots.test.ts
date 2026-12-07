@@ -4,9 +4,13 @@ import {
   getAllSpots,
   getArticleSpot,
   getArticlesBySpotId,
+  getEventsNearSpot,
+  getNearbySpots,
   getSameSpotArticles,
+  getSpotAccess,
   getSpotArticlesByStatus,
   getUsedSpots,
+  spotCategories,
 } from "./spots"
 
 describe("spots", () => {
@@ -51,5 +55,30 @@ describe("spots", () => {
       (a) => a.event != null && a.event.endDate < "2026-12-03"
     )
     expect(ended).toEqual([...ended].sort())
+  })
+})
+
+describe("spot details", () => {
+  it("knows every spot's category and location", () => {
+    for (const spot of getAllSpots()) {
+      expect(spotCategories).toContain(spot.category)
+      expect(getSpotAccess(spot).length).toBeGreaterThan(0)
+    }
+  })
+
+  it("lists nearby spots by distance", () => {
+    const spot = getAllSpots().find((s) => s.id === "ginza-mitsukoshi")!
+    const nearby = getNearbySpots(spot, 5)
+    expect(nearby).toHaveLength(5)
+    expect(nearby.map((s) => s.id)).not.toContain(spot.id)
+    const meters = nearby.map((s) => s.meters)
+    expect(meters).toEqual([...meters].sort((a, b) => a - b))
+  })
+
+  it("lists active events near a spot, excluding its own", () => {
+    const spot = getAllSpots().find((s) => s.id === "ginza-mitsukoshi")!
+    const own = getArticlesBySpotId(spot.id).map((a) => a.slug)
+    for (const a of getEventsNearSpot(spot, "2026-12-07"))
+      expect(own).not.toContain(a.slug)
   })
 })

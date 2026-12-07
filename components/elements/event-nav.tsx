@@ -1,18 +1,30 @@
 import Link from "next/link"
 import { formatJaMonth, getEventMonths } from "@/lib/articles"
-import { getUsedSpots } from "@/lib/spots"
+import { getAllSpots, getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
 
 /** スポット別イベントページへのリンク一覧。 */
 export const SpotLinks = ({
   limit,
   excludeId,
   areaId,
+  includeEmpty = false,
 }: {
   limit?: number
   excludeId?: string
   areaId?: string
+  /** 記事のないスポットも含める（記事数の多い順のあとに並ぶ） */
+  includeEmpty?: boolean
 }) => {
-  const spots = getUsedSpots()
+  const used = getUsedSpots()
+  const all = includeEmpty
+    ? [
+        ...used,
+        ...getAllSpots()
+          .filter((s) => !used.some((u) => u.id === s.id))
+          .map((s) => ({ ...s, count: getArticlesBySpotId(s.id).length })),
+      ]
+    : used
+  const spots = all
     .filter((s) => s.id !== excludeId && (!areaId || s.areaId === areaId))
     .slice(0, limit)
   if (spots.length === 0) return null

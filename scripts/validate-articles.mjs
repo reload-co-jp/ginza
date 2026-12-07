@@ -90,7 +90,23 @@ for (const a of articles) {
   }
 }
 
-// スポットマスタ（data/spots.json）
+// スポットマスタ（data/spots.json）。category は lib/spots.ts の schemaTypes と合わせる
+const spotCategories = [
+  "百貨店",
+  "商業施設",
+  "美術館・ギャラリー",
+  "図書館・博物館",
+  "劇場・ホール",
+  "映画館",
+  "公園・庭園",
+  "寺社",
+  "ホテル",
+  "飲食店",
+  "ショップ",
+  "アンテナショップ",
+  "市場・商店街",
+  "屋外空間",
+]
 const spotIds = new Set()
 for (const spot of read("data/spots.json")) {
   const where = `spots.json ${spot.id ?? "(id なし)"}`
@@ -106,6 +122,22 @@ for (const spot of read("data/spots.json")) {
     err("match に1つ以上の文字列が必要です")
   if (spot.officialUrl && !/^https?:\/\//.test(spot.officialUrl))
     err("officialUrl は http(s) の URL")
+  if (!spotCategories.includes(spot.category))
+    err(`category は ${spotCategories.join("・")} のいずれか`)
+  if (spot.highlights && !Array.isArray(spot.highlights))
+    err("highlights は文字列の配列")
+  if ((spot.latitude == null) !== (spot.longitude == null))
+    err("latitude と longitude は両方そろえる")
+  if (
+    spot.latitude != null &&
+    !(
+      Math.abs(spot.latitude - 35.67) < 0.05 &&
+      Math.abs(spot.longitude - 139.765) < 0.05
+    )
+  )
+    err("緯度経度が銀座周辺から外れています")
+  if (spot.latitude == null && !spot.access?.length)
+    err("緯度経度がない場合は access を書く")
 }
 
 if (errors.length) {

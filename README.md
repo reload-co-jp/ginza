@@ -50,7 +50,7 @@ pnpm harvest:auto        # 収集 → Claude Code で記事化 → 検証（要 
 - `data/articles.json`: 記事（イベント情報を含む）
 - `data/tags.json`: タグマスタ
 - `data/areas.json`: エリアマスタ（`ginza` / `yurakucho-hibiya` / `higashi-ginza` / `kyobashi`）
-- `data/spots.json`: スポット（会場）マスタ。`event.venue`（イベント以外の記事は `title`）に `match` のいずれかを含む記事が、そのスポットのページに載ります。記事が増えた会場は、ここに追加すると「（スポット名） イベント」向けのページが自動で作られます
+- `data/spots.json`: スポット（会場）マスタ。`event.venue`（イベント以外の記事は `title`）に `match` のいずれかを含む記事が、そのスポットのページに載ります。記事が増えた会場は、ここに追加すると「（スポット名） イベント」向けのページが自動で作られます。`category`（種類）は必須、`highlights`（見どころ）・`officialUrl` は任意。緯度経度は `node scripts/geocode-spots.mjs` で住所から付与し、最寄り駅と徒歩の目安・近くのスポット・周辺のイベントの表示に使います（緯度経度がない場合は `access` を手書き）
 - `public/images/articles/`: 記事サムネイル
 
 記事の形式・執筆ルールは `.claude/skills/ginza-article-writer/SKILL.md`、情報源の一覧は同ディレクトリの `references/source-list.md` を参照してください。型定義は `lib/articles.ts` にあります。

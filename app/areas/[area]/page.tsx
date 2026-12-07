@@ -7,7 +7,7 @@ import { SpotLinks } from "@/components/elements/event-nav"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import { getAllAreas, getAreaById, getArticlesByAreaId } from "@/lib/articles"
 import { getToday } from "@/lib/date"
-import { getUsedSpots } from "@/lib/spots"
+import { getAllSpots } from "@/lib/spots"
 
 type Props = { params: Promise<{ area: string }> }
 
@@ -31,7 +31,7 @@ export const generateMetadata = async ({
 const Page = async ({ params }: Props) => {
   const area = getAreaById((await params).area)
   if (!area) notFound()
-  const hasSpots = getUsedSpots().some((s) => s.areaId === area.id)
+  const hasSpots = getAllSpots().some((s) => s.areaId === area.id)
   return (
     <div id="content">
       <Breadcrumbs
@@ -54,7 +54,7 @@ const Page = async ({ params }: Props) => {
           title={`${area.name}のスポット別イベント`}
           more={<Link href="/spots/">スポット一覧 →</Link>}
         >
-          <SpotLinks areaId={area.id} />
+          <SpotLinks areaId={area.id} includeEmpty />
         </Section>
       )}
       <Section eyebrow="Areas" title="ほかのエリア">
