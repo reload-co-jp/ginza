@@ -9,7 +9,7 @@ import { getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
 export const metadata: Metadata = {
   title: "スポット別 銀座のイベント情報",
   description:
-    "GINZA SIX、銀座三越、松屋銀座、東京国際フォーラム、東京ミッドタウン日比谷、有楽町マルイなど、銀座・有楽町・日比谷の施設・会場ごとに開催中と開催予定のイベントをまとめています。",
+    "GINZA SIX、銀座三越、松屋銀座、和光、東京国際フォーラム、東京ミッドタウン日比谷、有楽町マルイ、築地本願寺など、銀座・有楽町・日比谷の施設・会場ごとに開催中と開催予定のイベントをまとめています。",
   alternates: { canonical: "/spots/" },
 }
 

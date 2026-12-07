@@ -5,6 +5,7 @@ import { marked } from "marked"
 import { InArticleAd } from "@/components/elements/ad"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
+import { Section } from "@/components/elements/page-header"
 import {
   getAllArticles,
   getAreaById,
@@ -23,7 +24,7 @@ import { formatDateRange, formatDotDate, getToday } from "@/lib/date"
 import { googleMapsUrl, PlaceMap } from "@/components/elements/place-map"
 import { jsonLdScript, toOffer, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
-import { getArticleSpot } from "@/lib/spots"
+import { getArticleSpot, getSameSpotArticles } from "@/lib/spots"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -91,7 +92,10 @@ const Page = async ({ params }: Props) => {
   const tags = getArticleTags(article)
   const area = getAreaById(article.areaId)
   const spot = getArticleSpot(article)
-  const related = getRelatedArticles(article)
+  const sameSpot = getSameSpotArticles(article, today)
+  const related = getRelatedArticles(article, 6 + sameSpot.length)
+    .filter((a) => !sameSpot.some((b) => b.slug === a.slug))
+    .slice(0, 6)
   const sources = getArticleLinkSources(article)
   const event = article.event
   const publishedIso = getArticlePublishedIso(article)
@@ -309,6 +313,18 @@ const Page = async ({ params }: Props) => {
             </li>
           ))}
         </ul>
+      )}
+
+      {spot && sameSpot.length > 0 && (
+        <Section
+          eyebrow="Same spot"
+          title={`${spot.name}のほかのイベント・ニュース`}
+          more={
+            <Link href={`/spots/${spot.id}/`}>{spot.name}のイベント一覧 →</Link>
+          }
+        >
+          <ArticleGrid articles={sameSpot} today={today} />
+        </Section>
       )}
 
       {related.length > 0 && (

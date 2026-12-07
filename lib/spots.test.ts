@@ -4,6 +4,7 @@ import {
   getAllSpots,
   getArticleSpot,
   getArticlesBySpotId,
+  getSameSpotArticles,
   getSpotArticlesByStatus,
   getUsedSpots,
 } from "./spots"
@@ -39,5 +40,16 @@ describe("spots", () => {
     const counts = getUsedSpots().map((s) => s.count)
     expect(counts.every((c) => c > 0)).toBe(true)
     expect(counts).toEqual([...counts].sort((a, b) => b - a))
+  })
+
+  it("lists other articles of the same spot, active first", () => {
+    const article = getArticlesBySpotId("ginza-six")[0]
+    const list = getSameSpotArticles(article, "2026-12-03", 100)
+    expect(list).not.toContainEqual(article)
+    expect(list.every((a) => getArticleSpot(a)?.id === "ginza-six")).toBe(true)
+    const ended = list.map(
+      (a) => a.event != null && a.event.endDate < "2026-12-03"
+    )
+    expect(ended).toEqual([...ended].sort())
   })
 })

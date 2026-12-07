@@ -71,3 +71,21 @@ export const getUsedSpots = (): (Spot & { count: number })[] =>
     .map((spot) => ({ ...spot, count: getArticlesBySpotId(spot.id).length }))
     .filter((spot) => spot.count > 0)
     .sort((a, b) => b.count - a.count)
+
+/** 同じスポットのほかの記事。開催中・開催予定を先に、新しい順。 */
+export const getSameSpotArticles = (
+  article: Article,
+  today: string,
+  limit = 6
+): Article[] => {
+  const spot = getArticleSpot(article)
+  if (!spot) return []
+  const rank = (a: Article) =>
+    a.event && getEventStatus(a.event, today) === "ended" ? 1 : 0
+  return getArticlesBySpotId(spot.id)
+    .filter((a) => a.slug !== article.slug)
+    .sort(
+      (a, b) => rank(a) - rank(b) || b.publishedAt.localeCompare(a.publishedAt)
+    )
+    .slice(0, limit)
+}
