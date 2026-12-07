@@ -141,5 +141,96 @@
     "address": "東京都千代田区内幸町1-1-1",
     "officialUrl": "https://www.imperialhotel.co.jp/tokyo/",
     "description": "日比谷公園の向かいに建つホテル。クリスマスなど季節の企画や、地下の帝国ホテルアーケードでの催しがあります。"
+  },
+  {
+    "id": "wako",
+    "name": "和光本店",
+    "aliases": ["銀座 和光", "和光"],
+    "match": ["和光本店"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-5-11",
+    "officialUrl": "https://www.wako.co.jp/",
+    "description": "銀座4丁目交差点の時計塔で知られる老舗の専門店。地階の「アーツアンドカルチャー」や館内のホールで、絵画・工芸の展覧会が開かれます。"
+  },
+  {
+    "id": "hakuhinkan",
+    "name": "博品館",
+    "aliases": ["博品館TOY PARK", "博品館劇場"],
+    "match": ["博品館"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-8-11",
+    "description": "銀座8丁目、中央通り沿いのおもちゃ専門店「博品館TOY PARK銀座本店」と、同じビルにある「博品館劇場」。キャラクターのイベントやミュージカル・演劇の公演が行われます。"
+  },
+  {
+    "id": "maison-kose-ginza",
+    "name": "Maison KOSÉ 銀座",
+    "aliases": ["メゾンコーセー銀座", "メゾン コーセー 銀座"],
+    "match": ["Maison KOSÉ 銀座"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座7-10-1",
+    "description": "銀座7丁目にあるコーセーの体験型ショップ。ブランドのポップアップや季節限定のイベントが開かれます。"
+  },
+  {
+    "id": "fancl-ginza-square",
+    "name": "ファンケル 銀座スクエア",
+    "aliases": ["FANCL 銀座スクエア", "ファンケル銀座"],
+    "match": ["ファンケル 銀座スクエア"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-8-16",
+    "description": "銀座5丁目、中央通り沿いにあるファンケルの旗艦店。10階の屋上庭園「ファンケル スカイガーデン」や9階のレストランで、季節の企画やアフタヌーンティーが楽しめます。"
+  },
+  {
+    "id": "the-niigata",
+    "name": "銀座・新潟情報館 THE NIIGATA",
+    "aliases": ["THE NIIGATA", "新潟 アンテナショップ 銀座"],
+    "match": ["THE NIIGATA"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-6-7",
+    "description": "銀座5丁目にある新潟県のアンテナショップ。物販・飲食に加え、3階のイベントスペースで新潟の旅や食をテーマにしたトークイベントや催しが開かれます。"
+  },
+  {
+    "id": "hiroshima-tau",
+    "name": "ひろしまブランドショップTAU",
+    "aliases": ["TAU", "広島 アンテナショップ 銀座"],
+    "match": ["ひろしまブランドショップTAU"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-6-10",
+    "description": "銀座1丁目にある広島県のアンテナショップ。県産品の販売に加え、ワインや工芸品などをテーマにしたフェアが開かれます。"
+  },
+  {
+    "id": "heralbony-laboratory-ginza",
+    "name": "HERALBONY LABORATORY GINZA",
+    "aliases": ["ヘラルボニー 銀座"],
+    "match": ["HERALBONY LABORATORY GINZA"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座2-5-16",
+    "description": "銀座一丁目エリアにあるヘラルボニーの拠点。ギャラリーで契約作家の原画展やライブペインティングが行われます。"
+  },
+  {
+    "id": "muji-ginza",
+    "name": "無印良品 銀座",
+    "aliases": ["ATELIER MUJI GINZA", "MUJI HOTEL GINZA"],
+    "match": ["無印良品 銀座", "ATELIER MUJI GINZA", "MUJI HOTEL GINZA"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座3-3-5",
+    "description": "銀座3丁目、並木通り沿いにある無印良品の旗艦店。6階のギャラリー「ATELIER MUJI GINZA」の企画展や、MUJI HOTEL GINZAのレストランでの期間限定企画があります。"
+  },
+  {
+    "id": "kk-line",
+    "name": "KK線（旧東京高速道路）",
+    "aliases": ["KK線", "Tokyo Sky Corridor", "東京高速道路"],
+    "match": ["KK線"],
+    "areaId": "ginza",
+    "description": "銀座の街の上を通る旧東京高速道路。歩行者空間への再生に向けて、アートイベントやデザインフェスティバルの会場として公開されています。"
+  },
+  {
+    "id": "tsukiji-hongwanji",
+    "name": "築地本願寺",
+    "aliases": ["本願寺 築地"],
+    "match": ["築地本願寺"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区築地3-15-1",
+    "officialUrl": "https://tsukijihongwanji.jp/",
+    "description": "築地にある浄土真宗本願寺派の寺院。インド風の本堂ではパイプオルガンのコンサートなど、誰でも参加できる催しが開かれます。"
   }
 ]

@@ -5,12 +5,13 @@ import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { SpotLinks } from "@/components/elements/event-nav"
 import { PageHeader, Section } from "@/components/elements/page-header"
-import { formatJaMonth, getAreaById } from "@/lib/articles"
+import { formatJaMonth, getAreaById, getArticleTags } from "@/lib/articles"
 import { getToday } from "@/lib/date"
 import { jsonLdScript, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getAllSpots,
+  getUsedSpots,
   getArticlesBySpotId,
   getSpotArticlesByStatus,
   getSpotById,
@@ -59,6 +60,23 @@ const Page = async ({ params }: Props) => {
     today
   )
   const pageUrl = absoluteUrl(`/spots/${spot.id}/`)
+  // スポットの記事に付いたタグ（多い順）
+  const tagCounts = new Map<
+    number,
+    { id: number; name: string; count: number }
+  >()
+  for (const article of getArticlesBySpotId(spot.id))
+    for (const tag of getArticleTags(article)) {
+      const entry = tagCounts.get(tag.id) ?? { ...tag, count: 0 }
+      entry.count++
+      tagCounts.set(tag.id, entry)
+    }
+  const spotTags = [...tagCounts.values()]
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 12)
+  const hasNearby = getUsedSpots().some(
+    (s) => s.id !== spot.id && s.areaId === spot.areaId
+  )
   const listed = [...ongoing, ...upcoming]
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,16 +212,35 @@ const Page = async ({ params }: Props) => {
 
       <Section
         eyebrow="Nearby"
-        title={area ? `${area.name}のほかのスポット` : "ほかのスポット"}
+        title={
+          area && hasNearby ? `${area.name}のほかのスポット` : "ほかのスポット"
+        }
         more={<Link href="/spots/">スポット一覧 →</Link>}
       >
-        <SpotLinks excludeId={spot.id} areaId={spot.areaId} />
+        {hasNearby ? (
+          <SpotLinks excludeId={spot.id} areaId={spot.areaId} />
+        ) : (
+          <SpotLinks excludeId={spot.id} limit={12} />
+        )}
         <p>
           <Link href="/events/">銀座のイベント一覧</Link>・
           <Link href="/events/this-weekend/">今週末のイベント</Link>
           もあわせてチェック。
         </p>
       </Section>
+      {spotTags.length > 0 && (
+        <Section eyebrow="Tags" title={`${spot.name}のイベントに関連するタグ`}>
+          <ul className="tag-cloud">
+            {spotTags.map((tag) => (
+              <li key={tag.id}>
+                <Link href={`/tags/${tag.id}/`} className="tag-cloud__link">
+                  #{tag.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </div>
   )
 }
