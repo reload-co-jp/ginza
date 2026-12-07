@@ -375,5 +375,204 @@
     "areaId": "yurakucho-hibiya",
     "address": "東京都千代田区日比谷公園1-4",
     "description": "日比谷公園内にある千代田区立の図書館・ミュージアム。工芸や歴史をテーマにした企画展や講座が開かれます。"
+  },
+  {
+    "id": "tokyu-plaza-ginza",
+    "name": "東急プラザ銀座",
+    "aliases": ["東急プラザ 銀座"],
+    "match": ["東急プラザ銀座"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-2-1",
+    "description": "数寄屋橋交差点に面した商業施設。館内や屋上テラスで、季節の装飾やポップアップイベントが行われます。"
+  },
+  {
+    "id": "uniqlo-ginza",
+    "name": "ユニクロ 銀座店",
+    "aliases": ["ユニクロ銀座"],
+    "match": ["ユニクロ 銀座", "ユニクロ銀座"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座6-9-5 ギンザコマツ東館",
+    "description": "銀座6丁目、中央通り沿いのユニクロの大型店。コラボレーション商品の発売や店内での企画が行われます。"
+  },
+  {
+    "id": "shiseido-gallery",
+    "name": "資生堂ギャラリー",
+    "aliases": ["SHISEIDO GALLERY"],
+    "match": ["資生堂ギャラリー"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-8-3 東京銀座資生堂ビル 地下1階",
+    "description": "銀座8丁目の東京銀座資生堂ビル地下にあるギャラリー。現代美術の企画展を入場無料で開催しています。"
+  },
+  {
+    "id": "chanel-nexus-hall",
+    "name": "シャネル・ネクサス・ホール",
+    "aliases": ["CHANEL NEXUS HALL"],
+    "match": ["シャネル・ネクサス・ホール", "CHANEL NEXUS HALL"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座3-5-3 シャネル銀座ビルディング4階",
+    "description": "シャネル銀座ビルディングにあるホール。写真やアートの展覧会、クラシック音楽のコンサートが開かれます。"
+  },
+  {
+    "id": "oji-hall",
+    "name": "王子ホール",
+    "aliases": ["銀座 王子ホール"],
+    "match": ["王子ホール"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-7-5",
+    "description": "銀座4丁目にある室内楽向けのコンサートホール。クラシックを中心に、リサイタルや室内楽の公演が行われます。"
+  },
+  {
+    "id": "yamaha-ginza",
+    "name": "ヤマハ銀座",
+    "aliases": ["ヤマハホール", "ヤマハ銀座店"],
+    "match": ["ヤマハ銀座", "ヤマハホール"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座7-9-14",
+    "description": "銀座7丁目の楽器店とコンサートホール。ヤマハホールでのコンサートや、店内でのイベントが開かれます。"
+  },
+  {
+    "id": "okuno-building",
+    "name": "奥野ビル",
+    "aliases": ["銀座 奥野ビル", "旧銀座アパートメント"],
+    "match": ["奥野ビル"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-9-8",
+    "description": "銀座1丁目に残る昭和初期のビル。小さなギャラリーが多く入り、個展やグループ展が開かれます。"
+  },
+  {
+    "id": "shinbashi-enbujo",
+    "name": "新橋演舞場",
+    "aliases": ["演舞場"],
+    "match": ["新橋演舞場"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座6-18-2",
+    "description": "東銀座にある劇場。歌舞伎や新派、喜劇、話題の舞台など、さまざまな公演が行われます。"
+  },
+  {
+    "id": "togeki",
+    "name": "東劇",
+    "aliases": ["東劇ビル"],
+    "match": ["東劇"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区築地4-1-1",
+    "description": "東銀座の東劇ビルにある映画館。歌舞伎の舞台を映画館で上映する「シネマ歌舞伎」などが上映されます。"
+  },
+  {
+    "id": "namiyoke-jinja",
+    "name": "波除神社",
+    "aliases": ["築地 波除神社", "波除稲荷神社"],
+    "match": ["波除神社", "波除稲荷"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区築地6-20-37",
+    "description": "築地場外市場のそばにある神社。築地の守り神として知られ、獅子にまつわる祭礼などの行事があります。"
+  },
+  {
+    "id": "hamarikyu-gardens",
+    "name": "浜離宮恩賜庭園",
+    "aliases": ["浜離宮", "浜離宮庭園"],
+    "match": ["浜離宮"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区浜離宮庭園1-1",
+    "description": "築地・汐留に隣接する都立庭園。季節の花の見頃にあわせた催しや、庭園内の茶屋での企画があります。"
+  },
+  {
+    "id": "artizon-museum",
+    "name": "アーティゾン美術館",
+    "aliases": ["ARTIZON MUSEUM", "旧ブリヂストン美術館"],
+    "match": ["アーティゾン美術館"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋1-7-2",
+    "officialUrl": "https://www.artizon.museum/",
+    "description": "京橋にある石橋財団の美術館。印象派から現代美術までのコレクション展や企画展が開かれます。"
+  },
+  {
+    "id": "police-museum",
+    "name": "警察博物館",
+    "aliases": ["ポリスミュージアム"],
+    "match": ["警察博物館"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋3-5-1",
+    "description": "京橋にある警視庁の博物館。警察の歴史や仕事を紹介する展示があり、入館無料で見学できます。"
+  },
+  {
+    "id": "yurakucho-marion",
+    "name": "有楽町マリオン",
+    "aliases": ["マリオン"],
+    "match": ["有楽町マリオン"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-5-1",
+    "description": "有楽町駅前のランドマークビル。ルミネ有楽町や映画館が入り、からくり時計でも知られます。"
+  },
+  {
+    "id": "yurakucho-itocia",
+    "name": "有楽町イトシア",
+    "aliases": ["イトシア"],
+    "match": ["有楽町イトシア"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-7-1",
+    "description": "有楽町駅前の複合施設。有楽町マルイや飲食店が入り、季節のイルミネーションなどが行われます。"
+  },
+  {
+    "id": "tokyo-kotsu-kaikan",
+    "name": "東京交通会館",
+    "aliases": ["交通会館"],
+    "match": ["東京交通会館", "交通会館"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-10-1",
+    "description": "有楽町駅前のビル。全国の自治体のアンテナショップが集まり、地域の物産展やイベントが開かれます。"
+  },
+  {
+    "id": "yomiuri-hall",
+    "name": "よみうりホール",
+    "aliases": ["有楽町よみうりホール"],
+    "match": ["よみうりホール"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-11-1 読売会館7階",
+    "description": "有楽町駅前の読売会館にあるホール。落語会やコンサート、試写会などが開かれます。"
+  },
+  {
+    "id": "hibiya-chanter",
+    "name": "日比谷シャンテ",
+    "aliases": ["シャンテ"],
+    "match": ["日比谷シャンテ"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-2-2",
+    "description": "日比谷の劇場街にある商業施設。舞台や映画にまつわる展示やポップアップが行われます。"
+  },
+  {
+    "id": "theatre-creation",
+    "name": "シアタークリエ",
+    "aliases": ["日比谷 シアタークリエ"],
+    "match": ["シアタークリエ"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-2-1 東宝日比谷ビル",
+    "description": "日比谷の劇場。ミュージカルやストレートプレイの公演が行われます。"
+  },
+  {
+    "id": "tokyo-takarazuka-theater",
+    "name": "東京宝塚劇場",
+    "aliases": ["宝塚劇場"],
+    "match": ["東京宝塚劇場"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-1-3",
+    "description": "日比谷にある宝塚歌劇団の東京の本拠地。各組の公演が行われます。"
+  },
+  {
+    "id": "nissay-theatre",
+    "name": "日生劇場",
+    "aliases": ["日比谷 日生劇場"],
+    "match": ["日生劇場"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-1-1",
+    "description": "日比谷にある劇場。ミュージカルやオペラ、ファミリー向けの公演が行われます。"
+  },
+  {
+    "id": "hibiya-yaon",
+    "name": "日比谷野外大音楽堂",
+    "aliases": ["日比谷野音", "野音"],
+    "match": ["日比谷野外大音楽堂", "日比谷公園大音楽堂", "日比谷野音"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区日比谷公園1-5",
+    "description": "日比谷公園内の野外コンサート会場。ロックやポップスのライブ、音楽イベントが開かれます。"
   }
 ]

@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import { getAllAreas, getEventStatus } from "@/lib/articles"
 import { getToday } from "@/lib/date"
-import { getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
+import { getAllSpots, getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
 
 export const metadata: Metadata = {
   title: "スポット別 銀座のイベント情報",
@@ -21,6 +21,8 @@ const Page = () => {
       (a) => a.event && getEventStatus(a.event, today) !== "ended"
     ).length,
   }))
+  // まだ記事がないスポット（個別ページは noindex）
+  const others = getAllSpots().filter((s) => !spots.some((u) => u.id === s.id))
   return (
     <div id="content">
       <Breadcrumbs
@@ -57,6 +59,22 @@ const Page = () => {
           </Section>
         )
       })}
+      {others.length > 0 && (
+        <Section eyebrow="More spots" title="そのほかの銀座周辺スポット">
+          <p>
+            美術館・劇場・ホールなど、イベント記事を掲載したときに一覧へ加わるスポットです。
+          </p>
+          <ul className="tag-cloud">
+            {others.map((spot) => (
+              <li key={spot.id}>
+                <Link href={`/spots/${spot.id}/`} className="tag-cloud__link">
+                  {spot.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </div>
   )
 }
