@@ -145,12 +145,12 @@
   {
     "id": "wako",
     "name": "和光本店",
-    "aliases": ["銀座 和光", "和光"],
-    "match": ["和光本店"],
+    "aliases": ["銀座 和光", "和光", "セイコーハウス銀座"],
+    "match": ["和光本店", "セイコーハウス"],
     "areaId": "ginza",
     "address": "東京都中央区銀座4-5-11",
     "officialUrl": "https://www.wako.co.jp/",
-    "description": "銀座4丁目交差点の時計塔で知られる老舗の専門店。地階の「アーツアンドカルチャー」や館内のホールで、絵画・工芸の展覧会が開かれます。"
+    "description": "銀座4丁目交差点の時計塔で知られるセイコーハウス銀座の専門店。地階の「アーツアンドカルチャー」や6階のセイコーハウスホールで、絵画・工芸の展覧会が開かれます。"
   },
   {
     "id": "hakuhinkan",
@@ -232,5 +232,148 @@
     "address": "東京都中央区築地3-15-1",
     "officialUrl": "https://tsukijihongwanji.jp/",
     "description": "築地にある浄土真宗本願寺派の寺院。インド風の本堂ではパイプオルガンのコンサートなど、誰でも参加できる催しが開かれます。"
+  },
+  {
+    "id": "ginza-place",
+    "name": "GINZA PLACE",
+    "aliases": ["銀座プレイス"],
+    "match": ["GINZA PLACE"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-8-1",
+    "description": "銀座4丁目交差点に面した商業施設。交差点側の外壁を使ったクリスマスのイルミネーションなど、季節の装飾が行われます。"
+  },
+  {
+    "id": "maison-hermes-forum",
+    "name": "銀座メゾンエルメス フォーラム",
+    "aliases": ["メゾンエルメス 銀座", "エルメス フォーラム"],
+    "match": ["銀座メゾンエルメス"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-4-1",
+    "description": "ガラスブロックの外観で知られる銀座メゾンエルメスのギャラリー。国内外の現代アーティストの展覧会を入場無料で開催しています。"
+  },
+  {
+    "id": "dover-street-market-ginza",
+    "name": "ドーバー ストリート マーケット ギンザ",
+    "aliases": ["DSMG", "ドーバーストリートマーケット銀座"],
+    "match": ["ドーバー ストリート マーケット"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座6-9-5 ギンザコマツ西館",
+    "description": "銀座6丁目のセレクトショップ。7階のローズベーカリーなどで、アーティストのサイン会や限定商品の販売が行われます。"
+  },
+  {
+    "id": "ginza-kimuraya",
+    "name": "銀座木村家",
+    "aliases": ["木村屋總本店 銀座本店", "木村屋 銀座"],
+    "match": ["木村屋", "銀座木村家"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-5-7",
+    "description": "あんぱんの元祖として知られる、銀座4丁目のパン店。季節限定の商品や復刻商品の販売が話題になります。"
+  },
+  {
+    "id": "shiseido-parlour-ginza",
+    "name": "資生堂パーラー 銀座本店",
+    "aliases": ["資生堂パーラー", "東京銀座資生堂ビル"],
+    "match": ["資生堂パーラー"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-8-3 東京銀座資生堂ビル",
+    "description": "銀座8丁目の東京銀座資生堂ビルにある洋食・喫茶の老舗。3階のサロン・ド・カフェでは旬のフルーツを使った期間限定のパフェが登場します。"
+  },
+  {
+    "id": "ginza-itoya",
+    "name": "銀座伊東屋",
+    "aliases": ["伊東屋 銀座", "G.Itoya"],
+    "match": ["銀座伊東屋"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座2-7-15",
+    "description": "銀座2丁目、中央通り沿いの文房具専門店。本館上層階のラウンジなどで、ブランドのポップアップや期間限定のイベントが開かれます。"
+  },
+  {
+    "id": "ginza-nagano",
+    "name": "銀座NAGANO",
+    "aliases": ["長野 アンテナショップ 銀座"],
+    "match": ["銀座NAGANO"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-6-5 NOCOビル",
+    "description": "銀座5丁目にある長野県のアンテナショップ。2階のスペースで、ワインのテイスティングなど長野の食や暮らしにまつわるイベントが行われます。"
+  },
+  {
+    "id": "tokyo-edition-ginza",
+    "name": "東京エディション銀座",
+    "aliases": ["The Tokyo EDITION, Ginza", "エディション銀座"],
+    "match": ["東京エディション銀座"],
+    "areaId": "ginza",
+    "description": "銀座のラグジュアリーホテル。14階の「Sophie at EDITION」で、アーティストとのコラボレーションなど期間限定のアフタヌーンティーが楽しめます。"
+  },
+  {
+    "id": "ginza-blossom",
+    "name": "銀座ブロッサム中央会館",
+    "aliases": ["中央区立中央会館", "銀座ブロッサム"],
+    "match": ["銀座ブロッサム"],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座2-15-6",
+    "description": "銀座2丁目の中央区立のホール。親子向けのコンサートや演劇、講演会などが開かれます。"
+  },
+  {
+    "id": "ginza-shochiku-square",
+    "name": "銀座松竹スクエア",
+    "aliases": ["松竹スクエア"],
+    "match": ["銀座松竹スクエア"],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区築地1-13-1",
+    "description": "東銀座の複合ビル。屋外広場で、クラフトやアンティークが並ぶマーケットなどの催しが開かれます。"
+  },
+  {
+    "id": "marronnier-gate-ginza",
+    "name": "マロニエゲート銀座",
+    "aliases": ["マロニエゲート"],
+    "match": ["マロニエゲート銀座"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座2-2-14",
+    "description": "銀座2丁目、マロニエ通り沿いの商業施設。クリスマスシーズンにはイルミネーションや大きなツリーで館が飾られます。"
+  },
+  {
+    "id": "pola-museum-annex",
+    "name": "ポーラ ミュージアム アネックス",
+    "aliases": ["POLA MUSEUM ANNEX", "ポーラ銀座"],
+    "match": ["ポーラ ミュージアム アネックス", "POLA MUSEUM ANNEX"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-7-7 POLA銀座ビル",
+    "description": "銀座1丁目、中央通り沿いのPOLA銀座ビルにあるギャラリー。現代アートの企画展を入場無料で開催しています。"
+  },
+  {
+    "id": "tokyo-square-garden",
+    "name": "東京スクエアガーデン",
+    "aliases": ["京橋 スクエアガーデン"],
+    "match": ["東京スクエアガーデン"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋3-1",
+    "description": "京橋駅直結の複合ビル。冬には地下の駅前広場などでLEDのイルミネーションやクリスマスツリーの展示が行われます。"
+  },
+  {
+    "id": "national-film-archive",
+    "name": "国立映画アーカイブ",
+    "aliases": ["NFAJ", "京橋 映画"],
+    "match": ["国立映画アーカイブ"],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋3-7-6",
+    "description": "京橋にある日本唯一の国立映画専門機関。所蔵作品を中心とした特集上映や展示が行われます。"
+  },
+  {
+    "id": "hibiya-okuroji",
+    "name": "日比谷OKUROJI",
+    "aliases": ["日比谷 オクロジ"],
+    "match": ["日比谷OKUROJI"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区内幸町1-7-1",
+    "description": "有楽町〜新橋間の高架下にある商業空間。クリスマスのオブジェやコンサート、ストリートピアノなど季節の企画が行われます。"
+  },
+  {
+    "id": "hibiya-library",
+    "name": "日比谷図書文化館",
+    "aliases": ["千代田区立日比谷図書文化館"],
+    "match": ["日比谷図書文化館"],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区日比谷公園1-4",
+    "description": "日比谷公園内にある千代田区立の図書館・ミュージアム。工芸や歴史をテーマにした企画展や講座が開かれます。"
   }
 ]
