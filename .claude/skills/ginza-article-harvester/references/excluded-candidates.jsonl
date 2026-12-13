@@ -919,3 +919,19 @@
 {"url": "https://news.mynavi.jp/article/20261209-5512723/", "reason": "not_ginza_specific", "note": "銀座に志かわ和食パンの商品発売", "checked": "2026-12-10"}
 {"url": "https://mainichi.jp/articles/20261209/ddl/k20/020/155000c", "reason": "low_value", "note": "説明会", "checked": "2026-12-10"}
 {"url": "https://www.kyoto-np.co.jp/articles/-/1835472", "reason": "low_value", "note": "都電の歴史記事", "checked": "2026-12-10"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000016.000047199.html", "reason": "low_value", "note": "SÉON 銀座1丁目ビル2階の小規模コスメ店オープン", "checked": "2026-12-13"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000061.000119847.html", "reason": "not_ginza_specific", "note": "酒肴おせち 通販商品", "checked": "2026-12-13"}
+{"url": "https://www.enjoytokyo.jp/event/931018/", "reason": "out_of_scope_area", "note": "WHITE KITTE 丸の内KITTEのツリー", "checked": "2026-12-13"}
+{"url": "https://www.enjoytokyo.jp/event/2095765/", "reason": "low_value", "note": "ティンガティンガアート展 帝国ホテルプラザ 原画販売会", "checked": "2026-12-13"}
+{"url": "https://www.enjoytokyo.jp/event/2094787/", "reason": "low_value", "note": "ワンコイン三線演奏体験 3/14", "checked": "2026-12-13"}
+{"url": "https://www.walkerplus.com/event/ar0313e627822/", "reason": "insufficient_facts", "note": "江見絹子展 銀座アートホール 公式・料金確認できず", "checked": "2026-12-13"}
+{"url": "https://www.walkerplus.com/event/ar0313e627825/", "reason": "insufficient_facts", "note": "しめ縄ワークショップ 料金・予約方法不明", "checked": "2026-12-13"}
+{"url": "https://www.walkerplus.com/event/ar0313e624946/", "reason": "insufficient_facts", "note": "日比谷図書文化館 クリスマス映画音楽 料金・申込不明", "checked": "2026-12-13"}
+{"url": "https://news.yahoo.co.jp/expert/articles/3f2c9bb5e2c22c8f9f31759973828c478ffcdbaa", "reason": "low_value", "note": "築地 飲食店紹介", "checked": "2026-12-13"}
+{"url": "https://news.yahoo.co.jp/expert/articles/4033aa4507000bb93b45da43d5fc2a1ddf3384e3", "reason": "low_value", "note": "銀座 寿司店紹介", "checked": "2026-12-13"}
+{"url": "https://smart-flash.jp/entertainment/entertainment-news/442708/", "reason": "low_value", "note": "小島瑠璃子クレープ ゴシップ（maison-de-ruri-parla-popup-ginza-2026で記事化済）", "checked": "2026-12-13"}
+{"url": "https://www.saitama-np.co.jp/articles/227487/postDetail", "reason": "out_of_scope_area", "note": "ねんりん家 大宮駅", "checked": "2026-12-13"}
+{"url": "https://news.yahoo.co.jp/expert/articles/828e8ed1a1123db1da8fc49fd53cca024d5797bd", "reason": "low_value", "note": "気象史コラム", "checked": "2026-12-13"}
+{"url": "https://ginza6.tokyo/news/detail/shopnews/224595", "reason": "event_ended", "note": "ACQUA DI PARMA 12/12-13 購入特典", "checked": "2026-12-13"}
+{"url": "https://prtimes.jp/main/html/rd/p/000001879.000018324.html", "reason": "low_value", "note": "ロフト 訪日客人気商品調査", "checked": "2026-12-13"}
+{"url": "https://www.enjoytokyo.jp/event/2095749/", "reason": "out_of_scope_area", "note": "プラネタリウム 池袋・押上の装飾", "checked": "2026-12-13"}
