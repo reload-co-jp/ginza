@@ -11,6 +11,7 @@ import {
   getAreaById,
   getArticleBySlug,
   getArticleImage,
+  getArticleShareImage,
   getArticleLinkSources,
   getArticleModifiedIso,
   getArticlePublishedIso,
@@ -39,7 +40,7 @@ export const generateMetadata = async ({
   const { slug } = await params
   const article = getArticleBySlug(slug)
   if (!article) return {}
-  const image = getArticleImage(article)
+  const image = getArticleShareImage(article)
   const title = getSeoTitle(article)
   const url = `/articles/${slug}/`
   const spot = getArticleSpot(article)
@@ -89,6 +90,7 @@ const Page = async ({ params }: Props) => {
   const today = getToday()
   const html = await marked.parse(article.content)
   const image = getArticleImage(article)
+  const shareImage = getArticleShareImage(article)
   const tags = getArticleTags(article)
   const area = getAreaById(article.areaId)
   const spot = getArticleSpot(article)
@@ -106,18 +108,41 @@ const Page = async ({ params }: Props) => {
     {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
+      "@id": `${articleUrl}#article`,
+      url: articleUrl,
       headline: article.title,
       description: article.summary,
-      image: [absoluteUrl(image.src)],
+      image: [
+        {
+          "@type": "ImageObject",
+          url: absoluteUrl(shareImage.src),
+          width: shareImage.width,
+          height: shareImage.height,
+        },
+      ],
+      thumbnailUrl: absoluteUrl(shareImage.src),
       datePublished: publishedIso,
       dateModified: modifiedIso,
-      mainEntityOfPage: articleUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+      inLanguage: "ja",
+      isAccessibleForFree: true,
+      ...(area && { articleSection: area.name }),
       author: {
         "@type": "Organization",
         name: `${siteName}編集部`,
         url: absoluteUrl("/about/"),
       },
-      publisher: { "@id": absoluteUrl("/#organization") },
+      publisher: {
+        "@type": "Organization",
+        "@id": absoluteUrl("/#organization"),
+        name: siteName,
+        logo: {
+          "@type": "ImageObject",
+          url: absoluteUrl("/images/logo.png"),
+          width: 512,
+          height: 512,
+        },
+      },
       keywords: tags.map((t) => t.name),
     },
   ]
@@ -137,7 +162,7 @@ const Page = async ({ params }: Props) => {
       endDate: event.endDate,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      image: [absoluteUrl(image.src)],
+      image: [absoluteUrl(shareImage.src)],
       location: {
         "@type": "Place",
         name: event.venue,
@@ -192,7 +217,9 @@ const Page = async ({ params }: Props) => {
               </time>
             </span>
           )}
-          <span>{siteName}編集部</span>
+          <Link href="/about/" rel="author">
+            {siteName}編集部
+          </Link>
         </p>
       </header>
 

@@ -12,6 +12,7 @@ const areaIds = new Set(read("data/areas.json").map((a) => a.id))
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const errors = []
+const warnings = []
 const seenIds = new Set()
 const seenSlugs = new Set()
 
@@ -55,6 +56,12 @@ for (const a of articles) {
     if (!a.image.alt) err("image.alt がありません")
     if (!existsSync(path.join(root, "public", a.image.src)))
       err(`画像ファイルがありません: ${a.image.src}`)
+    // Google Discover の大きな画像カードは幅 1200px 以上が条件
+    if (a.image.width < 1200)
+      warnings.push({
+        publishedAt: a.publishedAt,
+        msg: `${where}: 画像の幅が ${a.image.width}px（Google Discover の大きな画像カードには 1200px 以上が必要）`,
+      })
   }
   for (const s of a.sources ?? []) {
     if (!s.label) err("sources[].label がありません")
@@ -144,5 +151,16 @@ if (errors.length) {
   console.error(errors.join("\n"))
   console.error(`\n${errors.length} 件のエラー`)
   process.exit(1)
+}
+if (warnings.length) {
+  // 既存記事の分まで毎回出すと埋もれるため、直近7日の公開分だけ詳細を出す
+  const recent = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10)
+  const shown = warnings.filter((w) => w.publishedAt >= recent)
+  if (shown.length) console.warn(shown.map((w) => `警告 ${w.msg}`).join("\n"))
+  console.warn(
+    `警告: 画像の幅が 1200px 未満の記事が ${warnings.length} 件あります（できるだけ大きい画像を使う）`
+  )
 }
 console.log(`OK: ${articles.length} 件の記事を検証しました`)
