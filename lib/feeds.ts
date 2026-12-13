@@ -1,7 +1,7 @@
 import type { Article } from "./articles"
 import {
   getAllArticles,
-  getArticleImage,
+  getArticleShareImage,
   getArticlePublishedIso,
   getArticleTags,
 } from "./articles"
@@ -19,7 +19,7 @@ export const buildRssFeedXml = (articles = getAllArticles()) => {
   const items = articles
     .map((article) => {
       const url = articleUrl(article)
-      const image = getArticleImage(article)
+      const image = getArticleShareImage(article)
       const categories = getArticleTags(article)
         .map((tag) => `<category>${escapeXml(tag.name)}</category>`)
         .join("")
@@ -30,13 +30,14 @@ export const buildRssFeedXml = (articles = getAllArticles()) => {
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(article.summary)}</description>
       <pubDate>${publishedDate(article).toUTCString()}</pubDate>
-      <media:content url="${absoluteUrl(image.src)}" medium="image" />${categories}
+      <dc:creator>${escapeXml(`${siteName}編集部`)}</dc:creator>
+      <media:content url="${absoluteUrl(image.src)}" medium="image" width="${image.width}" height="${image.height}" />${categories}
     </item>`
     })
     .join("")
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(siteName)}</title>
     <link>${absoluteUrl("/")}</link>

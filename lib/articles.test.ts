@@ -4,6 +4,7 @@ import {
   formatJaMonth,
   getAllArticles,
   getArticleBySlug,
+  getArticleShareImage,
   getEventBadge,
   getEventMonths,
   getEventsInMonth,
@@ -105,5 +106,21 @@ describe("months", () => {
     expect(months).toEqual([...months].sort())
     expect(months.every((m) => getEventsInMonth(m).length > 0)).toBe(true)
     expect(months.at(-1)! <= "2027-06").toBe(true)
+  })
+})
+
+describe("getArticleShareImage", () => {
+  it("uses a raster image (Google does not accept SVG)", () => {
+    for (const article of getAllArticles()) {
+      expect(getArticleShareImage(article).src).not.toMatch(/\.svg$/)
+    }
+  })
+
+  it("falls back to the OGP image when the article has no image", () => {
+    const article = { ...getAllArticles()[0], image: undefined }
+    expect(getArticleShareImage(article)).toMatchObject({
+      src: "/images/og.png",
+      width: 1200,
+    })
   })
 })

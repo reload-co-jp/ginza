@@ -19,10 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  alternates: {
-    canonical: "/",
-    types: { "application/rss+xml": "/rss.xml" },
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     siteName,
     locale: "ja_JP",
@@ -30,10 +27,13 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
+  // Google Discover で大きな画像のカードを出すため max-image-preview:large を全ページに付ける
   robots: {
     index: true,
     follow: true,
-    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
 }
 
@@ -60,13 +60,38 @@ const siteJsonLd = [
     "@type": "Organization",
     "@id": absoluteUrl("/#organization"),
     name: siteName,
+    alternateName: siteNameEn,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/icon.svg"),
+    // Google は SVG のロゴを使わないため PNG を指定する
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/images/logo.png"),
+      width: 512,
+      height: 512,
+    },
+    description: siteDescription,
+    publishingPrinciples: absoluteUrl("/about/#editorial-policy"),
+    correctionsPolicy: absoluteUrl("/about/#corrections"),
+    parentOrganization: {
+      "@type": "Organization",
+      name: "株式会社リロード",
+      url: "https://reload.co.jp",
+    },
   },
 ]
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="ja">
+    <head>
+      {/* 子ページの alternates（canonical）で消えないよう、RSS は全ページの head に直接出す。
+          Google Discover の「フォロー」はこのフィードを使う */}
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={siteName}
+        href={absoluteUrl("/rss.xml")}
+      />
+    </head>
     <body>
       <script
         type="application/ld+json"

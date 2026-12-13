@@ -67,6 +67,13 @@ export const placeholderImage = {
   height: 800,
 }
 
+export const defaultShareImage = {
+  src: "/images/og.png",
+  alt: "銀座Now",
+  width: 1200,
+  height: 630,
+}
+
 const byPublishedDesc = (a: Article, b: Article) =>
   b.publishedAt.localeCompare(a.publishedAt) || b.id - a.id
 
@@ -110,6 +117,13 @@ export const getArticleImage = (article: Article) => {
   const { src, alt, width, height } = article.image
   return { src, alt, width, height }
 }
+
+/**
+ * 構造化データ・OGP・RSS 用の画像。Google（Discover / ニュース）は SVG を扱えないため、
+ * 記事画像がない場合は OGP 画像（1200x630 PNG）を使う。
+ */
+export const getArticleShareImage = (article: Article) =>
+  article.image ? getArticleImage(article) : defaultShareImage
 
 export const getSeoTitle = (article: Article) => {
   const title = article.seoTitle ?? article.title
