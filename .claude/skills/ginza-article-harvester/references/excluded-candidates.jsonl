@@ -961,3 +961,13 @@
 {"url": "https://built.itmedia.co.jp/bt/articles/2612/17/news082.html", "reason": "low_value", "note": "木造ホテル施工ニュース、開業時期先", "checked": "2026-12-19"}
 {"url": "https://gourmet.watch.impress.co.jp/docs/news/2165669.html", "reason": "not_ginza_specific", "note": "ファミマ恵方巻", "checked": "2026-12-19"}
 {"url": "https://news.yahoo.co.jp/expert/articles/080ca9789017ab623946d0982ca6f0959ace5944", "reason": "low_value", "note": "歴史コラム", "checked": "2026-12-19"}
+{"url": "https://www.enjoytokyo.jp/event/2096803/", "reason": "out_of_scope_area", "note": "小野リサ公演、会場は紀尾井ホール（四ツ谷）", "checked": "2026-12-21"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000014.000152642.html", "reason": "low_value", "note": "YOTEL東京銀座のSelect by Hilton加盟、来訪者向けの変化なし", "checked": "2026-12-21"}
+{"url": "https://www.walkerplus.com/event/ar0313e520355/", "reason": "out_of_scope_area", "note": "東京ドームホテル（文京区）の北海道フェア", "checked": "2026-12-21"}
+{"url": "https://nikkan-spa.jp/2200798", "reason": "low_value", "note": "銀座ホステスのコラム", "checked": "2026-12-21"}
+{"url": "https://news.mynavi.jp/premium/article/mizuechan2-91/", "reason": "low_value", "note": "銀座ホステスの連載コラム", "checked": "2026-12-21"}
+{"url": "https://hongkong.keizai.biz/headline/3069/", "reason": "out_of_scope_area", "note": "香港の梅酒バー", "checked": "2026-12-21"}
+{"url": "https://entabe.jp/62654/ehomaki-yoyaku-matome-2027", "reason": "not_ginza_specific", "note": "コンビニ各社の恵方巻予約まとめ", "checked": "2026-12-21"}
+{"url": "https://news.mynavi.jp/article/aoharutetsudo-120/", "reason": "low_value", "note": "鉄道擬人化漫画の連載回", "checked": "2026-12-21"}
+{"url": "https://www.sponichi.co.jp/entertainment/news/2026/12/21/kiji/20261221s00041000196000c.html", "reason": "low_value", "note": "芸能人の思い出話", "checked": "2026-12-21"}
+{"url": "https://www.hibiya.tokyo-midtown.com/jp/event/7699/", "reason": "low_value", "note": "東京カレンダーのタイアップ広告。館内レストランの通常コース紹介で限定企画なし", "checked": "2026-12-21"}
