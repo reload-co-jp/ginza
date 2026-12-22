@@ -93,6 +93,19 @@
   - https://www.t-i-forum.co.jp/visitors/event/
   - メモ: 展示ホール・ホールの催し、地下の YURAKUCHO MUSEUM（アニメ・漫画系の大型展）。YURAKUCHO MUSEUM の公式ドメインは要許可（クラウドセッションで未解決）のため、フォーラムのページやレッツエンジョイ東京で確認する。2026-12 に巡回スクリプトから外した（約80件中70件が業界向け展示会・学会・公演で見送り、記事の発見元になったことがない）。会場確認用に使う
 
+## 新規店舗（開店・閉店・リニューアル）
+
+- **開店閉店.com**
+  - 東京カテゴリ: https://kaiten-heiten.com/category/tokyo/ （`/page/N/` でページ送り、1ページ約24件）
+  - メモ: 全国の開店・閉店を伝えるブログ。地域での絞り込みはできないため、`pnpm harvest list kaiten_heiten` は東京カテゴリの12ページ（約3週間分）から、タイトルに銀座エリアの地名を含む行だけを拾う。週に数件程度だが、プレスリリースを出さない飲食店も拾える。記事化する前に店の公式サイトや食べログで開店日・住所を確認する。アクセス: curl 可
+- **東京ミッドタウン日比谷 お知らせ**
+  - https://www.hibiya.tokyo-midtown.com/jp/news/
+  - メモ: 毎月の「新店舗OPENのお知らせ」「営業終了店舗のお知らせ」。`pnpm harvest list hibiya_midtown_news` はタイトルで開店・閉店のお知らせに絞り、今年分だけを出す。アクセス: curl 可
+- **GINZA SIX ニュース（全カテゴリ）**
+  - https://ginza6.tokyo/news/
+  - メモ: ほとんどが商品のお知らせなので、`pnpm harvest list ginza6_news` はタイトルにオープン・リニューアル・閉店などを含む行だけを出す。新店舗の開業は館のお知らせ（`/news/detail/info/`）や PR TIMES の GINZA SIX リテールマネジメント配信にも出る
+- そのほか: 銀座経済新聞（`ginza_keizai`）、PR TIMES（`prtimes`・`prtimes_yurakucho`・`prtimes_hibiya`）、Google ニュースの店舗向け検索語（「銀座 新店舗/旗艦店/初出店/1号店/初上陸」「銀座 リニューアルオープン」「有楽町/日比谷/京橋 オープン」）、FASHIONSNAP・Fashion Press（旗艦店の開業）。食べログはクラウドセッションから 403 になるため、確認は店の公式サイトやプレスリリースで行う
+
 ## 劇場・伝統芸能
 
 - **歌舞伎座（歌舞伎美人）**

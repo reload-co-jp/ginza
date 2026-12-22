@@ -42,11 +42,12 @@ mkdir -p tmp && pnpm -s harvest list all > tmp/harvest_out.txt 2>&1
 `scripts/harvest.py`（`pnpm harvest <サブコマンド>`）。情報源ごとの取得上の癖はスクリプト冒頭のコメントにまとめてある。サイトのHTMLが変わって取得が壊れたら、`SOURCES` の該当エントリを直接直す。
 
 - `scan [out.json]` — 全情報源の一覧 → 重複チェック → `new` の詳細取得 → `tmp/harvest-queue.json`。
-- `list <情報源|all> [--all]` — 候補の `(タイトル, URL)` 一覧。情報源名: `ginza_official`, `chuo_kanko`, `ginza6_events`, `ginza6_popup`, `hibiya_midtown`, `sonypark`, `higashiginza`, `ggg`, `tsukiji`, `prtimes`, `prtimes_yurakucho`, `prtimes_hibiya`, `collabocafe`, `ginza_keizai`, `matsuya`, `enjoytokyo`, `walkerplus`, `gnews`。
+- `list <情報源|all> [--all]` — 候補の `(タイトル, URL)` 一覧。情報源名: `ginza_official`, `chuo_kanko`, `ginza6_events`, `ginza6_popup`, `hibiya_midtown`, `sonypark`, `higashiginza`, `ggg`, `tsukiji`, `prtimes`, `prtimes_yurakucho`, `prtimes_hibiya`, `collabocafe`, `ginza_keizai`, `matsuya`, `hibiya_midtown_news`, `ginza6_news`, `kaiten_heiten`, `enjoytokyo`, `walkerplus`, `gnews`。
   - 既存記事の `sources[].url` / `image.sourceUrl` と一致するURL、除外ログに記録済みのURLは自動でスキップ（`--all` で無効化）。
   - 同じ話題の転載（gnews）は1行にまとめて `(xN)` を付ける。
-  - 犯罪報道、戸越銀座など他地域の「◯◯銀座」、店名だけが地名のチェーン（築地銀だこ等）はノイズとして件数だけ表示する。
-  - `gnews` は「銀座 開催」「銀座 ポップアップ」「銀座 オープン」「銀座 閉店/閉館」「有楽町 開催」「日比谷 開催」「築地 開催」の直近7日分（`GNEWS_QUERIES`）。
+  - 犯罪報道、戸越銀座など他地域の「◯◯銀座」、店名だけが地名のチェーン（築地銀だこ等）、ウォーカープラスの「＜画像N / M＞」ギャラリー（古い記事の再配信）はノイズとして件数だけ表示する。
+  - `gnews` は「銀座 開催」「銀座 ポップアップ」「銀座 オープン」「銀座 閉店/閉館」「有楽町 開催」「日比谷 開催」「築地 開催」と、新規店舗向けの「銀座 新店舗/旗艦店/初出店/1号店/初上陸」「銀座 リニューアルオープン」「有楽町 オープン」「日比谷 オープン」「京橋 オープン」の直近7日分（`GNEWS_QUERIES`）。
+  - 新規店舗の情報源: `kaiten_heiten`（開店閉店.com の東京カテゴリ12ページから、タイトルに銀座エリアの地名がある行）、`hibiya_midtown_news`（ミッドタウン日比谷の「新店舗OPEN」「営業終了店舗」のお知らせ、今年分）、`ginza6_news`（GINZA SIX ニュースのうち、タイトルにオープン・リニューアル・閉店などを含む行）。ほかに `ginza_keizai`、`prtimes*`、`gnews` も開店情報を拾う。
   - `matsuya` は松屋銀座の sitemap.xml から、slug 末尾の日付が直近45日のイベントページだけを拾う（詳細ページはクライアント描画のため、`detail` ではタイトルしか取れない。会期は WebSearch や PR TIMES で確認）。
   - `chuo_kanko`・`collabocafe`・`gnews`・`walkerplus` は銀座エリアのキーワード（銀座・有楽町・日比谷・築地・京橋・歌舞伎座など）を含む行だけ残す。
 - `detail <url>...` — 詳細ページの TITLE / OGIMG / OGDESC / FACTS（日付・会場・料金・予約などの行）を表示。ページ内に銀座エリアの地名が一度も出てこない場合は WARNING を出す。
@@ -61,6 +62,8 @@ mkdir -p tmp && pnpm -s harvest list all > tmp/harvest_out.txt 2>&1
 - 銀座1〜8丁目、有楽町、日比谷、東銀座・築地、京橋・銀座一丁目で、読者が行ける・使えるもの。
 - イベント、展覧会、催事、ポップアップ、コラボカフェ、イルミネーション、公演、ワークショップ、まつり。
 - イベント以外の出来事: ニューオープン、閉店、リニューアル、移転、施設の名称変更、歩行者天国などの街の変化、地域の公式なお知らせ。
+- 新規店舗は、日本初・銀座初出店・旗艦店・専門店・話題のレストランやカフェ・期間限定店など、銀座で行く理由になる店を優先する。開店日（予定日）と住所・フロアを公式ページかプレスリリースで確認し、`## 施設情報`（名称・所在地・開業日・営業時間・アクセス）を書く。期間限定店は `event` を付ける。
+- 商業施設の「営業終了店舗のお知らせ」は、閉店する店に話題性があるもの（長く続いた店、旗艦店）だけ記事にする。
 - 丸の内・日本橋は、銀座から歩いて行ける大型イベントのみ。
 
 対象外:
@@ -69,6 +72,7 @@ mkdir -p tmp && pnpm -s harvest list all > tmp/harvest_out.txt 2>&1
 - 商品発売だけのニュースで、銀座の店舗・会場での体験や限定がないもの（例: 銀座ブランドの通販新商品）。
 - 東京国際フォーラムの業界向け展示会・学会・企業イベントなど、一般の来場者向けでないもの。
 - 館内の小さなキャンペーン（決済サービス、ポイント、抽選）で読者価値が低いもの。
+- 全国チェーンの通常の出店・閉店（コンビニ、ドラッグストア、ファストフードなど）で、銀座ならではの要素がないもの。
 - 犯罪・事故で、閉鎖や通行止めなど来訪者への影響がないもの。
 - 既に終了したもの。
 - 会期と会場（イベント以外は日付・場所・読者への影響）を確認できないもの。

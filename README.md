@@ -61,7 +61,7 @@ pnpm harvest:auto        # 収集 → Claude Code で記事化 → 検証（要 
 
 `.claude/skills/ginza-article-harvester/` が新規記事の収集を担当します。
 
-1. `pnpm harvest scan` で、GINZA OFFICIAL・中央区観光協会・GINZA SIX・東京ミッドタウン日比谷・Ginza Sony Park・東銀座エリアマネジメント・ggg・築地場外市場・PR TIMES（銀座・有楽町・日比谷）・コラボカフェ・銀座経済新聞・松屋銀座・レッツエンジョイ東京・ウォーカープラス・Google ニュースを巡回し、既存記事との重複を判定して `tmp/harvest-queue.json` に候補を書き出します。
+1. `pnpm harvest scan` で、GINZA OFFICIAL・中央区観光協会・GINZA SIX・東京ミッドタウン日比谷・Ginza Sony Park・東銀座エリアマネジメント・ggg・築地場外市場・PR TIMES（銀座・有楽町・日比谷）・コラボカフェ・銀座経済新聞・松屋銀座・開店閉店.com・ミッドタウン日比谷のお知らせ・GINZA SIX ニュース・レッツエンジョイ東京・ウォーカープラス・Google ニュースを巡回し、既存記事との重複を判定して `tmp/harvest-queue.json` に候補を書き出します。
 2. Claude Code で `/ginza-article-harvester` を実行すると、候補の事実確認・記事化・画像保存・検証までを行います。`pnpm harvest:auto` は 1〜2 を続けて実行します（編集できるファイルとコマンドを限定）。
 3. 見送った候補は `references/excluded-candidates.jsonl` に記録され、次回以降はスキップされます。
 

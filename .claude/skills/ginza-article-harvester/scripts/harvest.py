@@ -274,6 +274,24 @@ SOURCES = {
         href_filter=lambda h: bool(re.search(r"^/jp/event/\d+/$", h or "")),
         base="https://www.hibiya.tokyo-midtown.com",
     ),
+    # --- New-store sources (開店・閉店・リニューアル) ---------------------------
+    # ミッドタウン日比谷 notices: monthly "新店舗OPENのお知らせ" / "営業終了店舗の
+    # お知らせ" posts. The rest (hours changes, app notices) is dropped by title.
+    "hibiya_midtown_news": dict(
+        url="https://www.hibiya.tokyo-midtown.com/jp/news/",
+        href_filter=lambda h: bool(re.search(r"^/jp/news/\d+/$", h or "")),
+        base="https://www.hibiya.tokyo-midtown.com",
+        title_filter=True,
+        recent_year=True,  # the list keeps notices back to 2021
+    ),
+    # GINZA SIX news (all categories): mostly product posts, so keep only titles
+    # that announce an opening, renewal or closing.
+    "ginza6_news": dict(
+        url="https://ginza6.tokyo/news/",
+        href_filter=lambda h: bool(re.search(r"^/news/detail/(shopnews|info|news)/\d+$", h or "")),
+        base="https://ginza6.tokyo",
+        title_filter=True,
+    ),
     # ルミネ有楽町 was dropped (2026-12): detail pages 404 from scripts, and
     # 30+ of 32 rows were shop campaigns. Its releases surface via prtimes_yurakucho.
     # Ginza Sony Park: activity pages (/activity/NNN/) are the park's programs.
@@ -379,6 +397,42 @@ def list_matsuya():
     return rows
 
 
+# Titles that announce a store opening / renewal / closing.
+SHOP_NEWS_RE = re.compile(
+    r"オープン|OPEN|Open|開店|新店|出店|リニューアル|移転|閉店|営業終了|閉館|旗艦店|1号店|初上陸|グランドオープン"
+)
+
+
+# 開店閉店.com: nationwide new-store/closing blog. The Tokyo category is ~24
+# posts a page (titles like "【開店】◯◯ 銀座店"); keep titles that name the
+# area. Yield is low (a few a week) but it catches small shops no PR covers.
+KAITEN_HEITEN_PAGES = 12
+
+
+def list_kaiten_heiten():
+    rows, seen = [], set()
+    for page in range(1, KAITEN_HEITEN_PAGES + 1):
+        url = "https://kaiten-heiten.com/category/tokyo/" + ("" if page == 1 else f"page/{page}/")
+        try:
+            text = fetch(url)
+        except Exception:
+            if page == 1:
+                raise
+            break
+        for art in re.split(r"<article", text)[1:]:
+            m = re.search(r'href="(https://kaiten-heiten\.com/[^"]+/)"\s+title="([^"]+)"', art)
+            if not m or m.group(1) in seen:
+                continue
+            title = dec(m.group(2))
+            # 東京ドームシティ etc. never say 銀座; 戸越銀座 is dropped later as other-銀座.
+            if not AREA_RE.search(title):
+                continue
+            seen.add(m.group(1))
+            date = re.search(r"post_time\">.*?(\d{4}-\d{2}-\d{2})", art, re.S)
+            rows.append((date.group(1) if date else None, title, m.group(1)))
+    return rows
+
+
 CRIME_NOISE_RE = re.compile(r"逮捕|容疑|殺人予備|通り魔|無差別殺傷|殺傷事件|強盗|窃盗")
 # Shopping streets elsewhere named "◯◯銀座" match a 銀座 search but are out of
 # scope. Only drop rows that never mention the real Ginza otherwise.
@@ -392,6 +446,9 @@ OTHER_GINZA_RE = re.compile(
 CHAIN_NAME_RE = re.compile(r"築地銀だこ|銀座おのでら|銀座コージーコーナー|銀座に志かわ|銀座ルノアール|銀座 天一|銀座天一|銀座カリー")
 
 
+IMAGE_GALLERY_RE = re.compile(r"^[＜<]?画像\s*\d+\s*/\s*\d+[＞>]")
+
+
 def noise_reason(title):
     """Collapse obviously-out-of-scope rows to a count instead of printing them.
     gnews for 銀座 pull in crime reports (銀座の宝飾店強盗 etc.) that have no
@@ -400,6 +457,11 @@ def noise_reason(title):
         return "crime"
     if OTHER_GINZA_RE.search(title) and "銀座" not in OTHER_GINZA_RE.sub("", title):
         return "other-ginza"
+    # WalkerPlus "＜画像3 / 9＞..." gallery pages: Google News recirculates
+    # galleries of years-old articles (GINZA SIX opening 2017, H&M 2008, ...).
+    # A current story also has a normal (non-gallery) row, so drop galleries.
+    if IMAGE_GALLERY_RE.match(title):
+        return "image-gallery"
     if CHAIN_NAME_RE.search(title) and not AREA_RE.search(CHAIN_NAME_RE.sub("", title)):
         return "chain-name"
     return None
@@ -480,6 +542,8 @@ def filter_rows(rows, skip_known=True):
     suffix = ""
     if noise_counts.get("crime"):
         suffix += f", {noise_counts['crime']} crime-noise filtered"
+    if noise_counts.get("image-gallery"):
+        suffix += f", {noise_counts['image-gallery']} image-gallery reposts filtered"
     if noise_counts.get("chain-name"):
         suffix += f", {noise_counts['chain-name']} chain-name-only filtered"
     if noise_counts.get("other-ginza"):
@@ -558,6 +622,8 @@ def source_rows(name):
         return list_ginza_keizai()
     if name == "matsuya":
         return list_matsuya()
+    if name == "kaiten_heiten":
+        return list_kaiten_heiten()
     if name == "walkerplus":
         return list_walkerplus()
     if name == "enjoytokyo":
@@ -573,6 +639,19 @@ def source_rows(name):
         items = [(t, u) for u, t in merged.items()]
     if cfg.get("area_filter"):
         items = [(t, href) for t, href in items if AREA_RE.search(f"{t} {href}")]
+    if cfg.get("title_filter"):
+        items = [(t, href) for t, href in items if SHOP_NEWS_RE.search(t)]
+    if cfg.get("recent_year"):
+        # Titles carry the month (【2026年7月】...). Keep this year and last
+        # December so a January run still sees the year-end notices.
+        this = int(time.strftime("%Y"))
+        def recent(t):
+            m = re.search(r"(20\d{2})年\s*(\d{1,2})?", t)
+            if not m:
+                return True
+            y, mo = int(m.group(1)), int(m.group(2) or 0)
+            return y >= this or (y == this - 1 and mo == 12)
+        items = [(t, href) for t, href in items if recent(t)]
     return [(None, t, href) for t, href in items]
 
 
@@ -587,9 +666,15 @@ GNEWS_QUERIES = [
     "有楽町 開催",
     "日比谷 開催",
     "築地 開催",
+    # New stores: flagship/first-in-Japan openings and openings outside 銀座.
+    "銀座 (新店舗 OR 旗艦店 OR 初出店 OR 1号店 OR 初上陸)",
+    "銀座 リニューアルオープン",
+    "有楽町 オープン",
+    "日比谷 オープン",
+    "京橋 オープン",
 ]
 
-ALL_SOURCES = list(SOURCES) + ["ginza_keizai", "matsuya", "enjoytokyo", "walkerplus", "gnews"]
+ALL_SOURCES = list(SOURCES) + ["ginza_keizai", "matsuya", "kaiten_heiten", "enjoytokyo", "walkerplus", "gnews"]
 
 
 def cmd_list(args):
