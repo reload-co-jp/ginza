@@ -25,7 +25,7 @@ metadata:
      - `needs_resolve`: Google ニュースのリダイレクトURL。実際の記事URLを探してから `pnpm harvest dedup` で再確認。
    - 取得に失敗した情報源は `errors` に出る。同じコマンドを再実行する（スクリプト内で3回リトライ済み）。
 2. **候補を選ぶ**: 下記「対象・対象外」に沿って、銀座エリアの読者価値がある候補を選ぶ。件数の上限は設けない。情報源を出し尽くすか、確認が詰まるまで続ける。
-3. **スクリプトが拾えない情報源を補う**: クライアント描画やボット対策で一覧を取れないサイト（松屋銀座、歌舞伎美人、資生堂ギャラリー、有楽町マルイ、ポーラ ミュージアム アネックス、銀座三越、メゾンエルメス、銀座 蔦屋書店）は WebSearch の `site:` 検索で個別ページを探す。X.com は発見用にのみ使う。
+3. **スクリプトが拾えない情報源を補う**: クライアント描画やボット対策で一覧を取れないサイト（歌舞伎美人、資生堂ギャラリー、有楽町マルイ、ポーラ ミュージアム アネックス、銀座三越、メゾンエルメス、銀座 蔦屋書店）は WebSearch の `site:` 検索で個別ページを探す。X.com は発見用にのみ使う。
 4. **重複チェックをまとめて行う**: 事実確認の前に、選んだ候補すべてを一括で照合する（[重複チェック](#重複チェック)）。
 5. **事実確認**: `pnpm harvest detail "<url>" ...` で詳細ページを確認し、必要に応じて公式ページ・プレスリリースを探す。会期・時間・会場・住所・料金・予約・画像を一次情報で確定する。
 6. **記事を書く**: 確認できた候補と重複マージをまとめて `data/articles.json` に追加する（`ginza-article-writer` の形式）。画像は `pnpm harvest image "<画像URL>" "<slug>"` で保存する。
@@ -42,11 +42,13 @@ mkdir -p tmp && pnpm -s harvest list all > tmp/harvest_out.txt 2>&1
 `scripts/harvest.py`（`pnpm harvest <サブコマンド>`）。情報源ごとの取得上の癖はスクリプト冒頭のコメントにまとめてある。サイトのHTMLが変わって取得が壊れたら、`SOURCES` の該当エントリを直接直す。
 
 - `scan [out.json]` — 全情報源の一覧 → 重複チェック → `new` の詳細取得 → `tmp/harvest-queue.json`。
-- `list <情報源|all> [--all]` — 候補の `(タイトル, URL)` 一覧。情報源名: `ginza_official`, `chuo_kanko`, `ginza6_events`, `ginza6_popup`, `hibiya_midtown`, `lumine_yurakucho`, `tif`, `ggg`, `tsukiji`, `prtimes`, `collabocafe`, `enjoytokyo`, `walkerplus`, `gnews`, `ceek`。
+- `list <情報源|all> [--all]` — 候補の `(タイトル, URL)` 一覧。情報源名: `ginza_official`, `chuo_kanko`, `ginza6_events`, `ginza6_popup`, `hibiya_midtown`, `sonypark`, `higashiginza`, `ggg`, `tsukiji`, `prtimes`, `prtimes_yurakucho`, `prtimes_hibiya`, `collabocafe`, `ginza_keizai`, `matsuya`, `enjoytokyo`, `walkerplus`, `gnews`。
   - 既存記事の `sources[].url` / `image.sourceUrl` と一致するURL、除外ログに記録済みのURLは自動でスキップ（`--all` で無効化）。
-  - 同じ話題の転載（gnews / ceek）は1行にまとめて `(xN)` を付ける。
-  - 犯罪報道と、戸越銀座など他地域の「◯◯銀座」はノイズとして件数だけ表示する。
-  - `chuo_kanko`・`collabocafe`・`ceek`・`walkerplus` は銀座エリアのキーワード（銀座・有楽町・日比谷・築地・京橋・歌舞伎座など）を含む行だけ残す。
+  - 同じ話題の転載（gnews）は1行にまとめて `(xN)` を付ける。
+  - 犯罪報道、戸越銀座など他地域の「◯◯銀座」、店名だけが地名のチェーン（築地銀だこ等）はノイズとして件数だけ表示する。
+  - `gnews` は「銀座 開催」「銀座 ポップアップ」「銀座 オープン」「銀座 閉店/閉館」「有楽町 開催」「日比谷 開催」「築地 開催」の直近7日分（`GNEWS_QUERIES`）。
+  - `matsuya` は松屋銀座の sitemap.xml から、slug 末尾の日付が直近45日のイベントページだけを拾う（詳細ページはクライアント描画のため、`detail` ではタイトルしか取れない。会期は WebSearch や PR TIMES で確認）。
+  - `chuo_kanko`・`collabocafe`・`gnews`・`walkerplus` は銀座エリアのキーワード（銀座・有楽町・日比谷・築地・京橋・歌舞伎座など）を含む行だけ残す。
 - `detail <url>...` — 詳細ページの TITLE / OGIMG / OGDESC / FACTS（日付・会場・料金・予約などの行）を表示。ページ内に銀座エリアの地名が一度も出てこない場合は WARNING を出す。
 - `dedup "<キーワード|URL>" ...` — 重複チェック（下記）。
 - `exclude "<url>" "<理由>" "<メモ>"` — 見送った候補を `references/excluded-candidates.jsonl` に記録。

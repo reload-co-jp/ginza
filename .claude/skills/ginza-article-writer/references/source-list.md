@@ -19,6 +19,13 @@
 - **銀座なび イベント掲示板**
   - 一覧: https://www.ginza-web.com/event/
   - メモ: 店舗・ギャラリーの投稿型掲示板。更新が止まっている投稿も多いので、必ず公式ページで裏取りする。アクセス: curl 可
+- **銀座経済新聞**
+  - 一覧: https://ginza.keizai.biz/headline/ （RSS: https://ginza.keizai.biz/rss.xml）
+  - 詳細: `https://ginza.keizai.biz/headline/{ID}/`
+  - メモ: 銀座ローカルのニュース。ポップアップ、ホテルの期間限定メニュー、開業・閉店を会場・日付つきで伝える。発見用に使い、会期は施設の公式ページで確認する。`pnpm harvest list ginza_keizai`。アクセス: curl 可（RSS）
+- **東銀座エリアマネジメント**
+  - イベント: https://www.higashiginza-area.com/event/
+  - メモ: 東銀座のイルミネーション（和と光のWinter Festa）、銀座松竹スクエアのマーケット・キッチンカー。清掃活動など住民向けの告知も混じる。`pnpm harvest list higashiginza`。アクセス: curl 可
 - **中央区 公式サイト**
   - https://www.city.chuo.lg.jp/
   - メモ: 区主催の催し、銀座の歩行者天国（中央通り）の実施・中止情報。アクセス: curl 可
@@ -34,7 +41,7 @@
 - **松屋銀座 イベント**
   - 一覧: https://www.matsuyaginza.com/jp/ginza/events
   - 詳細: `/jp/ginza/events/{fairs|pop-up|exhibition|campaign}/{slug}/{code}`
-  - メモ: 8F イベントスクエアの展覧会、催事、ポップアップ。旧URL（matsuya.com/ginza/）はここへリダイレクトされる。並木通り館（ギンザミライミュージアム）の IP 展もここに載る。アクセス: curl 可
+  - メモ: 8F イベントスクエアの展覧会、催事、ポップアップ。旧URL（matsuya.com/ginza/）はここへリダイレクトされる。並木通り館（ギンザミライミュージアム）の IP 展もここに載る。一覧・詳細ともクライアント描画で、素の HTML にはタイトル（`<title>`）しかない。`https://www.matsuyaginza.com/sitemap.xml` に全イベントURLが載り、slug 末尾が掲載日（`...-20261112`）なので、`pnpm harvest list matsuya` は直近45日分を拾う。会期・料金は WebSearch、PR TIMES、GINZA OFFICIAL の shopnews で確認する
 - **銀座三越 イベントカレンダー**
   - 一覧: https://www.mistore.jp/store/ginza/event_calendar.html
   - 詳細例: `https://www.mistore.jp/shopping/event/ginza_e/{slug}`
@@ -46,12 +53,15 @@
 - **GinzaNovo（ギンザノボ、旧 東急プラザ銀座）**
   - イベント: https://www.ginzanovo.com/event/ 、ショップニュース: https://www.ginzanovo.com/shopnews/
   - メモ: 東急プラザのポータル（https://www.tokyu-plaza.com/info/）に「東急プラザ銀座は GinzaNovo に名称変更」と案内あり。2026-11-01 付で「閉店のお知らせ」が掲載されている（詳細未確認、記事化する場合は要確認）。アクセス: WebFetch 可
+- **Ginza Sony Park**
+  - https://www.ginzasonypark.com/ 、プログラム: `https://www.ginzasonypark.com/activity/{NNN}/`
+  - メモ: 銀座5丁目。期間限定の展示・ポップアップ・音楽イベント（入場無料が多い）。トップページのリンクから activity を拾う（`pnpm harvest list sonypark`）。過去のプログラムも並ぶので会期を確認する。アクセス: curl 可
 - **有楽町マルイ**
   - https://www.0101.co.jp/086/
   - メモ: アニメ・キャラクターのポップアップが多い。アクセス: curl 可
 - **ルミネ有楽町**
   - https://www.lumine.ne.jp/yurakucho/
-  - メモ: 期間限定ショップ、館のキャンペーン。アクセス: curl 可
+  - メモ: 期間限定ショップ、館のキャンペーン。2026-12 に巡回スクリプトから外した（詳細ページが curl で 404、7回の巡回で約30件中28件が館内キャンペーン・入荷案内で見送り）。館の企画は PR TIMES（キーワード「有楽町」）やレッツエンジョイ東京で拾える
 - **マロニエゲート銀座**
   - https://www.marronniergate.com/
   - メモ: 館内フェア（例: 銀座はちみつフェア）。プレスリリース PDF が `/theme/mg/upload/pressrelease/` 配下に出る。アクセス: 503（ボット対策）。WebSearch で確認
@@ -81,7 +91,7 @@
   - メモ: 銀座三越 新館8F。2027-01-06 で銀座三越での営業終了予定。アクセス: curl 可
 - **東京国際フォーラム イベント情報**（YURAKUCHO MUSEUM を含む）
   - https://www.t-i-forum.co.jp/visitors/event/
-  - メモ: 展示ホール・ホールの催し、地下の YURAKUCHO MUSEUM（アニメ・漫画系の大型展）。YURAKUCHO MUSEUM の公式ドメインは要許可（クラウドセッションで未解決）のため、フォーラムのページやレッツエンジョイ東京で確認する
+  - メモ: 展示ホール・ホールの催し、地下の YURAKUCHO MUSEUM（アニメ・漫画系の大型展）。YURAKUCHO MUSEUM の公式ドメインは要許可（クラウドセッションで未解決）のため、フォーラムのページやレッツエンジョイ東京で確認する。2026-12 に巡回スクリプトから外した（約80件中70件が業界向け展示会・学会・公演で見送り、記事の発見元になったことがない）。会場確認用に使う
 
 ## 劇場・伝統芸能
 
@@ -116,6 +126,9 @@
 
 ## まとめ・ニュース（発見用）
 
+- 2026-12 に ceek.jp（ニュース検索）を巡回から外した。結果が Google ニュースとほぼ同じで、記事の発見元になったことがない。
+
+
 - **レッツエンジョイ東京 銀座エリア**
   - 一覧: https://www.enjoytokyo.jp/event/list/area1304/ （72件程度、15件ずつページ送り）
   - 詳細: `https://www.enjoytokyo.jp/event/{ID}/`
@@ -123,9 +136,12 @@
 - **ウォーカープラス 銀座・有楽町のイベント**
   - https://www.walkerplus.com/event_list/ar0313/
   - アクセス: curl 可
-- **PR TIMES キーワード「銀座」**
-  - https://prtimes.jp/topics/keywords/銀座 （URLエンコードして使う）
+- **PR TIMES キーワード「銀座」「有楽町」「日比谷」**
+  - https://prtimes.jp/topics/keywords/銀座 、`/有楽町`、`/日比谷`（URLエンコードして使う。各10件）
   - メモ: 施設・ブランドの一次リリース。画像は `prcdn.freetls.fastly.net/release_image/...` から取得。リリース本文の会期・料金を優先する。アクセス: curl 可
+- **Google ニュース（RSS 検索）**
+  - `https://news.google.com/rss/search?q={語} when:7d&hl=ja&gl=JP&ceid=JP:ja`
+  - メモ: 「銀座」単独の検索はコラム・ランキング・芸能記事ばかりだった（除外ログ495件中368件が low_value）ため、2026-12 から「銀座 開催」「銀座 ポップアップ」「銀座 オープン」「銀座 閉店/閉館」「有楽町 開催」「日比谷 開催」「築地 開催」に絞った。リンクはリダイレクトURLなので、実際の記事URLを探してから記録する
 - **Fashion Press**
   - https://www.fashion-press.net/news/
   - メモ: ブランドの旗艦店オープン、ポップアップ、展覧会。WebSearch `site:fashion-press.net 銀座` が早い。アクセス: curl 可
@@ -154,7 +170,6 @@
 
 以下はネットワーク設定で許可されていないか、名前解決できなかった。ローカル環境か、ネットワーク設定で許可してから確認する。
 
-- Ginza Sony Park（https://www.sonypark.com/）
 - YURAKUCHO MUSEUM（https://www.yurakucho-museum.com/）
 - 銀座 蔦屋書店（https://store.tsite.jp/ginza/ ※403）
 - 帝国劇場、日比谷公園の各イベント独自ドメイン、銀座の各ギャラリー独自ドメイン

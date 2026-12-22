@@ -18,7 +18,7 @@ Usage:
                                              # already-in-articles.json skipped,
                                              # 8 previously-excluded skipped)".
                                              # Pass --all to disable this and see
-                                             # every raw row (gnews/ceek URLs wrap
+                                             # every raw row (gnews URLs wrap
                                              # a fresh Google News redirect token
                                              # per crawl, so this filter rarely
                                              # catches anything there — see
@@ -274,15 +274,22 @@ SOURCES = {
         href_filter=lambda h: bool(re.search(r"^/jp/event/\d+/$", h or "")),
         base="https://www.hibiya.tokyo-midtown.com",
     ),
-    "lumine_yurakucho": dict(
-        url="https://www.lumine.ne.jp/yurakucho/",
-        href_filter=lambda h: bool(re.search(r"^/yurakucho/(news|topics)/detail/\?cd=", h or "")),
-        base="https://www.lumine.ne.jp",
+    # ルミネ有楽町 was dropped (2026-12): detail pages 404 from scripts, and
+    # 30+ of 32 rows were shop campaigns. Its releases surface via prtimes_yurakucho.
+    # Ginza Sony Park: activity pages (/activity/NNN/) are the park's programs.
+    "sonypark": dict(
+        url="https://www.ginzasonypark.com/",
+        href_filter=lambda h: bool(re.search(r"(^|ginzasonypark\.com)/?activity/\d+/?$", h or "")),
+        base="https://www.ginzasonypark.com/",
+        # Links come as /activity/005, activity/034/, absolute ... — one form.
+        canon=lambda u: "https://www.ginzasonypark.com/activity/" + re.search(r"activity/(\d+)", u).group(1) + "/",
     ),
-    "tif": dict(
-        url="https://www.t-i-forum.co.jp/visitors/event/",
-        href_filter=lambda h: bool(re.search(r"^detail\.html\?id=", h or "")),
-        base="https://www.t-i-forum.co.jp/visitors/event/",
+    # 東銀座エリアマネジメント: illumination, markets around 歌舞伎座/銀座松竹スクエア.
+    "higashiginza": dict(
+        url="https://www.higashiginza-area.com/event/",
+        href_filter=lambda h: bool(re.search(r"higashiginza-area\.com/event/[^/]+/$", h or ""))
+        and "event-space" not in h,
+        base="",
     ),
     "ggg": dict(
         url="https://www.dnpfcp.jp/CGI/gallery/schedule/list.cgi?l=1&t=1",
@@ -297,6 +304,18 @@ SOURCES = {
     ),
     "prtimes": dict(
         url="https://prtimes.jp/topics/keywords/%E9%8A%80%E5%BA%A7",
+        href_filter=lambda h: bool(re.match(r"^/main/html/rd/p/", h or "")),
+        base="https://prtimes.jp",
+    ),
+    # Same keyword pages for 有楽町 / 日比谷 (有楽町マルイ・ルミネ・ミッドタウン日比谷
+    # releases that never say 銀座). Rows overlap with prtimes; dedup by URL.
+    "prtimes_yurakucho": dict(
+        url="https://prtimes.jp/topics/keywords/%E6%9C%89%E6%A5%BD%E7%94%BA",
+        href_filter=lambda h: bool(re.match(r"^/main/html/rd/p/", h or "")),
+        base="https://prtimes.jp",
+    ),
+    "prtimes_hibiya": dict(
+        url="https://prtimes.jp/topics/keywords/%E6%97%A5%E6%AF%94%E8%B0%B7",
         href_filter=lambda h: bool(re.match(r"^/main/html/rd/p/", h or "")),
         base="https://prtimes.jp",
     ),
@@ -329,6 +348,37 @@ def list_enjoytokyo():
     return rows
 
 
+# 銀座経済新聞: RSS of the local news site (popups, openings, hotel menus).
+def list_ginza_keizai():
+    text = fetch("https://ginza.keizai.biz/rss.xml")
+    rows = []
+    for it in re.findall(r"<item>(.*?)</item>", text, re.S):
+        title = re.search(r"<title>(.*?)</title>", it, re.S)
+        link = re.search(r"<link>(.*?)</link>", it, re.S)
+        if title and link:
+            rows.append((None, dec(re.sub(r"<!\[CDATA\[|\]\]>", "", title.group(1))).strip(), link.group(1).strip()))
+    return rows
+
+
+# 松屋銀座: the event pages are client-rendered and the list has no links in
+# plain HTML, but sitemap.xml lists every /jp/ginza/events/... URL. Slugs end
+# with the publish date (…-20261112), so keep only the last MATSUYA_DAYS days.
+MATSUYA_DAYS = 45
+
+
+def list_matsuya():
+    text = fetch("https://www.matsuyaginza.com/sitemap.xml", timeout=60)
+    cutoff = time.strftime("%Y%m%d", time.localtime(time.time() - MATSUYA_DAYS * 86400))
+    rows = []
+    for url in sorted(set(re.findall(r"<loc>(https://www\.matsuyaginza\.com/jp/ginza/events/[^<]+)</loc>", text))):
+        m = re.search(r"(20\d{6})/?$", url)
+        if m and m.group(1) >= cutoff:
+            slug = url.split("/jp/ginza/events/")[1]
+            rows.append((m.group(1), slug, url))
+    rows.sort(reverse=True)
+    return rows
+
+
 CRIME_NOISE_RE = re.compile(r"逮捕|容疑|殺人予備|通り魔|無差別殺傷|殺傷事件|強盗|窃盗")
 # Shopping streets elsewhere named "◯◯銀座" match a 銀座 search but are out of
 # scope. Only drop rows that never mention the real Ginza otherwise.
@@ -337,21 +387,29 @@ OTHER_GINZA_RE = re.compile(
 )
 
 
+# Nationwide chains whose brand name contains an area word. Rows that only
+# mention the area through the brand (福袋, コラボ商品) are product news.
+CHAIN_NAME_RE = re.compile(r"築地銀だこ|銀座おのでら|銀座コージーコーナー|銀座に志かわ|銀座ルノアール|銀座 天一|銀座天一|銀座カリー")
+
+
 def noise_reason(title):
     """Collapse obviously-out-of-scope rows to a count instead of printing them.
-    gnews/ceek for 銀座 pull in crime reports (銀座の宝飾店強盗 etc.) that have no
+    gnews for 銀座 pull in crime reports (銀座の宝飾店強盗 etc.) that have no
     visitor-facing angle. Keep this conservative."""
     if CRIME_NOISE_RE.search(title):
         return "crime"
     if OTHER_GINZA_RE.search(title) and "銀座" not in OTHER_GINZA_RE.sub("", title):
         return "other-ginza"
+    if CHAIN_NAME_RE.search(title) and not AREA_RE.search(CHAIN_NAME_RE.sub("", title)):
+        return "chain-name"
     return None
 
 
 def normalize_news_title(title):
     """Collapse '<same story> - Outlet A' / '<same story> - Outlet B' into one
-    grouping key so syndicated reposts (common on gnews/ceek) count once."""
-    t = re.sub(r"\s*[\|\-–—]\s*[^\|\-–—]{1,30}$", "", title).strip()
+    grouping key so syndicated reposts (common on gnews) count once."""
+    t = re.sub(r"^[＜<]?画像\s*\d+\s*/\s*\d+[＞>]\s*", "", title)
+    t = re.sub(r"\s*[\|\-–—]\s*[^\|\-–—]{1,30}$", "", t).strip()
     t = re.sub(r"\s+", "", t)
     t = re.sub(r"[「」『』（）()]", "", t)
     return t
@@ -375,7 +433,7 @@ def print_items(name, rows, limit, skip_known=True):
     (collabocafe, kotobukiya, gamers, atre, shosen, animate, ...) reuse the
     same stable URL for an event page across harvest runs, so once an item
     has been written or explicitly held/rejected, re-listing it every pass
-    was pure waste. gnews/ceek URLs wrap a fresh Google News redirect token
+    was pure waste. gnews URLs wrap a fresh Google News redirect token
     per crawl and so rarely match here — pass --all to see everything
     unfiltered (e.g. when checking whether this filter itself is hiding
     something it shouldn't)."""
@@ -422,6 +480,8 @@ def filter_rows(rows, skip_known=True):
     suffix = ""
     if noise_counts.get("crime"):
         suffix += f", {noise_counts['crime']} crime-noise filtered"
+    if noise_counts.get("chain-name"):
+        suffix += f", {noise_counts['chain-name']} chain-name-only filtered"
     if noise_counts.get("other-ginza"):
         suffix += f", {noise_counts['other-ginza']} other-銀座 (戸越銀座 etc.) filtered"
     if known_skipped:
@@ -478,38 +538,58 @@ def list_source(name, limit=80, skip_known=True):
 def source_rows(name):
     """Raw (extra_or_None, title, url) rows for one source, unfiltered."""
     if name == "gnews":
-        text = fetch(
-            "https://news.google.com/rss/search?q=%E9%8A%80%E5%BA%A7&hl=ja&gl=JP&ceid=JP:ja"
-        )
-        items = re.findall(r"<item>(.*?)</item>", text, re.S)
         rows = []
-        for it in items:
-            title = dec(re.search(r"<title>(.*?)</title>", it, re.S).group(1))
-            link = re.search(r"<link>(.*?)</link>", it, re.S).group(1)
-            pub = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
-            pub = pub.group(1)[:16] if pub else ""
-            rows.append((pub, title, link))
+        for q in GNEWS_QUERIES:
+            text = fetch(
+                "https://news.google.com/rss/search?q="
+                + urllib.parse.quote(f"{q} when:7d")
+                + "&hl=ja&gl=JP&ceid=JP:ja"
+            )
+            for it in re.findall(r"<item>(.*?)</item>", text, re.S):
+                title = dec(re.search(r"<title>(.*?)</title>", it, re.S).group(1))
+                link = re.search(r"<link>(.*?)</link>", it, re.S).group(1)
+                pub = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+                pub = pub.group(1)[:16] if pub else ""
+                # Google matches body text too; keep titles that name the area.
+                if AREA_RE.search(title):
+                    rows.append((pub, title, link))
         return rows
-    if name == "ceek":
-        items = extract(
-            "https://news.ceek.jp/search.cgi?q=%E9%8A%80%E5%BA%A7",
-            lambda h: h and h.startswith("http") and "ceek.jp" not in h,
-        )
-        # ceek's 銀座 search matches body text too; most rows are unrelated.
-        rows = [(None, t, href) for t, href in items if AREA_RE.search(t)]
-        return rows
+    if name == "ginza_keizai":
+        return list_ginza_keizai()
+    if name == "matsuya":
+        return list_matsuya()
     if name == "walkerplus":
         return list_walkerplus()
     if name == "enjoytokyo":
         return list_enjoytokyo()
     cfg = SOURCES[name]
     items = extract(cfg["url"], cfg["href_filter"], cfg["base"])
+    if cfg.get("canon"):
+        merged = {}
+        for t, href in items:
+            u = cfg["canon"](href)
+            if u not in merged or len(t) > len(merged[u]):
+                merged[u] = t
+        items = [(t, u) for u, t in merged.items()]
     if cfg.get("area_filter"):
         items = [(t, href) for t, href in items if AREA_RE.search(f"{t} {href}")]
     return [(None, t, href) for t, href in items]
 
 
-ALL_SOURCES = list(SOURCES) + ["enjoytokyo", "walkerplus", "gnews", "ceek"]
+# Google News queries. The bare "銀座" query was mostly columns, rankings and
+# celebrity stories (368 of 495 logged rows were low_value), so search for
+# event/opening words instead, plus 有楽町/日比谷 which "銀座" never matched.
+GNEWS_QUERIES = [
+    "銀座 開催",
+    "銀座 ポップアップ",
+    "銀座 オープン",
+    "銀座 (閉店 OR 閉館 OR 営業終了)",
+    "有楽町 開催",
+    "日比谷 開催",
+    "築地 開催",
+]
+
+ALL_SOURCES = list(SOURCES) + ["ginza_keizai", "matsuya", "enjoytokyo", "walkerplus", "gnews"]
 
 
 def cmd_list(args):
@@ -545,7 +625,7 @@ def cmd_detail(args):
 
 def detail_facts(url):
     text = fetch(url)
-    title = re.search(r"<title>(.*?)</title>", text, re.S)
+    title = re.search(r"<title[^>]*>(.*?)</title>", text, re.S)
     ogimg = re.search(r'<meta property="og:image" content="([^"]+)"', text)
     ogdesc = re.search(r'<meta property="og:description" content="([^"]+)"', text)
     body = re.sub(r"<script[\s\S]*?</script>", " ", text)
@@ -628,7 +708,7 @@ def load_existing_source_urls():
     already harvested under this exact URL, so a repeat pass over the same
     primary/aggregator sources doesn't re-surface hundreds of already-written
     items (collabocafe/kotobukiya/gamers/atre/etc. reuse stable URLs across
-    passes; gnews/ceek do NOT because they wrap a fresh Google News redirect
+    passes; gnews do NOT because they wrap a fresh Google News redirect
     token each crawl, so this optimization mainly helps the non-news sources)."""
     if not ARTICLES_JSON.exists():
         return set()
