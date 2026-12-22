@@ -539,6 +539,10 @@
       {
         "label": "RBB TODAY 記事",
         "url": "https://www.rbbtoday.com/article/2026/11/05/255463.html"
+      },
+      {
+        "label": "開店閉店.com 記事",
+        "url": "https://kaiten-heiten.com/ginza-hassan/"
       }
     ]
   },
@@ -6285,6 +6289,10 @@
         {
           "label": "PR TIMES プレスリリース",
           "url": "https://prtimes.jp/main/html/rd/p/000000018.000098371.html"
+        },
+        {
+          "label": "開店閉店.com 記事",
+          "url": "https://kaiten-heiten.com/oginoya-ginzachaya/"
         }
       ],
       "id": 154
