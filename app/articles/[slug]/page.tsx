@@ -23,6 +23,7 @@ import {
 } from "@/lib/articles"
 import { formatDateRange, formatDotDate, getToday } from "@/lib/date"
 import { googleMapsUrl, PlaceMap } from "@/components/elements/place-map"
+import { ShareButtons } from "@/components/elements/share-buttons"
 import { jsonLdScript, toOffer, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
 import { getArticleSpot, getSameSpotArticles } from "@/lib/spots"
@@ -300,6 +301,12 @@ const Page = async ({ params }: Props) => {
       <div
         className="article__body"
         dangerouslySetInnerHTML={{ __html: html }}
+      />
+
+      <ShareButtons
+        url={articleUrl}
+        title={article.title}
+        slug={article.slug}
       />
 
       <InArticleAd />
