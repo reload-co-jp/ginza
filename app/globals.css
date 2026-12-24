@@ -800,6 +800,48 @@ h3 {
   color: var(--color-gold-strong);
 }
 
+.share {
+  margin: 2.5rem 0 1.5rem;
+}
+
+.share__title {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.share__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.share__button {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0.25rem 1.125rem;
+  text-decoration: none;
+}
+
+.share__button:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-strong);
+}
+
+.share__status {
+  color: var(--color-ink-soft);
+  font-size: 0.8125rem;
+  min-height: 1.8em;
+}
+
 .article__sources {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
