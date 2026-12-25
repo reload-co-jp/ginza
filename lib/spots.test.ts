@@ -5,11 +5,13 @@ import {
   getArticleSpot,
   getArticlesBySpotId,
   getEventsNearSpot,
+  getNearbyRestaurants,
   getNearbySpots,
   getSameSpotArticles,
   getSpotAccess,
   getSpotArticlesByStatus,
   getUsedSpots,
+  isRestaurant,
   spotCategories,
 } from "./spots"
 
@@ -73,6 +75,14 @@ describe("spot details", () => {
     expect(nearby.map((s) => s.id)).not.toContain(spot.id)
     const meters = nearby.map((s) => s.meters)
     expect(meters).toEqual([...meters].sort((a, b) => a - b))
+  })
+
+  it("separates nearby restaurants from other spots", () => {
+    const spot = getAllSpots().find((s) => s.id === "ginza-six")!
+    expect(getNearbySpots(spot).some(isRestaurant)).toBe(false)
+    const restaurants = getNearbyRestaurants(spot)
+    expect(restaurants).toHaveLength(6)
+    expect(restaurants.every(isRestaurant)).toBe(true)
   })
 
   it("lists active events near a spot, excluding its own", () => {

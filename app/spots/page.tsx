@@ -4,7 +4,12 @@ import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import { getAllAreas, getEventStatus } from "@/lib/articles"
 import { getToday } from "@/lib/date"
-import { getAllSpots, getArticlesBySpotId } from "@/lib/spots"
+import {
+  getAllSpots,
+  getArticlesBySpotId,
+  getSpotLabel,
+  isRestaurant,
+} from "@/lib/spots"
 
 export const metadata: Metadata = {
   title: "スポット別 銀座のイベント情報・アクセス",
@@ -39,22 +44,33 @@ const Page = () => {
       <PageHeader
         eyebrow="Spots"
         title="スポット別 銀座のイベント"
-        lead={`百貨店・商業施設・美術館・劇場・公園など、銀座・有楽町・日比谷・築地・京橋の${spots.length}スポットについて、開催中と開催予定のイベント、アクセスをまとめています。`}
+        lead={`百貨店・商業施設・美術館・劇場・公園・飲食店など、銀座・有楽町・日比谷・築地・京橋の${spots.length}スポットについて、開催中と開催予定のイベント、アクセスをまとめています。`}
       />
-      {getAllAreas().map((area) => {
-        const list = spots.filter((s) => s.areaId === area.id)
+      {[
+        ...getAllAreas().map((area) => ({ area, restaurants: false })),
+        ...getAllAreas().map((area) => ({ area, restaurants: true })),
+      ].map(({ area, restaurants }) => {
+        const list = spots.filter(
+          (s) => s.areaId === area.id && isRestaurant(s) === restaurants
+        )
         if (list.length === 0) return null
         return (
-          <Section key={area.id} eyebrow="Area" title={area.name}>
+          <Section
+            key={`${area.id}-${restaurants}`}
+            eyebrow={restaurants ? "Restaurants" : "Area"}
+            title={restaurants ? `${area.name}の飲食店` : area.name}
+          >
             <ul className="area-list">
               {list.map((spot) => (
                 <li key={spot.id}>
                   <Link href={`/spots/${spot.id}/`} className="area-list__link">
                     <span className="area-list__name">
-                      {spot.name}のイベント
+                      {getSpotLabel(spot)}
                     </span>
                     <span className="area-list__count">
-                      {spot.category}・開催中・予定 {spot.active}件
+                      {spot.category}
+                      {(!restaurants || spot.active > 0) &&
+                        `・開催中・予定 ${spot.active}件`}
                     </span>
                     <span className="area-list__desc">{spot.description}</span>
                   </Link>

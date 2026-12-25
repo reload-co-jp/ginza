@@ -13,11 +13,14 @@ import {
   getAllSpots,
   getArticlesBySpotId,
   getEventsNearSpot,
+  getNearbyRestaurants,
   getNearbySpots,
   getSpotAccess,
   getSpotArticlesByStatus,
   getSpotById,
+  getSpotLabel,
   getSpotSchemaType,
+  isRestaurant,
 } from "@/lib/spots"
 
 type Props = { params: Promise<{ spot: string }> }
@@ -38,7 +41,9 @@ export const generateMetadata = async ({
   const title =
     ongoing.length + upcoming.length > 0
       ? `${spot.name}のイベント情報【${month}】開催中・開催予定・アクセス`
-      : `${spot.name}のイベント情報・アクセス【${month}】`
+      : isRestaurant(spot)
+        ? `${spot.name}の場所・アクセス・周辺のイベント【${month}】`
+        : `${spot.name}のイベント情報・アクセス【${month}】`
   const [nearest] = getSpotAccess(spot)
   const description = [
     ongoing.length + upcoming.length > 0
@@ -74,6 +79,7 @@ const Page = async ({ params }: Props) => {
   const access = getSpotAccess(spot)
   const nearbyEvents = getEventsNearSpot(spot, today)
   const nearbySpots = getNearbySpots(spot)
+  const nearbyRestaurants = getNearbyRestaurants(spot)
   const coords =
     spot.latitude != null && spot.longitude != null
       ? { latitude: spot.latitude, longitude: spot.longitude }
@@ -144,7 +150,7 @@ const Page = async ({ params }: Props) => {
       />
       <PageHeader
         eyebrow={`Spot · ${spot.category}`}
-        title={`${spot.name}のイベント`}
+        title={getSpotLabel(spot)}
         lead={
           <>
             {spot.name}で開催中のイベントは<strong>{ongoing.length}件</strong>
@@ -306,6 +312,23 @@ const Page = async ({ params }: Props) => {
           もあわせてチェック。
         </p>
       </Section>
+
+      {nearbyRestaurants.length > 0 && (
+        <Section eyebrow="Restaurants" title={`${spot.name}の近くの飲食店`}>
+          <ul className="area-list">
+            {nearbyRestaurants.map((s) => (
+              <li key={s.id}>
+                <Link href={`/spots/${s.id}/`} className="area-list__link">
+                  <span className="area-list__name">{s.name}</span>
+                  <span className="area-list__count">
+                    {s.category}・徒歩約{s.minutes}分
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {spotTags.length > 0 && (
         <Section eyebrow="Tags" title={`${spot.name}のイベントに関連するタグ`}>
