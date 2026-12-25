@@ -1,6 +1,12 @@
 import Link from "next/link"
 import { formatJaMonth, getEventMonths } from "@/lib/articles"
-import { getAllSpots, getArticlesBySpotId, getUsedSpots } from "@/lib/spots"
+import {
+  getAllSpots,
+  getArticlesBySpotId,
+  getSpotLabel,
+  getUsedSpots,
+  isRestaurant,
+} from "@/lib/spots"
 
 /** スポット別イベントページへのリンク一覧。 */
 export const SpotLinks = ({
@@ -12,7 +18,7 @@ export const SpotLinks = ({
   limit?: number
   excludeId?: string
   areaId?: string
-  /** 記事のないスポットも含める（記事数の多い順のあとに並ぶ） */
+  /** 記事のないスポットも含める（記事数の多い順のあとに並ぶ。数の多い飲食店は除く） */
   includeEmpty?: boolean
 }) => {
   const used = getUsedSpots()
@@ -20,7 +26,7 @@ export const SpotLinks = ({
     ? [
         ...used,
         ...getAllSpots()
-          .filter((s) => !used.some((u) => u.id === s.id))
+          .filter((s) => !isRestaurant(s) && !used.some((u) => u.id === s.id))
           .map((s) => ({ ...s, count: getArticlesBySpotId(s.id).length })),
       ]
     : used
@@ -33,7 +39,7 @@ export const SpotLinks = ({
       {spots.map((spot) => (
         <li key={spot.id}>
           <Link href={`/spots/${spot.id}/`} className="tag-cloud__link">
-            {spot.name}のイベント
+            {getSpotLabel(spot)}
             <span className="tag-cloud__count">{spot.count}</span>
           </Link>
         </li>
