@@ -42,6 +42,7 @@ export const nenmatsuNenshiSections: FeatureSection[] = [
     slugs: [
       "matsuya-ginza-fukubukuro-hatsuuri-2027",
       "ginza-six-sale-shinshun-noh-2027",
+      "marronnier-the-sale-hatsuuri-2027",
       "ahres-lucky-mee-year-popup-ginza-mitsukoshi-2027",
       "tabekko-doubutsu-land-popup-ginza-mitsukoshi-2027",
       "jingisukan-jinkun-popup-hakuhinkan-ginza-2027",

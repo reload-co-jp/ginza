@@ -1104,3 +1104,15 @@
 {"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwaFhPUFhvTjdTaXBUWmFFdzBPTlBvNWFySndpZ1ppU2hXTWFrOFMwX2JBWmxKOC13QTJhU3YydF9CN1d2QS1kdnc5ZEZXNGgzNmVnTkZn0gFbQVVfeXFMT0pmUjVXNHRPZ3pkT0lxT0txMTdvU0hGS28zUTdaVjJaUkNSaUR1VkJMX1BqTVF6RExqcm8yRE1tbURnNjltUnFSbGdESFdjTzFPOEhQc2Q0dFpsWQ?oc=5", "reason": "low_value", "note": "2024年9月開業の古い記事の再配信", "checked": "2026-12-23"}
 {"url": "https://prtimes.jp/main/html/rd/p/000000053.000184560.html", "reason": "low_value", "note": "陽吉 銀座中央通り店の年末セール。リユース時計・宝飾の値引きのみで読者価値が低い", "checked": "2026-12-24"}
 {"url": "https://www.walkerplus.com/article/217517/", "reason": "event_ended", "note": "東京ミッドタウン日比谷のお正月は2019-2020年の記事の再配信", "checked": "2026-12-24"}
+{"url": "https://www.hibiya.tokyo-midtown.com/jp/event/7705/", "reason": "low_value", "note": "三井ショッピングパークのポイントアップデー（館内キャンペーン）", "checked": "2026-12-27"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000060.000039610.html", "reason": "low_value", "note": "企業の消火栓標識協賛看板の設置（来訪者向けではない）", "checked": "2026-12-27"}
+{"url": "https://www.matsuyaginza.com/jp/ginza/events/fairs/-20261226", "reason": "low_value", "note": "松屋銀座 地下ライブキッチンの年内福袋・年越しそば（年内で終了、小規模）", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2095767/", "reason": "out_of_scope_area", "note": "JOJO ARIMA（銀座エリア外）", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2044272/", "reason": "out_of_scope_area", "note": "ふるさと東京応援祭（渋谷）", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/1346278/", "reason": "out_of_scope_area", "note": "新宿ミナミルミ（新宿）", "checked": "2026-12-27"}
+{"url": "https://www.walkerplus.com/event/ar0313e623563/", "reason": "out_of_scope_area", "note": "雅叙園東京の百段階段（目黒）", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2096884/", "reason": "low_value", "note": "香川県の移住・転職相談会", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2048160/", "reason": "low_value", "note": "Tokyoボランティアフェスタ（東京国際フォーラム、ステージは事前申込制）", "checked": "2026-12-27"}
+{"url": "https://www.walkerplus.com/event/ar0313e629440/", "reason": "low_value", "note": "東京国際フォーラムの定期フリーマーケット", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2096718/", "reason": "low_value", "note": "ソニーストア銀座5階の鉄拳8スタチュー展示（1月6日まで、小規模）", "checked": "2026-12-27"}
+{"url": "https://www.enjoytokyo.jp/event/2096994/", "reason": "insufficient_facts", "note": "永井敬二コレクション展（会場が確認できない）", "checked": "2026-12-27"}
