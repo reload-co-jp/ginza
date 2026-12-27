@@ -16,6 +16,7 @@ import {
   getWeekendEvents,
 } from "@/lib/articles"
 import { formatDateRange, formatJaDate, getToday } from "@/lib/date"
+import { NENMATSU_NENSHI_RANGE } from "@/lib/nenmatsu-nenshi"
 
 const Page = () => {
   const today = getToday()
@@ -57,6 +58,11 @@ const Page = () => {
             <Link href="/events/this-weekend/" className="button">
               今週末のイベント
             </Link>
+            {today <= NENMATSU_NENSHI_RANGE.to && (
+              <Link href="/events/nenmatsu-nenshi/" className="button">
+                年末年始のおすすめ
+              </Link>
+            )}
           </div>
         </div>
         <Link href={`/articles/${featured.slug}/`} className="hero__feature">

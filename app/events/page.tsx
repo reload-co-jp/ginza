@@ -89,7 +89,10 @@ const Page = () => {
             <strong>{weekend.length}件</strong>
             です。開催中は終了が近い順、開催予定は開始が近い順に並べています。
             <Link href="/events/today/">今日行けるイベント</Link>・
-            <Link href="/events/this-weekend/">今週末のイベント</Link>
+            <Link href="/events/this-weekend/">今週末のイベント</Link>・
+            <Link href="/events/nenmatsu-nenshi/">
+              年末年始のおすすめイベント
+            </Link>
             もチェック。
           </>
         }

@@ -23,6 +23,7 @@ const staticPaths = [
   "/events/today/",
   "/events/this-weekend/",
   "/events/upcoming/",
+  "/events/nenmatsu-nenshi/",
   "/spots/",
   "/areas/",
   "/tags/",
