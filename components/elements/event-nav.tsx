@@ -1,5 +1,8 @@
 import Link from "next/link"
 import { formatJaMonth, getEventMonths } from "@/lib/articles"
+import { getIndexableThemes } from "@/lib/event-themes"
+import { getUsedGenres } from "@/lib/restaurants"
+import { getStationPages } from "@/lib/stations"
 import {
   getAllSpots,
   getArticlesBySpotId,
@@ -70,5 +73,58 @@ export const MonthLinks = ({
         )}
       </li>
     ))}
+  </ul>
+)
+
+/** テーマ別イベントページへのリンク一覧（開催中・開催予定が少ないテーマは出さない）。 */
+export const ThemeLinks = ({
+  today,
+  excludeId,
+}: {
+  today: string
+  excludeId?: string
+}) => (
+  <ul className="tag-cloud">
+    {getIndexableThemes(today)
+      .filter((theme) => theme.id !== excludeId)
+      .map((theme) => (
+        <li key={theme.id}>
+          <Link href={`/events/theme/${theme.id}/`} className="tag-cloud__link">
+            {theme.name}
+            <span className="tag-cloud__count">{theme.count}</span>
+          </Link>
+        </li>
+      ))}
+  </ul>
+)
+
+/** 駅別ページへのリンク一覧。 */
+export const StationLinks = ({ excludeId }: { excludeId?: string }) => (
+  <ul className="tag-cloud">
+    {getStationPages()
+      .filter((station) => station.id !== excludeId)
+      .map((station) => (
+        <li key={station.id}>
+          <Link href={`/stations/${station.id}/`} className="tag-cloud__link">
+            {station.name}周辺
+          </Link>
+        </li>
+      ))}
+  </ul>
+)
+
+/** 飲食店のジャンル別ページへのリンク一覧。 */
+export const GenreLinks = ({ excludeId }: { excludeId?: string }) => (
+  <ul className="tag-cloud">
+    {getUsedGenres()
+      .filter((genre) => genre.id !== excludeId)
+      .map((genre) => (
+        <li key={genre.id}>
+          <Link href={`/restaurants/${genre.id}/`} className="tag-cloud__link">
+            {genre.name}
+            <span className="tag-cloud__count">{genre.count}</span>
+          </Link>
+        </li>
+      ))}
   </ul>
 )

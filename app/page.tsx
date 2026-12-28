@@ -1,6 +1,11 @@
 import Link from "next/link"
 import { ArticleGrid } from "@/components/elements/article-card"
-import { SpotLinks } from "@/components/elements/event-nav"
+import {
+  GenreLinks,
+  SpotLinks,
+  StationLinks,
+  ThemeLinks,
+} from "@/components/elements/event-nav"
 import { Section } from "@/components/elements/page-header"
 import {
   getAllAreas,
@@ -137,11 +142,33 @@ const Page = () => {
       </Section>
 
       <Section
+        eyebrow="Themes"
+        title="テーマ別のイベント"
+        more={<Link href="/events/theme/">テーマ一覧 →</Link>}
+      >
+        <ThemeLinks today={today} />
+      </Section>
+      <Section
+        eyebrow="Stations"
+        title="駅から探す"
+        more={<Link href="/stations/">駅一覧 →</Link>}
+      >
+        <StationLinks />
+      </Section>
+      <Section
         eyebrow="Spots"
         title="スポットからイベントを探す"
         more={<Link href="/spots/">スポット一覧 →</Link>}
       >
         <SpotLinks limit={12} />
+      </Section>
+
+      <Section
+        eyebrow="Restaurants"
+        title="銀座・築地の飲食店をジャンルから探す"
+        more={<Link href="/restaurants/">飲食店一覧 →</Link>}
+      >
+        <GenreLinks />
       </Section>
 
       <Section eyebrow="Area" title="エリアから探す">
@@ -160,7 +187,7 @@ const Page = () => {
         </ul>
       </Section>
 
-      <Section eyebrow="Tags" title="テーマから探す">
+      <Section eyebrow="Tags" title="タグから探す">
         <ul className="tag-cloud">
           {getUsedTags().map((tag) => (
             <li key={tag.id}>

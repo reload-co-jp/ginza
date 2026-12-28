@@ -12,7 +12,10 @@ import {
 } from "@/lib/articles"
 import { getToday } from "@/lib/date"
 import { absoluteUrl } from "@/lib/site"
+import { getIndexableThemes, getThemeEvents } from "@/lib/event-themes"
+import { getUsedGenres } from "@/lib/restaurants"
 import { getAllSpots, getArticlesBySpotId } from "@/lib/spots"
+import { getEventsNearStation, getStationPages } from "@/lib/stations"
 
 export const dynamic = "force-static"
 
@@ -24,7 +27,10 @@ const staticPaths = [
   "/events/this-weekend/",
   "/events/upcoming/",
   "/events/nenmatsu-nenshi/",
+  "/events/theme/",
   "/spots/",
+  "/restaurants/",
+  "/stations/",
   "/areas/",
   "/tags/",
   "/about/",
@@ -65,6 +71,25 @@ const sitemap = (): MetadataRoute.Sitemap => {
         priority: list.length > 0 ? 0.7 : 0.5,
       }
     }),
+    ...getIndexableThemes(getToday()).map((theme) => ({
+      url: absoluteUrl(`/events/theme/${theme.id}/`),
+      lastModified: getLatestModifiedIso(getThemeEvents(theme)),
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
+    ...getStationPages().map((station) => ({
+      url: absoluteUrl(`/stations/${station.id}/`),
+      lastModified: getLatestModifiedIso(
+        getEventsNearStation(station, getToday())
+      ),
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
+    ...getUsedGenres().map((genre) => ({
+      url: absoluteUrl(`/restaurants/${genre.id}/`),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
     // 終了した月は検索需要が薄いので、今月以降だけ載せる
     ...getEventMonths(getToday())
       .filter((month) => month >= getToday().slice(0, 7))

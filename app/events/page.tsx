@@ -2,7 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
-import { MonthLinks, SpotLinks } from "@/components/elements/event-nav"
+import {
+  MonthLinks,
+  SpotLinks,
+  StationLinks,
+  ThemeLinks,
+} from "@/components/elements/event-nav"
 import { PageHeader, Section } from "@/components/elements/page-header"
 import {
   formatJaMonth,
@@ -111,6 +116,20 @@ const Page = () => {
           today={today}
           emptyMessage="開催予定のイベント記事はありません。"
         />
+      </Section>
+      <Section
+        eyebrow="Themes"
+        title="テーマ別に探す"
+        more={<Link href="/events/theme/">テーマ一覧 →</Link>}
+      >
+        <ThemeLinks today={today} />
+      </Section>
+      <Section
+        eyebrow="Stations"
+        title="駅から探す"
+        more={<Link href="/stations/">駅一覧 →</Link>}
+      >
+        <StationLinks />
       </Section>
       <Section
         eyebrow="Spots"

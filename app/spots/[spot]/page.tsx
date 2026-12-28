@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Fragment } from "react"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { PlaceMap, googleMapsUrl } from "@/components/elements/place-map"
@@ -9,6 +10,7 @@ import { formatJaMonth, getAreaById, getArticleTags } from "@/lib/articles"
 import { getToday } from "@/lib/date"
 import { jsonLdScript, toPostalAddress } from "@/lib/json-ld"
 import { absoluteUrl, siteName } from "@/lib/site"
+import { getRestaurantGenres } from "@/lib/restaurants"
 import {
   getAllSpots,
   getArticlesBySpotId,
@@ -77,6 +79,7 @@ const Page = async ({ params }: Props) => {
     today
   )
   const access = getSpotAccess(spot)
+  const genres = getRestaurantGenres(spot)
   const nearbyEvents = getEventsNearSpot(spot, today)
   const nearbySpots = getNearbySpots(spot)
   const nearbyRestaurants = getNearbyRestaurants(spot)
@@ -190,6 +193,19 @@ const Page = async ({ params }: Props) => {
         <dl className="event-box__list">
           <dt>種類</dt>
           <dd>{spot.category}</dd>
+          {genres.length > 0 && (
+            <>
+              <dt>ジャンル</dt>
+              <dd>
+                {genres.map((g, i) => (
+                  <Fragment key={g.id}>
+                    {i > 0 && "、"}
+                    <Link href={`/restaurants/${g.id}/`}>{g.name}</Link>
+                  </Fragment>
+                ))}
+              </dd>
+            </>
+          )}
           {spot.aliases && spot.aliases.length > 0 && (
             <>
               <dt>別名</dt>

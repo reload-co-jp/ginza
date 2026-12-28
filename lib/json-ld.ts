@@ -1,3 +1,5 @@
+import { absoluteUrl, siteName } from "./site"
+
 /**
  * <script type="application/ld+json"> 埋め込み用のシリアライズ。
  * "</script>" で タグが閉じないよう "<" をエスケープする。
@@ -42,3 +44,38 @@ export const toOffer = (price: string, url: string) => {
     url,
   }
 }
+
+/** 一覧ページ（CollectionPage + ItemList）の構造化データ。path はサイト内パス。 */
+export const toCollectionPage = ({
+  path,
+  name,
+  description,
+  dateModified,
+  items,
+}: {
+  path: string
+  name: string
+  description?: string
+  dateModified?: string
+  items: { path: string; name: string }[]
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": absoluteUrl(path),
+  url: absoluteUrl(path),
+  name,
+  ...(description && { description }),
+  inLanguage: "ja",
+  ...(dateModified && { dateModified }),
+  isPartOf: { "@type": "WebSite", name: siteName, url: absoluteUrl("/") },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(item.path),
+      name: item.name,
+    })),
+  },
+})

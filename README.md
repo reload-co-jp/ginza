@@ -36,12 +36,17 @@ pnpm harvest:auto        # 収集 → Claude Code で記事化 → 検証（要 
 - `/events/this-weekend/` 今週末のイベント
 - `/events/upcoming/` これから始まるイベント
 - `/events/month/[YYYY-MM]/` 月別のイベント（その月に1日でも開催されるもの）
+- `/events/theme/`、`/events/theme/[theme]/` テーマ別のイベント（入場無料、展覧会、アフタヌーンティーなど。定義は `lib/event-themes.ts`）
+- `/stations/`、`/stations/[station]/` 駅別（徒歩10分以内のイベント・施設・飲食店。対象は `lib/geo.ts` で `id` を付けた駅）
+- `/restaurants/`、`/restaurants/[genre]/` 飲食店のジャンル別（定義は `lib/restaurants.ts`。店名と説明文から自動で分類）
 - `/spots/`、`/spots/[spot]/` スポット（会場）別のイベント
 - `/areas/`、`/areas/[area]/` エリア別
 - `/tags/`、`/tags/[id]/` タグ別
 - `/search/` 記事検索（クライアントサイド、`noindex`）
 - `/about/`、`/privacy/`
 - `/rss.xml`、`/sitemap.xml`、`/news-sitemap.xml`、`/robots.txt`
+
+テーマ別ページは、開催中・開催予定のイベントが3件未満になると `noindex` になり、サイトマップとリンク一覧から外れます。件数が戻れば自動で復帰します。ジャンル別ページは5店舗以上のジャンルだけ作られます。
 
 「今日」「今週末」などの判定はビルド時の日本時間で行います。毎日再ビルドすることで表示を更新します。`GINZA_TODAY=2026-12-24 pnpm build` のように日付を固定して確認できます。
 
