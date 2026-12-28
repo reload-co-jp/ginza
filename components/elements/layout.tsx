@@ -51,6 +51,15 @@ export const Footer = () => (
           </li>
         ))}
         <li>
+          <Link href="/events/theme/">テーマ別イベント</Link>
+        </li>
+        <li>
+          <Link href="/stations/">駅から探す</Link>
+        </li>
+        <li>
+          <Link href="/restaurants/">飲食店</Link>
+        </li>
+        <li>
           <Link href="/tags/">タグ一覧</Link>
         </li>
         <li>

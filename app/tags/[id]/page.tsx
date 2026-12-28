@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
 import { PageHeader } from "@/components/elements/page-header"
 import { getArticlesByTagId, getTagById, getUsedTags } from "@/lib/articles"
 import { getToday } from "@/lib/date"
+import { getIndexableThemes } from "@/lib/event-themes"
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -29,6 +31,8 @@ const Page = async ({ params }: Props) => {
   const tag = getTagById(Number((await params).id))
   if (!tag) notFound()
   const articles = getArticlesByTagId(tag.id)
+  const today = getToday()
+  const theme = getIndexableThemes(today).find((t) => t.tagId === tag.id)
   return (
     <div id="content">
       <Breadcrumbs
@@ -37,11 +41,22 @@ const Page = async ({ params }: Props) => {
       <PageHeader
         eyebrow="Tag"
         title={`#${tag.name}`}
-        lead={`「${tag.name}」の記事は${articles.length}件です。`}
+        lead={
+          <>
+            「{tag.name}」の記事は{articles.length}件です。
+            {theme && (
+              <>
+                開催中・開催予定だけを見るなら
+                <Link href={`/events/theme/${theme.id}/`}>{theme.title}</Link>
+                へ。
+              </>
+            )}
+          </>
+        }
       />
       <ArticleGrid
         articles={articles}
-        today={getToday()}
+        today={today}
         headingLevel="h2"
         eagerCount={3}
       />
