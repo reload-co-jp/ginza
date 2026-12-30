@@ -6531,6 +6531,10 @@
         {
           "label": "コラボカフェ 記事",
           "url": "https://collabo-cafe.com/events/collabo/mymelody-sunaoni-ikiteiru-ten-ginza-2027/"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2096652/"
         }
       ],
       "event": {
@@ -7221,6 +7225,10 @@
         {
           "label": "PR TIMES プレスリリース",
           "url": "https://prtimes.jp/main/html/rd/p/000000179.000093838.html"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2097843/"
         }
       ],
       "event": {
@@ -7671,6 +7679,10 @@
         {
           "label": "Tokyo Art Beat 展覧会情報",
           "url": "https://www.tokyoartbeat.com/events/-/Three-Artists-Three-Forms-of-Prayer/zushiya-ginza-b1-gallery/2026-12-19"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2097795/"
         }
       ],
       "event": {
@@ -8212,6 +8224,10 @@
         {
           "label": "PR TIMES プレスリリース（株式会社ロフト）",
           "url": "https://prtimes.jp/main/html/rd/p/000001887.000018324.html"
+        },
+        {
+          "label": "レッツエンジョイ東京 イベントページ",
+          "url": "https://www.enjoytokyo.jp/event/2097945/"
         }
       ],
       "event": {
@@ -8964,5 +8980,289 @@
         "reservation": true
       },
       "id": 219
+    },
+    {
+      "title": "2000年以降生まれの作家4人のグループ展「ZERO ZERO : FIRST SIGNAL」、銀座8丁目のベーカリーカフェで1月12日から",
+      "seoTitle": "ZERO ZERO FIRST SIGNAL 銀座 EMBASSY TOKYO グループ展 2027",
+      "slug": "zero-zero-first-signal-embassy-tokyo-ginza-2027",
+      "summary": "2000年以降に生まれた作家によるアートプロジェクト「ZERO ZERO」のグループ展「ZERO ZERO : FIRST SIGNAL」が、2027年1月12日（火）〜3月14日（日）に銀座8丁目のベーカリーカフェ「EMBASSY TOKYO with BREAD, ESPRESSO&」で開かれる。市川慧、上條陽斗、清武亮平、ほのかの4人が出展。入場無料。",
+      "content": "## 概要\n\nオフィスや日常空間をアートで彩るプログラム「Art-Hack」と、2000年以降生まれの作家によるプロジェクト「ZERO ZERO」の展示。2027年6月のグループ展「ZERO ZERO Vol.1」に先立つ序章の展示シリーズと位置づけられている。パンとコーヒーを楽しみながら作品を見られる。\n\n## 出展作家\n\n4人とも2000〜2003年に東京都で生まれた。\n\n- **市川慧**: 西洋絵画の写実と平面的なキャラクターを一枚に描く\n- **上條陽斗**: 棒のしなりから構造をつくる\n- **清武亮平**: 絵画から畑や特撮まで形式を横断する\n- **ほのか**: 岩絵具や金属箔で紫の画面をつくる\n\n展示作品は購入できる。オンラインストアでの販売は1月12日10:00から。\n\n## 開催情報\n\n- **会期**: 2027年1月12日（火）〜3月14日（日）\n- **会場**: EMBASSY TOKYO with BREAD, ESPRESSO&（ニッタビル3階）\n- **住所**: 東京都中央区銀座8-2-1 ニッタビル3F\n- **時間**: 10:00〜17:00（L.O. 16:30）。1月の土曜・日曜は休業（2月からは全日営業の予定）\n- **料金**: 入場無料（飲食代は別途）\n- **アクセス**: JR・東京メトロ銀座線・都営浅草線 新橋駅から徒歩約4分\n\n## こんな人におすすめ\n\n- これから活動を広げる若い作家の作品をカフェで気軽に見たい人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        4,
+        5,
+        11
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/zero-zero-first-signal-embassy-tokyo-ginza-2027.jpg",
+        "alt": "「ZERO ZERO : FIRST SIGNAL」のキービジュアル",
+        "width": 890,
+        "height": 1260,
+        "sourceLabel": "PR TIMES（株式会社アートリープ）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000014.000167892.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（株式会社アートリープ）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000014.000167892.html"
+        }
+      ],
+      "event": {
+        "venue": "EMBASSY TOKYO with BREAD, ESPRESSO&（ニッタビル3階）",
+        "address": "東京都中央区銀座8-2-1 ニッタビル3F",
+        "latitude": 35.670177,
+        "longitude": 139.75975,
+        "startDate": "2027-01-12",
+        "endDate": "2027-03-14",
+        "hours": "10:00〜17:00（1月の土日は休業）",
+        "price": "入場無料（飲食代別途）",
+        "reservation": false
+      },
+      "id": 220
+    },
+    {
+      "title": "ヘラルボニー銀座店で新成人の記念撮影イベント、1月16日 スカーフやネクタイを身につけて撮影、参加無料",
+      "seoTitle": "ヘラルボニー 成人記念撮影 銀座 2027 HERALBONY LABORATORY GINZA",
+      "slug": "heralbony-seijin-kinen-satsuei-ginza-2027",
+      "summary": "ヘラルボニーが2027年1月16日（土）、銀座2丁目の「HERALBONY LABORATORY GINZA」で、2026年度に成人を迎える人を対象にした成人記念撮影イベントを開く。HERALBONYのスカーフやネクタイを身につけてポートレートを撮影し、参加者には記念のスカーフを贈る。参加無料、定員24人の事前申込制。",
+      "content": "## 概要\n\n障害のある人をはじめ、さまざまな事情で成人式に参加できなかった人とともに節目を祝う企画。形式や正装にとらわれず、自分らしく節目を迎えるきっかけにすることを目指している。2026年2月に続く2回目で、前回は12人の新成人が参加した。\n\n## 内容\n\n- 着用するスカーフ・ネクタイは貸し出し。複数のアートから選べる\n- 撮影した写真データは後日届く\n- 参加者に記念のスカーフを贈呈（柄は選べない）\n- 撮影時間の目安は1人あたり約10〜15分\n\n## 申し込み\n\n- **対象**: 2026年度に成人を迎えた人・迎える人（2006年4月2日〜2007年4月1日生まれ）\n- **定員**: 24人（事前申込制・先着順）\n- **受付期間**: 2026年12月28日（月）〜2027年1月12日（火）23:59\n- 申し込みはヘラルボニーの申込ページで希望の時間枠を選ぶ。申し込み後に届く事前アンケートで、当日必要なサポートも伝えられる\n\n## 開催情報\n\n- **日時**: 2027年1月16日（土）11:00〜18:00\n- **会場**: HERALBONY LABORATORY GINZA 2階\n- **住所**: 東京都中央区銀座2-5-16 銀冨ビル2階\n- **参加費**: 無料\n\n## こんな人におすすめ\n\n- 成人式とは違う形で、自分らしい記念写真を残したい新成人とその家族",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        1,
+        11
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/heralbony-seijin-kinen-satsuei-ginza-2027.jpg",
+        "alt": "ヘラルボニーの成人記念撮影イベントの告知画像",
+        "width": 1200,
+        "height": 700,
+        "sourceLabel": "PR TIMES（株式会社ヘラルボニー）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000652.000039365.html"
+      },
+      "sources": [
+        {
+          "label": "ヘラルボニー 申込ページ",
+          "url": "https://heralbony.com/products/eventticket-270116"
+        },
+        {
+          "label": "PR TIMES プレスリリース（株式会社ヘラルボニー）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000652.000039365.html"
+        }
+      ],
+      "event": {
+        "venue": "HERALBONY LABORATORY GINZA 2階",
+        "address": "東京都中央区銀座2-5-16 銀冨ビル2階",
+        "latitude": 35.673866,
+        "longitude": 139.766541,
+        "startDate": "2027-01-16",
+        "endDate": "2027-01-16",
+        "hours": "11:00〜18:00",
+        "price": "無料",
+        "reservation": true
+      },
+      "id": 221
+    },
+    {
+      "title": "滝沢眞規子さんプロデュース「ADDITTLE BEAUTY」のポップアップが銀座ロフトで1月31日まで、会場限定セットや福袋",
+      "seoTitle": "ADDITTLE BEAUTY POP UP STORE 銀座ロフト 滝沢眞規子 2027",
+      "slug": "addittle-beauty-popup-ginza-loft-2027",
+      "summary": "モデルの滝沢眞規子さんがプロデュースするビューティーブランド「ADDITTLE BEAUTY」のポップアップストアが、銀座ロフト2階で2026年12月28日（月）〜2027年1月31日（日）に開かれている。会場限定のポーチ付きセットや、1月2日から数量限定の福袋を販売する。",
+      "content": "## 概要\n\nウエルビーイングビューティーブランド「ADDITTLE BEAUTY」の期間限定店。会場限定のセット品、福袋、購入金額に応じたノベルティを用意している。\n\n## 主な商品（税込）\n\n- **会場限定 シリコンポーチ付き限定ヘアケアセット**: 4,895円。ヘアミルクとヘアスプレーの現品、シャンプー・トリートメントのサシェ、夜用マスクなど\n- **会場限定 シリコンポーチ付き限定スキンケアセット**: 5,445円。マスクボックスリフィルとミストの現品など\n- **スキンケア全部福袋 2027**: 10,890円（1月2日から数量限定）\n- **ヘアケア全部福袋 2027**: 11,330円（1月2日から数量限定）\n\n福袋には滝沢さんのメッセージ（印刷）入りの年賀状風ポストカードが入る。\n\n## お買い上げプレゼント（なくなり次第終了）\n\n- 2,000円以上: オリジナルステッカー\n- 4,000円以上: 缶ミラー（全2色、色は選べない）\n- 6,000円以上: ヘアピンセット\n\n## 開催情報\n\n- **期間**: 2026年12月28日（月）〜2027年1月31日（日）\n- **会場**: 銀座ロフト 2階 美と健康雑貨売場 特設会場\n- **住所**: 東京都中央区銀座2-4-6 銀座ベルビア館\n- **休業日**: 2027年1月1日（金）\n\n## こんな人におすすめ\n\n- 新年の福袋や会場限定のコスメセットを探している人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        8
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/addittle-beauty-popup-ginza-loft-2027.jpg",
+        "alt": "「ADDITTLE BEAUTY POP UP STORE」の告知画像",
+        "width": 1260,
+        "height": 1260,
+        "sourceLabel": "PR TIMES（株式会社ロフト）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001889.000018324.html"
+      },
+      "sources": [
+        {
+          "label": "PR TIMES プレスリリース（株式会社ロフト）",
+          "url": "https://prtimes.jp/main/html/rd/p/000001889.000018324.html"
+        },
+        {
+          "label": "ウォーカープラス イベントページ",
+          "url": "https://www.walkerplus.com/event/ar0313e630282/"
+        }
+      ],
+      "event": {
+        "venue": "銀座ロフト 2階 特設会場",
+        "address": "東京都中央区銀座2-4-6 銀座ベルビア館",
+        "latitude": 35.673977,
+        "longitude": 139.766556,
+        "startDate": "2026-12-28",
+        "endDate": "2027-01-31",
+        "hours": "銀座ロフトの営業時間に準ずる（1月1日休業）",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 222
+    },
+    {
+      "title": "水彩画家・永山裕子さんの個展「花の暦」、銀座・和光のセイコーハウスホールで1月28日から 約80点、入場無料",
+      "seoTitle": "永山裕子水彩画展 花の暦 和光 セイコーハウスホール 2027",
+      "slug": "nagayama-yuko-hana-no-koyomi-wako-2027",
+      "summary": "銀座・和光が2027年1月28日（木）〜2月7日（日）、セイコーハウス6階のセイコーハウスホールで「永山裕子水彩画展 ―花の暦―」を開く。和光では2回目の個展で、四季の花を中心に風景や動物、果物を描いた水彩画などを展示する。入場無料。",
+      "content": "## 概要\n\n「もっと自由に、もっと楽しく」を信条とする水彩画家・永山裕子さんの個展。四季折々の花を中心に、風景や動物、果物などをモチーフにした水彩画を並べる。3枚組の大作「80 Flowers」などを展示する。\n\n## 永山裕子さん\n\n1963年東京都生まれ。1985年に東京藝術大学油画科を卒業し、1987年に同大学院を修了。現在は武蔵野美術大学客員教授。\n\n## 注意点\n\n- 来場者が多い場合は入場制限を行うことがある\n- 撮影を希望する場合は営業時間外に受け付ける\n\n## 開催情報\n\n- **会期**: 2027年1月28日（木）〜2月7日（日）、会期中無休\n- **時間**: 11:00〜19:00（最終日は17:00まで）\n- **会場**: セイコーハウスホール（セイコーハウス6階）\n- **住所**: 東京都中央区銀座4-5-11\n- **料金**: 入場無料\n- **問い合わせ**: 和光（03-3562-2111）\n\n## こんな人におすすめ\n\n- 花をテーマにした色彩豊かな水彩画を見たい人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        4,
+        5,
+        11
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/nagayama-yuko-hana-no-koyomi-wako-2027.jpg",
+        "alt": "永山裕子さんの作品「80 Flowers」（3枚組作品の一部）",
+        "width": 1080,
+        "height": 1134,
+        "sourceLabel": "PR TIMES（株式会社 和光）",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000375.000025779.html"
+      },
+      "sources": [
+        {
+          "label": "和光 公式サイト 展覧会",
+          "url": "https://www.wako.co.jp/f/exhibitions/"
+        },
+        {
+          "label": "PR TIMES プレスリリース（株式会社 和光）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000375.000025779.html"
+        },
+        {
+          "label": "Koubo 記事",
+          "url": "https://koubo.jp/article/154384"
+        }
+      ],
+      "event": {
+        "venue": "セイコーハウスホール（セイコーハウス6階）",
+        "address": "東京都中央区銀座4-5-11",
+        "latitude": 35.671604,
+        "longitude": 139.764832,
+        "startDate": "2027-01-28",
+        "endDate": "2027-02-07",
+        "hours": "11:00〜19:00（最終日は17:00まで）",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 223
+    },
+    {
+      "title": "アロフト東京銀座のバーで推し活プラン「Dive in Blue」、1月1日から 青のカクテルとメッセージ入りデザート",
+      "seoTitle": "アロフト東京銀座 W XYZ Bar Dive in Blue 推し活 2027",
+      "slug": "aloft-ginza-dive-in-blue-oshikatsu-2027",
+      "summary": "アロフト by マリオット東京銀座1階のバー「W XYZ Bar」が、2027年1月1日（金・祝）から青をテーマにした推し活プラン「Dive in Blue ～推しと過ごす、青の特等席～」を始める。ブース席を2時間使え、青のオリジナルカクテル1杯と、メッセージを添えたデザートプレートが付く。3,800円。",
+      "content": "## 概要\n\nブルーネオンやライティングで知られるバーの空間を生かした推し活プラン。推しのアクリルスタンドやぬいぐるみと一緒に写真を撮れる。\n\n## 内容\n\n- **カクテル**: 「Twinkling star」「Green Addiction」「Angel Mood」「Midnight Crush」「Cotton Sky」から1杯\n- **デザート**: 宇宙を旅する世界観をイメージした「ボネ・ア・ラ・モード」。希望のメッセージを添えて提供する（推しの誕生日や記念日などに）\n\n## 利用情報\n\n- **開始日**: 2027年1月1日（金・祝）\n- **時間**: 15:00〜、18:00〜の回（土曜・日曜・祝日は12:00〜の回もあり）、2時間制\n- **人数**: 各回2組まで、1組3人まで\n- **料金**: 3,800円\n- **予約**: TableCheckの専用ページから\n- **会場**: アロフト by マリオット東京銀座 1階 W XYZ Bar\n- **住所**: 東京都中央区銀座6-14-3\n\n## こんな人におすすめ\n\n- 推しの誕生日や記念日を銀座で祝いたい人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        7
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/aloft-ginza-dive-in-blue-oshikatsu-2027.jpg",
+        "alt": "アロフト東京銀座「Dive in Blue」のカクテルとデザート",
+        "width": 1200,
+        "height": 900,
+        "sourceLabel": "銀座経済新聞",
+        "sourceUrl": "https://ginza.keizai.biz/headline/4548/"
+      },
+      "sources": [
+        {
+          "label": "W XYZ Bar 公式サイト",
+          "url": "https://www.wxyzbarataloftginza.com/"
+        },
+        {
+          "label": "銀座経済新聞 記事",
+          "url": "https://ginza.keizai.biz/headline/4548/"
+        },
+        {
+          "label": "Have a Good Holiday 記事",
+          "url": "https://www.haveagood-holiday.com/en/articles/aloft-tokyo-ginza-w-xyz-bar-dive-in-blue-oshi-katsu-2027"
+        }
+      ],
+      "id": 224
+    },
+    {
+      "title": "資生堂パーラー銀座本店レストランで冬の「シェフのお薦めコース」、寒ブリやキジ 1月8日から",
+      "seoTitle": "資生堂パーラー 銀座本店レストラン シェフのお薦めコース 2027年1月",
+      "slug": "shiseido-parlour-ginza-winter-course-2027",
+      "summary": "「資生堂パーラー 銀座本店レストラン」が2027年1月8日から31日まで、寒ブリやキジ、キンカンなど冬の食材を使った「シェフのお薦めコース」（8,500円〜）を提供する。マンスリーメニューとして飛騨牛の煮込みハンバーグとフォアグラのポワレも用意する。",
+      "content": "## 概要\n\n時季に合わせたメニューを出している資生堂パーラー銀座本店レストランの、1月の限定メニュー。\n\n## メニュー\n\n- **シェフのお薦めコース**: 8,500円〜。寒ブリ、キジ、キンカンなど旬の食材を使う\n- **「飛騨牛」の煮込みハンバーグとフォアグラのポワレ 冬野菜添え**: 9,500円。飛騨牛のハンバーグを焼いてから煮込み、フォアグラを重ねる\n\n## 開催情報\n\n- **期間**: 2027年1月8日〜1月31日\n- **会場**: 資生堂パーラー 銀座本店レストラン\n- **住所**: 東京都中央区銀座8-8-3 東京銀座資生堂ビル\n- **営業時間**: 11:30〜21:30\n- **定休日**: 月曜\n\n## こんな人におすすめ\n\n- 冬の味覚を老舗の洋食で味わいたい人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        7
+      ],
+      "areaId": "ginza",
+      "image": {
+        "src": "/images/articles/shiseido-parlour-ginza-winter-course-2027.jpg",
+        "alt": "資生堂パーラー銀座本店レストランの冬のコース料理",
+        "width": 1200,
+        "height": 900,
+        "sourceLabel": "銀座経済新聞",
+        "sourceUrl": "https://ginza.keizai.biz/headline/4547/"
+      },
+      "sources": [
+        {
+          "label": "銀座経済新聞 記事",
+          "url": "https://ginza.keizai.biz/headline/4547/"
+        }
+      ],
+      "event": {
+        "venue": "資生堂パーラー 銀座本店レストラン",
+        "address": "東京都中央区銀座8-8-3 東京銀座資生堂ビル",
+        "latitude": 35.668514,
+        "longitude": 139.761978,
+        "startDate": "2027-01-08",
+        "endDate": "2027-01-31",
+        "hours": "11:30〜21:30（月曜定休）",
+        "price": "コース8,500円〜",
+        "reservation": true
+      },
+      "id": 225
+    },
+    {
+      "title": "東京ミッドタウン日比谷の冬のセール「TOKYO MIDTOWN SALE」、1月2日から11日まで",
+      "seoTitle": "東京ミッドタウン日比谷 TOKYO MIDTOWN SALE 2027 初売り",
+      "slug": "tokyo-midtown-hibiya-sale-2027",
+      "summary": "東京ミッドタウン日比谷の冬のセール「TOKYO MIDTOWN SALE」が、2027年1月2日（土）から1月11日（月・祝）まで開かれる。ファッションやインテリアなどの店舗がセール価格の商品をそろえる。",
+      "content": "## 概要\n\n東京ミッドタウン日比谷の新春のセール。ファッション、インテリアなど多彩な店舗が参加する。参加店舗や対象商品は各店舗に問い合わせる。\n\n## 開催情報\n\n- **期間**: 2027年1月2日（土）〜1月11日（月・祝）\n- **会場**: 東京ミッドタウン日比谷の参加店舗\n- **住所**: 東京都千代田区有楽町1-1-2\n- **アクセス**: 東京メトロ日比谷線・千代田線、都営三田線 日比谷駅に直結\n\n## こんな人におすすめ\n\n- 日比谷で初売りをはしごしたい人",
+      "publishedAt": "2026-12-30",
+      "tagIds": [
+        8,
+        16
+      ],
+      "areaId": "yurakucho-hibiya",
+      "image": {
+        "src": "/images/articles/tokyo-midtown-hibiya-sale-2027.jpg",
+        "alt": "「TOKYO MIDTOWN SALE」の告知画像",
+        "width": 1200,
+        "height": 528,
+        "sourceLabel": "東京ミッドタウン日比谷",
+        "sourceUrl": "https://www.hibiya.tokyo-midtown.com/jp/event/7703/"
+      },
+      "sources": [
+        {
+          "label": "東京ミッドタウン日比谷 公式イベントページ",
+          "url": "https://www.hibiya.tokyo-midtown.com/jp/event/7703/"
+        }
+      ],
+      "event": {
+        "venue": "東京ミッドタウン日比谷",
+        "address": "東京都千代田区有楽町1-1-2",
+        "latitude": 35.674088,
+        "longitude": 139.759552,
+        "startDate": "2027-01-02",
+        "endDate": "2027-01-11",
+        "price": "入場無料",
+        "reservation": false
+      },
+      "id": 226
     }
 ]
