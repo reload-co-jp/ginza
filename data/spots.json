@@ -124,7 +124,8 @@
     "highlights": [
       "有楽町駅前の商業施設",
       "8階のイベントスペースを中心に、アニメ・マンガの原画展やポップアップストア、コラボカフェが開かれます"
-    ]
+    ],
+    "officialUrl": "https://www.0101.co.jp/086/"
   },
   {
     "id": "ginza-sony-park",
@@ -327,7 +328,9 @@
     ],
     "match": [
       "和光本店",
-      "セイコーハウス"
+      "セイコーハウス",
+      "銀座・和光",
+      "和光 本店"
     ],
     "areaId": "ginza",
     "address": "東京都中央区銀座4-5-11",
@@ -491,7 +494,8 @@
     "highlights": [
       "銀座3丁目、並木通り沿いにある無印良品の旗艦店",
       "6階のATELIER MUJI GINZAの企画展や、MUJI HOTEL GINZAのレストランでの期間限定企画があります"
-    ]
+    ],
+    "officialUrl": "https://shop.muji.com/jp/ginza/"
   },
   {
     "id": "kk-line",
@@ -653,7 +657,8 @@
       "G.Itoya"
     ],
     "match": [
-      "銀座伊東屋"
+      "銀座伊東屋",
+      "G.Itoya"
     ],
     "areaId": "ginza",
     "address": "東京都中央区銀座2-7-15",
@@ -728,7 +733,8 @@
     "highlights": [
       "銀座2丁目にある中央区立のホール",
       "親子向けのコンサートや演劇、講演会などが開かれます"
-    ]
+    ],
+    "officialUrl": "https://ginza-blossom.jp/"
   },
   {
     "id": "ginza-shochiku-square",
@@ -1055,7 +1061,8 @@
     "highlights": [
       "歌舞伎座から歩いて行ける距離にある劇場",
       "歌舞伎や新派、喜劇、話題の舞台など、さまざまな公演が行われます"
-    ]
+    ],
+    "officialUrl": "https://www.shinbashi-enbujo.co.jp/"
   },
   {
     "id": "togeki",
@@ -1120,7 +1127,8 @@
     "highlights": [
       "築地・汐留に隣接する都立庭園",
       "季節の花の見頃にあわせた催しや、庭園内の茶屋での企画があります"
-    ]
+    ],
+    "officialUrl": "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html"
   },
   {
     "id": "artizon-museum",
@@ -1162,7 +1170,8 @@
     "highlights": [
       "京橋にある警視庁の博物館",
       "警察の歴史や仕事を紹介する展示があります"
-    ]
+    ],
+    "officialUrl": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/welcome/welcome/museum_tour.html"
   },
   {
     "id": "yurakucho-marion",
@@ -1286,7 +1295,8 @@
     "highlights": [
       "日比谷の劇場",
       "ミュージカルやストレートプレイの公演が行われます"
-    ]
+    ],
+    "officialUrl": "https://www.tohostage.com/theatre_crea/"
   },
   {
     "id": "tokyo-takarazuka-theater",
@@ -6041,5 +6051,1269 @@
     "officialUrl": "https://www.0101.co.jp/086/",
     "latitude": 35.674213,
     "longitude": 139.763657
+  },
+  {
+    "id": "kanze-nohgakudo",
+    "name": "観世能楽堂",
+    "aliases": [
+      "GINZA SIX 観世能楽堂"
+    ],
+    "match": [
+      "観世能楽堂"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座6-10-1 GINZA SIX 地下3階",
+    "officialUrl": "https://kanze.net/",
+    "description": "GINZA SIXの地下3階にある、能楽観世流の能楽堂。2017年に渋谷区松濤から銀座に移転し、能や狂言の公演が開かれています。",
+    "category": "劇場・ホール",
+    "highlights": [
+      "観世流の定期公演をはじめ、能と狂言の公演が開かれます",
+      "商業施設GINZA SIXの地下にあり、買い物とあわせて立ち寄れます"
+    ],
+    "latitude": 35.669445,
+    "longitude": 139.763351
+  },
+  {
+    "id": "hakuhinkan-theater",
+    "name": "博品館劇場",
+    "aliases": [
+      "銀座博品館劇場"
+    ],
+    "match": [
+      "博品館劇場"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-8-11",
+    "officialUrl": "https://www.hakuhinkan.co.jp/theater/",
+    "description": "銀座8丁目、おもちゃの専門店「博品館」と同じビルにある劇場。演劇やミュージカル、ライブなどが上演されます。",
+    "category": "劇場・ホール",
+    "highlights": [
+      "演劇、ミュージカル、朗読劇など幅広い演目が上演されます",
+      "おもちゃ専門店「博品館TOY PARK」と同じ建物にあります"
+    ],
+    "latitude": 35.667744,
+    "longitude": 139.761063
+  },
+  {
+    "id": "hulic-hall-tokyo",
+    "name": "ヒューリックホール東京",
+    "aliases": [
+      "HULIC HALL TOKYO"
+    ],
+    "match": [
+      "ヒューリックホール東京",
+      "HULIC HALL TOKYO"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-5-1 有楽町マリオン11階",
+    "officialUrl": "https://hulic-theater.com/",
+    "description": "有楽町マリオン11階にある、約900名を収容するイベントホール。ライブやコンサート、トークイベント、発表会などに使われます。",
+    "category": "劇場・ホール",
+    "highlights": [
+      "ライブやコンサートを中心としたエンターテインメント公演が開かれます",
+      "セミナーやプレス発表会などのビジネスイベントにも使われます"
+    ],
+    "latitude": 35.673576,
+    "longitude": 139.762802
+  },
+  {
+    "id": "im-a-show",
+    "name": "I'M A SHOW",
+    "aliases": [
+      "アイマショウ"
+    ],
+    "match": [
+      "I'M A SHOW",
+      "I’M A SHOW",
+      "アイマショウ"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-5-1 有楽町マリオン別館7階",
+    "officialUrl": "https://imashow.jp/",
+    "description": "有楽町マリオン別館7階にある劇場。音楽ライブから演劇、トークイベントまで、さまざまな公演が行われます。",
+    "category": "劇場・ホール",
+    "highlights": [
+      "音楽、演劇、お笑い、トークなどジャンルを問わない公演が開かれます",
+      "箭内道彦さんがクリエイティブディレクターとして参加しています"
+    ],
+    "latitude": 35.673576,
+    "longitude": 139.762802
+  },
+  {
+    "id": "marunouchi-piccadilly",
+    "name": "丸の内ピカデリー",
+    "match": [
+      "丸の内ピカデリー"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-5-1 有楽町マリオン9階・別館5階",
+    "officialUrl": "https://www.smt-cinema.com/site/marunouchi/",
+    "description": "有楽町マリオンにある松竹系の映画館。本館9階のスクリーンと、別館5階のドルビーシネマで新作を上映しています。",
+    "category": "映画館",
+    "highlights": [
+      "別館5階に、映像と音響にこだわったドルビーシネマがあります",
+      "舞台挨拶や特別上映などのイベントも行われます"
+    ],
+    "latitude": 35.673576,
+    "longitude": 139.762802
+  },
+  {
+    "id": "toho-cinemas-hibiya",
+    "name": "TOHOシネマズ 日比谷",
+    "aliases": [
+      "TOHOシネマズ日比谷"
+    ],
+    "match": [
+      "TOHOシネマズ 日比谷",
+      "TOHOシネマズ日比谷"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-1-2 東京ミッドタウン日比谷4階",
+    "officialUrl": "https://hlo.tohotheater.jp/net/schedule/081/TNPI2000J01.do",
+    "description": "東京ミッドタウン日比谷4階を中心とするシネマコンプレックス。東京宝塚ビルの地下にもスクリーンがあります。",
+    "category": "映画館",
+    "highlights": [
+      "東京ミッドタウン日比谷4階と、隣接する東京宝塚ビル地下のスクリーンで上映しています",
+      "新作の舞台挨拶やライブビューイングの会場にもなります"
+    ],
+    "latitude": 35.674088,
+    "longitude": 139.759552
+  },
+  {
+    "id": "human-trust-cinema-yurakucho",
+    "name": "ヒューマントラストシネマ有楽町",
+    "match": [
+      "ヒューマントラストシネマ有楽町"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-7-1 有楽町イトシア・イトシアプラザ4階",
+    "officialUrl": "https://ttcg.jp/human_yurakucho/",
+    "description": "有楽町駅前のイトシアプラザ4階にあるミニシアター。2スクリーンで、世界各国のインディペンデント系作品を中心に上映します。",
+    "category": "映画館",
+    "highlights": [
+      "2スクリーンで世界各国の話題作を上映するテアトルシネマグループの映画館です",
+      "シャンデリアのあるヨーロピアンスタイルのロビーが特徴です"
+    ],
+    "latitude": 35.674213,
+    "longitude": 139.763657
+  },
+  {
+    "id": "seiko-museum-ginza",
+    "name": "セイコーミュージアム 銀座",
+    "aliases": [
+      "THE SEIKO MUSEUM GINZA",
+      "時計の博物館"
+    ],
+    "match": [
+      "セイコーミュージアム",
+      "SEIKO MUSEUM GINZA"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-3-13 セイコー並木通りビル",
+    "officialUrl": "https://museum.seiko.co.jp/",
+    "description": "並木通りにある時計の博物館。日時計から和時計、セイコーの製品まで、時計の歴史を地下1階から5階のフロアで紹介しています。",
+    "category": "図書館・博物館",
+    "highlights": [
+      "セイコーの製品史に加え、日時計や和時計など時計の歴史をたどれます",
+      "企画展やガイドツアー、子ども向けのワークショップも開かれます"
+    ],
+    "latitude": 35.672405,
+    "longitude": 139.764374
+  },
+  {
+    "id": "toda-building",
+    "name": "TODA BUILDING",
+    "aliases": [
+      "戸田ビル"
+    ],
+    "match": [
+      "TODA BUILDING"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋1-7-1",
+    "officialUrl": "https://www.todabuilding.com/",
+    "description": "京橋1丁目にある戸田建設の複合ビル。6階のCREATIVE MUSEUM TOKYOや3階のギャラリーなど、アートに触れられる施設が入っています。",
+    "category": "商業施設",
+    "highlights": [
+      "3階に小山登美夫ギャラリー京橋などの現代アートのギャラリーがあります",
+      "1階のGallery & Bakery Tokyo 8分でも作品展示が行われます"
+    ],
+    "latitude": 35.679047,
+    "longitude": 139.771744
+  },
+  {
+    "id": "creative-museum-tokyo",
+    "name": "CREATIVE MUSEUM TOKYO",
+    "aliases": [
+      "CMT",
+      "クリエイティブミュージアム東京"
+    ],
+    "match": [
+      "CREATIVE MUSEUM TOKYO"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区京橋1-7-1 TODA BUILDING 6階",
+    "officialUrl": "https://creative-museum.tokyo/",
+    "description": "TODA BUILDING 6階にあるミュージアム。大空間の展示室で、アニメやマンガ、音楽、現代アート、デザインなどの展覧会を開催します。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "アニメ、マンガ、音楽などのポップカルチャーを扱う展覧会が多く開かれます",
+      "作品だけでなく、表現者や制作のプロセスにも焦点を当てています"
+    ],
+    "latitude": 35.679047,
+    "longitude": 139.771744
+  },
+  {
+    "id": "bug-art-center",
+    "name": "BUG",
+    "aliases": [
+      "アートセンターBUG",
+      "リクルートアートセンター"
+    ],
+    "match": [
+      "アートセンターBUG",
+      "リクルートアートセンター"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都千代田区丸の内1-9-2 グラントウキョウサウスタワー1階",
+    "officialUrl": "https://bug.art/",
+    "description": "東京駅八重洲南口近く、グラントウキョウサウスタワー1階にあるリクルートホールディングス運営のアートセンター。カフェを併設しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "さまざまなアーティストの展覧会やアートワーカー向けのプログラムを開催しています",
+      "展覧会とコラボレーションしたカフェを併設しています"
+    ],
+    "latitude": 35.681252,
+    "longitude": 139.767242
+  },
+  {
+    "id": "mitsubishi-ichigokan-museum",
+    "name": "三菱一号館美術館",
+    "match": [
+      "三菱一号館美術館"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区丸の内2-6-2",
+    "officialUrl": "https://mimt.jp/",
+    "description": "1894年に建設された「三菱一号館」を復元した赤煉瓦の建物の美術館。19世紀末の西洋美術を中心とした展覧会を開催します。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "ジョサイア・コンドルが設計した三菱一号館を復元した建物そのものも見どころです",
+      "コレクションは建物と同時代の19世紀末西洋美術が中心です"
+    ],
+    "latitude": 35.678783,
+    "longitude": 139.763062
+  },
+  {
+    "id": "seikado-bunko-museum",
+    "name": "静嘉堂文庫美術館（静嘉堂＠丸の内）",
+    "aliases": [
+      "静嘉堂＠丸の内",
+      "静嘉堂"
+    ],
+    "match": [
+      "静嘉堂"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区丸の内2-1-1 明治生命館1階",
+    "officialUrl": "https://www.seikado.or.jp/",
+    "description": "重要文化財の明治生命館1階にある美術館。岩﨑彌之助らが集めた東洋の古美術を、テーマ別の展覧会で公開しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "常設展示はなく、所蔵品を年に数回のテーマ別の展覧会で公開します",
+      "2022年に展示ギャラリーが丸の内の明治生命館へ移転しました"
+    ],
+    "latitude": 35.679062,
+    "longitude": 139.761841
+  },
+  {
+    "id": "galerie-nichido",
+    "name": "日動画廊",
+    "aliases": [
+      "Galerie Nichido"
+    ],
+    "match": [
+      "日動画廊"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-3-16",
+    "officialUrl": "https://www.nichido-garo.co.jp/",
+    "description": "1928年創業の、日本で最も歴史のある洋画商。外堀通り沿いの画廊で、国内外の作家の油彩や彫刻、版画を紹介しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "物故作家から現存作家まで、数百名に及ぶ作家の作品を扱っています",
+      "日曜・祝日は休廊です"
+    ],
+    "latitude": 35.672001,
+    "longitude": 139.762878
+  },
+  {
+    "id": "gallery-koyanagi",
+    "name": "ギャラリー小柳",
+    "aliases": [
+      "Gallery Koyanagi"
+    ],
+    "match": [
+      "ギャラリー小柳",
+      "Gallery Koyanagi"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-7-5 小柳ビル9階",
+    "officialUrl": "https://gallerykoyanagi.com/",
+    "description": "1995年に銀座で開業した現代美術のギャラリー。杉本博司、束芋、マルレーネ・デュマスなど国内外の作家を紹介しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "杉本博司やクリスチャン・マークレーなど国内外の現代美術作家を扱っています",
+      "銀座一丁目駅に近い小柳ビルの9階にあります"
+    ],
+    "latitude": 35.674515,
+    "longitude": 139.768295
+  },
+  {
+    "id": "tokyo-gallery-btap",
+    "name": "東京画廊＋BTAP",
+    "aliases": [
+      "東京画廊",
+      "TOKYO GALLERY + BTAP"
+    ],
+    "match": [
+      "東京画廊",
+      "TOKYO GALLERY"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-10-5 第4秀和ビル7階",
+    "officialUrl": "https://www.tokyo-gallery.com/",
+    "description": "1950年に開廊した老舗の現代美術画廊。銀座と北京の2拠点で、日本やアジアの作家を紹介しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "1950年の開廊以来、戦後の現代美術を紹介してきた画廊です",
+      "北京にも拠点「BTAP」を構えています"
+    ],
+    "latitude": 35.667793,
+    "longitude": 139.762497
+  },
+  {
+    "id": "gallery-58",
+    "name": "ギャラリー58",
+    "match": [
+      "ギャラリー58",
+      "ギャラリー５８"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-4-13 琉映ビル4階",
+    "officialUrl": "https://www.gallery-58.com/",
+    "description": "銀座4丁目の琉映ビル4階にある画廊。戦後の前衛美術に関わった作家から若手まで、個展を中心に開催しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "中村宏や風倉匠など、戦後美術の作家の展覧会も開かれています",
+      "銀座駅B1出口から近い、並木通り周辺の画廊のひとつです"
+    ],
+    "latitude": 35.672138,
+    "longitude": 139.764725
+  },
+  {
+    "id": "gallery-q",
+    "name": "Gallery Q",
+    "aliases": [
+      "ギャラリーQ"
+    ],
+    "match": [
+      "Gallery Q",
+      "ギャラリーQ"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-14-12 楠本ビル3階",
+    "officialUrl": "https://www.galleryq.info/",
+    "description": "銀座1丁目の楠本ビル3階にある現代美術のギャラリー。個展やグループ展を開催しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "現代美術の個展やグループ展が開かれます",
+      "銀座一丁目駅や京橋駅から歩ける、画廊の多いエリアにあります"
+    ],
+    "latitude": 35.673084,
+    "longitude": 139.769379
+  },
+  {
+    "id": "vanilla-gallery",
+    "name": "ヴァニラ画廊",
+    "aliases": [
+      "Vanilla Gallery",
+      "ヴァニラギャラリー"
+    ],
+    "match": [
+      "ヴァニラ画廊",
+      "Vanilla Gallery"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-10-7",
+    "officialUrl": "https://www.vanilla-gallery.com/",
+    "description": "銀座8丁目の地下にある画廊。幻想的な絵画や人形、サブカルチャーに関わる作品など、個性の強い企画展で知られています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "個性的なテーマの企画展や公募展が開かれます",
+      "休廊日や入場料は展覧会によって異なります"
+    ],
+    "latitude": 35.66761,
+    "longitude": 139.762253
+  },
+  {
+    "id": "megumi-ogita-gallery",
+    "name": "メグミオギタギャラリー",
+    "aliases": [
+      "MEGUMI OGITA GALLERY"
+    ],
+    "match": [
+      "メグミオギタギャラリー",
+      "MEGUMI OGITA GALLERY"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-14-9 地下1階",
+    "officialUrl": "https://www.megumiogita.com/",
+    "description": "2007年に銀座で設立された現代美術のギャラリー。2025年4月に現在の銀座8丁目へ移転しました。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "伝統的な技法や素材を用いた作品から、グラフィティ、アウトサイダーアートまで紹介しています",
+      "日曜・月曜・祝日は休廊です"
+    ],
+    "latitude": 35.666515,
+    "longitude": 139.763763
+  },
+  {
+    "id": "canon-gallery-ginza",
+    "name": "キヤノンギャラリー銀座",
+    "aliases": [
+      "キヤノンフォトハウス銀座"
+    ],
+    "match": [
+      "キヤノンギャラリー銀座",
+      "キヤノンギャラリー 銀座"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座3-9-7",
+    "officialUrl": "https://personal.canon.jp/showroom/gallery/ginza",
+    "description": "キヤノンが運営する写真ギャラリー。1973年に銀座5丁目で「キヤノンサロン」として始まり、現在は2週間の会期で写真展を開催しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "プロからアマチュアまで、幅広いテーマの写真展が開かれます",
+      "キヤノンフォトハウス銀座に隣接しています"
+    ],
+    "latitude": 35.671375,
+    "longitude": 139.767868
+  },
+  {
+    "id": "fuji-photo-gallery-ginza",
+    "name": "富士フォトギャラリー銀座",
+    "aliases": [
+      "クリエイト銀座本店"
+    ],
+    "match": [
+      "富士フォトギャラリー銀座"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-2-4 サクセス銀座ファーストビル4階",
+    "officialUrl": "https://www.prolab-create.jp/gallery/ginza/",
+    "description": "富士フイルムグループのプロラボ「クリエイト」が運営する写真ギャラリー。写真家や愛好家の写真展が開かれています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "風景や山岳、自然などさまざまなテーマの写真展が開かれます",
+      "プリントや現像を扱うクリエイト銀座本店に併設されています"
+    ],
+    "latitude": 35.675663,
+    "longitude": 139.766922
+  },
+  {
+    "id": "akio-nagasawa-gallery-ginza",
+    "name": "Akio Nagasawa Gallery Ginza",
+    "aliases": [
+      "アキオナガサワギャラリー銀座"
+    ],
+    "match": [
+      "Akio Nagasawa Gallery Ginza",
+      "AKIO NAGASAWA GALLERY GINZA"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座4-9-5 銀昭ビル6階",
+    "officialUrl": "https://www.akionagasawa.com/",
+    "description": "銀座4丁目の銀昭ビル6階にあるギャラリー。写真を中心とした展覧会を開催し、写真集などの出版も手がけています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "国内外の写真家の作品を紹介する展覧会が開かれます",
+      "運営元は写真集やアートブックの出版も行っています"
+    ],
+    "latitude": 35.670631,
+    "longitude": 139.767181
+  },
+  {
+    "id": "nagai-garou",
+    "name": "永井画廊",
+    "match": [
+      "永井画廊"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-6-25 河北新報ビル5階",
+    "officialUrl": "https://www.nagai-garou.com/",
+    "description": "「アートを身近に」を掲げる銀座8丁目の画廊。絵画を中心とした展覧会を開催しています。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "日本画や洋画の企画展が開かれます",
+      "見る、買う、学ぶ場として、気軽に立ち寄れる画廊を目指しています"
+    ],
+    "latitude": 35.669216,
+    "longitude": 139.761017
+  },
+  {
+    "id": "zushiya-ginza",
+    "name": "厨子屋 銀座本店",
+    "aliases": [
+      "厨子屋"
+    ],
+    "match": [
+      "厨子屋"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-4-4",
+    "description": "銀座1丁目にある仏壇・厨子の専門店。地下1階のギャラリーで、工芸やアートの展覧会が開かれます。",
+    "category": "美術館・ギャラリー",
+    "highlights": [
+      "地下1階のギャラリーで作家の個展や企画展が開かれます",
+      "現代の住まいに合う厨子や祈りの道具を扱っています"
+    ],
+    "latitude": 35.675056,
+    "longitude": 139.766968
+  },
+  {
+    "id": "nissan-crossing",
+    "name": "NISSAN CROSSING",
+    "aliases": [
+      "ニッサン クロッシング",
+      "日産ギャラリー銀座"
+    ],
+    "match": [
+      "NISSAN CROSSING",
+      "ニッサン クロッシング"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-8-1 GINZA PLACE 1階・2階",
+    "officialUrl": "https://www3.nissan.co.jp/crossing/jp.html",
+    "description": "銀座4丁目交差点のGINZA PLACEにある日産自動車のブランド発信拠点。車両の展示のほか、カフェとブティックがあります。",
+    "category": "ショップ",
+    "highlights": [
+      "先進技術を搭載した車両などを間近で見られます",
+      "カフェでは車をデザインしたMACCHI-ARTを楽しめます"
+    ],
+    "latitude": 35.670975,
+    "longitude": 139.76503
+  },
+  {
+    "id": "sony-store-ginza",
+    "name": "ソニーストア 銀座",
+    "aliases": [
+      "ソニーストア銀座"
+    ],
+    "match": [
+      "ソニーストア 銀座",
+      "ソニーストア銀座"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-8-1 GINZA PLACE",
+    "officialUrl": "https://www.sony.jp/store/retail/ginza/",
+    "description": "GINZA PLACEにあるソニーの直営店。カメラやオーディオなどの製品を試せるほか、写真展や体験イベントも行われます。",
+    "category": "ショップ",
+    "highlights": [
+      "発売前の製品の先行展示が行われることがあります",
+      "カメラの撮影イベントやセミナー、写真の展示が開かれます"
+    ],
+    "latitude": 35.670975,
+    "longitude": 139.76503
+  },
+  {
+    "id": "apple-ginza",
+    "name": "Apple 銀座",
+    "aliases": [
+      "アップル銀座",
+      "Apple Store 銀座"
+    ],
+    "match": [
+      "Apple 銀座",
+      "Apple銀座",
+      "Apple Store 銀座"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座3-5-12 サヱグサビル",
+    "officialUrl": "https://www.apple.com/jp/retail/ginza/",
+    "description": "銀座3丁目、中央通り沿いにあるAppleの直営店。製品の購入やサポートのほか、無料のセッション「Today at Apple」が開かれます。",
+    "category": "ショップ",
+    "highlights": [
+      "写真や音楽、アートなどを学べるセッションが開かれます",
+      "中央通りに面したサヱグサビルにあります"
+    ],
+    "latitude": 35.672325,
+    "longitude": 139.76564
+  },
+  {
+    "id": "kyobunkwan",
+    "name": "教文館",
+    "aliases": [
+      "銀座教文館",
+      "ナルニア国",
+      "教文館書店"
+    ],
+    "match": [
+      "教文館"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-5-1",
+    "officialUrl": "https://www.kyobunkwan.co.jp/",
+    "description": "1885年創業、中央通りに面した老舗書店。一般書とキリスト教書のほか、子どもの本のみせ「ナルニア国」やカフェがあります。",
+    "category": "ショップ",
+    "highlights": [
+      "子どもの本のみせ「ナルニア国」で絵本や児童書に関する催しが開かれます",
+      "アントニン・レーモンドが設計した教文館ビルにあります"
+    ],
+    "latitude": 35.672237,
+    "longitude": 139.765518
+  },
+  {
+    "id": "tokyo-kyukyodo-ginza",
+    "name": "東京鳩居堂 銀座本店",
+    "aliases": [
+      "鳩居堂",
+      "鳩居堂 銀座"
+    ],
+    "match": [
+      "鳩居堂"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-7-4",
+    "officialUrl": "https://kyukyodo.co.jp/",
+    "description": "銀座4丁目交差点近く、中央通り沿いにあるお香や書画用品、和紙製品の専門店。はがきや便箋、金封などをそろえています。",
+    "category": "ショップ",
+    "highlights": [
+      "季節のはがきや便箋、和紙の小物がそろい、手みやげ選びにも向いています",
+      "1月1日から3日までは休業します"
+    ],
+    "latitude": 35.671089,
+    "longitude": 139.764679
+  },
+  {
+    "id": "tenshodo-ginza",
+    "name": "天賞堂 銀座本店",
+    "aliases": [
+      "天賞堂"
+    ],
+    "match": [
+      "天賞堂"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座4-3-9 天賞堂ビル",
+    "officialUrl": "https://www.tenshodo.co.jp/",
+    "description": "1879年創業の時計・宝飾・鉄道模型の老舗。銀座4丁目の本店では、HOゲージやNゲージなどの鉄道模型を扱っています。",
+    "category": "ショップ",
+    "highlights": [
+      "鉄道模型はHOゲージ、Nゲージ、Zゲージ、Gゲージと工具や塗料までそろいます",
+      "3階のカスタマーサービスでは時計の修理なども受け付けています"
+    ],
+    "latitude": 35.671978,
+    "longitude": 139.764328
+  },
+  {
+    "id": "exitmelsa",
+    "name": "EXITMELSA",
+    "aliases": [
+      "イグジットメルサ"
+    ],
+    "match": [
+      "EXITMELSA",
+      "イグジットメルサ"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-7-10 中村積善会ビル",
+    "officialUrl": "https://www.exitmelsa.jp/",
+    "description": "銀座5丁目、中央通り沿いの商業施設。ファッションや雑貨、レストランが入っています。2027年7月31日で営業を終了します。",
+    "category": "商業施設",
+    "highlights": [
+      "1階では期間限定の店舗が出店します",
+      "2027年7月31日の営業終了が発表されています"
+    ],
+    "latitude": 35.670483,
+    "longitude": 139.764038
+  },
+  {
+    "id": "ginza-inz",
+    "name": "銀座インズ",
+    "aliases": [
+      "GINZA INZ",
+      "INZ"
+    ],
+    "match": [
+      "銀座インズ"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都中央区銀座西2-2先",
+    "officialUrl": "https://www.ginza-inz.co.jp/",
+    "description": "高速道路の高架下に続く、銀座インズ1・2・3からなる商業施設。1958年開業の「有楽フードセンター」が前身です。",
+    "category": "商業施設",
+    "highlights": [
+      "地下1階から地上2階に、ファッションや雑貨の店と飲食店が並びます",
+      "有楽町駅と銀座駅の間にあり、雨の日も立ち寄りやすい立地です"
+    ],
+    "access": [
+      "JR・東京メトロ 有楽町駅、東京メトロ 銀座駅・銀座一丁目駅が最寄り"
+    ]
+  },
+  {
+    "id": "one-ginza",
+    "name": "ONE GINZA（旧 キラリトギンザ）",
+    "aliases": [
+      "ワンギンザ",
+      "キラリトギンザ",
+      "KIRARITO GINZA"
+    ],
+    "match": [
+      "ONE GINZA",
+      "キラリトギンザ",
+      "キラリト ギンザ"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-8-19",
+    "description": "銀座1丁目、中央通り沿いの商業施設。2014年に「キラリトギンザ」として開業し、2025年に「ONE GINZA」へ改称しました。レストランやカフェ、ショップが入っています。",
+    "category": "商業施設",
+    "highlights": [
+      "館内のレストランやカフェで銀座の食を楽しめます",
+      "銀座一丁目駅7番出口から徒歩約1分です"
+    ],
+    "latitude": 35.67437,
+    "longitude": 139.768539
+  },
+  {
+    "id": "ginza-velvia-kan",
+    "name": "銀座ベルビア館",
+    "aliases": [
+      "GINZA VELVIA"
+    ],
+    "match": [
+      "銀座ベルビア館"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座2-4-6",
+    "description": "銀座2丁目、マロニエ通り沿いの商業施設。銀座ロフトのほか、レストランなどが入っています。",
+    "category": "商業施設",
+    "highlights": [
+      "銀座ロフトが入り、文具や雑貨の買い物に便利です",
+      "1階のエントランスで季節の装飾や展示が行われることがあります"
+    ],
+    "latitude": 35.673977,
+    "longitude": 139.766556
+  },
+  {
+    "id": "nicolas-g-hayek-center",
+    "name": "ニコラス・G・ハイエック センター",
+    "aliases": [
+      "スウォッチ グループ ジャパン",
+      "Nicolas G. Hayek Center"
+    ],
+    "match": [
+      "ニコラス・G・ハイエック",
+      "ニコラス G ハイエック"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座7-9-18",
+    "officialUrl": "https://www.swatchgroup.jp/",
+    "description": "銀座7丁目、中央通り沿いにあるスウォッチ グループ ジャパンのビル。グループの時計ブランドのブティックが入っています。",
+    "category": "商業施設",
+    "highlights": [
+      "オメガやブレゲ、ロンジンなど、グループの時計ブランドが集まります",
+      "建築家の坂茂が設計したビルとしても知られています"
+    ],
+    "latitude": 35.669071,
+    "longitude": 139.76297
+  },
+  {
+    "id": "the-peninsula-tokyo",
+    "name": "ザ・ペニンシュラ東京",
+    "aliases": [
+      "ペニンシュラ東京",
+      "The Peninsula Tokyo"
+    ],
+    "match": [
+      "ペニンシュラ東京",
+      "ペニンシュラ 東京"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-8-1",
+    "officialUrl": "https://www.peninsula.com/ja/tokyo/5-star-luxury-hotel-ginza",
+    "description": "皇居外苑と日比谷公園に近いラグジュアリーホテル。ロビーのアフタヌーンティーやレストランで、季節のメニューが提供されます。",
+    "category": "ホテル",
+    "highlights": [
+      "ロビーのアフタヌーンティーが人気です",
+      "日比谷駅に直結し、銀座へも歩いて行けます"
+    ],
+    "latitude": 35.674698,
+    "longitude": 139.760437
+  },
+  {
+    "id": "hyatt-centric-ginza",
+    "name": "ハイアット セントリック 銀座 東京",
+    "aliases": [
+      "ハイアットセントリック銀座",
+      "Hyatt Centric Ginza Tokyo"
+    ],
+    "match": [
+      "ハイアット セントリック 銀座",
+      "ハイアットセントリック銀座"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座6-6-7",
+    "officialUrl": "https://www.hyatt.com/hyatt-centric/ja-JP/tyoct-hyatt-centric-ginza-tokyo",
+    "description": "並木通りにある164室のホテル。レストラン「NAMIKI667」で、アフタヌーンティーやディナーイベントが開かれます。",
+    "category": "ホテル",
+    "highlights": [
+      "3階の「NAMIKI667」で季節のアフタヌーンティーが提供されます",
+      "地域の食をテーマにした一夜限りのディナーイベントも行われます"
+    ],
+    "latitude": 35.670647,
+    "longitude": 139.762314
+  },
+  {
+    "id": "mitsui-garden-hotel-ginza-premier",
+    "name": "三井ガーデンホテル銀座プレミア",
+    "aliases": [
+      "三井ガーデンホテル銀座"
+    ],
+    "match": [
+      "三井ガーデンホテル銀座プレミア"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-13-1",
+    "officialUrl": "https://www.gardenhotels.co.jp/ginza-premier/",
+    "description": "銀座8丁目にある高層ホテル。16階のロビーやレストランから、東京タワーを望む眺めが広がります。",
+    "category": "ホテル",
+    "highlights": [
+      "16階のレストランでは眺望とともに食事やアフタヌーンティーを楽しめます",
+      "新橋駅と東銀座駅のどちらからも歩けます"
+    ],
+    "latitude": 35.667496,
+    "longitude": 139.763458
+  },
+  {
+    "id": "courtyard-marriott-ginza",
+    "name": "コートヤード・マリオット 銀座東武ホテル",
+    "aliases": [
+      "銀座東武ホテル"
+    ],
+    "match": [
+      "銀座東武ホテル"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座6-14-10",
+    "officialUrl": "https://www.marriott.com/ja/hotels/tyocy-courtyard-tokyo-ginza-hotel/overview/",
+    "description": "東銀座駅から徒歩圏のホテル。1階のレストランで、季節のアフタヌーンティーなどが提供されます。",
+    "category": "ホテル",
+    "highlights": [
+      "1階の「RISTASIX」で季節のアフタヌーンティーが提供されます",
+      "歌舞伎座や新橋演舞場にも近い立地です"
+    ],
+    "latitude": 35.668236,
+    "longitude": 139.765076
+  },
+  {
+    "id": "aloft-tokyo-ginza",
+    "name": "アロフト東京銀座",
+    "aliases": [
+      "アロフト by マリオット東京銀座",
+      "Aloft Tokyo Ginza"
+    ],
+    "match": [
+      "アロフト東京銀座",
+      "アロフト by マリオット東京銀座"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座6-14-3",
+    "officialUrl": "https://www.marriott.com/ja/hotels/tyoal-aloft-tokyo-ginza/overview/",
+    "description": "銀座6丁目、昭和通りの東側にあるマリオット系列のホテル。2階のダイニング「The WAREHOUSE」で季節の企画が行われます。",
+    "category": "ホテル",
+    "highlights": [
+      "2階の「The WAREHOUSE」でスイーツブッフェなどの催しが開かれます",
+      "東銀座駅から歩ける立地で、歌舞伎座や築地にも近いホテルです"
+    ],
+    "latitude": 35.668915,
+    "longitude": 139.765808
+  },
+  {
+    "id": "hotel-the-celestine-ginza",
+    "name": "ホテル ザ セレスティン銀座",
+    "aliases": [
+      "セレスティン銀座"
+    ],
+    "match": [
+      "セレスティン銀座"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座8-4-22",
+    "officialUrl": "https://www.celestinehotels.jp/ginza/",
+    "description": "銀座8丁目にあるホテル。並木通りや新橋駅方面に近く、銀座の街歩きの拠点になります。",
+    "category": "ホテル",
+    "highlights": [
+      "銀座の画廊や老舗が並ぶエリアにあります",
+      "新橋駅からも歩いて行けます"
+    ],
+    "latitude": 35.669125,
+    "longitude": 139.759827
+  },
+  {
+    "id": "the-gate-hotel-tokyo",
+    "name": "ザ・ゲートホテル東京 by HULIC",
+    "aliases": [
+      "ゲートホテル東京",
+      "THE GATE HOTEL TOKYO"
+    ],
+    "match": [
+      "ゲートホテル東京"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-2-3",
+    "officialUrl": "https://www.gate-hotel.jp/tokyo/",
+    "description": "数寄屋橋交差点の近くにあるホテル。銀座と日比谷の間に位置し、レストランとラウンジがあります。",
+    "category": "ホテル",
+    "highlights": [
+      "銀座駅C1出口と日比谷駅A1出口からそれぞれ徒歩約1分です",
+      "レストランとラウンジで食事やカフェを楽しめます"
+    ],
+    "latitude": 35.672928,
+    "longitude": 139.761612
+  },
+  {
+    "id": "muji-hotel-ginza",
+    "name": "MUJI HOTEL GINZA",
+    "aliases": [
+      "無印ホテル 銀座",
+      "ムジホテル銀座"
+    ],
+    "match": [
+      "MUJI HOTEL GINZA"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座3-3-5 6階",
+    "officialUrl": "https://hotel.muji.com/ginza/ja/",
+    "description": "「無印良品 銀座」と同じ建物にあるホテル。6階にフロントがあり、出入口は銀座レンガ通り側にあります。",
+    "category": "ホテル",
+    "highlights": [
+      "無印良品の世界観を客室で体感できます",
+      "同じ建物の下層階に無印良品の店舗があります"
+    ],
+    "latitude": 35.673199,
+    "longitude": 139.765732
+  },
+  {
+    "id": "remm-hibiya",
+    "name": "レム日比谷",
+    "aliases": [
+      "remm hibiya"
+    ],
+    "match": [
+      "レム日比谷"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-2-1",
+    "officialUrl": "https://www.hankyu-hotel.com/hotel/remm/hibiya",
+    "description": "日比谷の劇場街にある、「快眠」をコンセプトにした阪急阪神ホテルズのホテル。シアタークリエと同じビルにあります。",
+    "category": "ホテル",
+    "highlights": [
+      "東京宝塚劇場をはじめとする劇場が周辺に集まり、観劇の拠点に便利です",
+      "客室にはオリジナルベッドやマッサージチェアがあります"
+    ],
+    "latitude": 35.672913,
+    "longitude": 139.759964
+  },
+  {
+    "id": "hotel-gracery-ginza",
+    "name": "ホテルグレイスリー銀座",
+    "match": [
+      "ホテルグレイスリー銀座"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座7-10-1",
+    "officialUrl": "https://gracery.com/ginza/",
+    "description": "銀座7丁目にある270室のホテル。フロントは3階にあり、銀座駅から徒歩約3分です。",
+    "category": "ホテル",
+    "highlights": [
+      "同じ所在地に、コスメを体験できる「Maison KOSÉ 銀座」があります",
+      "銀座の中心部にあり、買い物や観劇の拠点になります"
+    ],
+    "latitude": 35.668995,
+    "longitude": 139.763626
+  },
+  {
+    "id": "hotel-monterey-ginza",
+    "name": "ホテルモントレ銀座",
+    "match": [
+      "ホテルモントレ銀座"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座2-10-2",
+    "officialUrl": "https://www.hotelmonterey.co.jp/ginza/",
+    "description": "銀座柳通り沿いにあるクラシカルなプチホテル。銀座通りから一歩入った落ち着いた立地です。",
+    "category": "ホテル",
+    "highlights": [
+      "隠れ家のような落ち着いたロビーが特徴です",
+      "銀座一丁目駅や東銀座駅から歩けます"
+    ],
+    "latitude": 35.672916,
+    "longitude": 139.768997
+  },
+  {
+    "id": "solaria-nishitetsu-hotel-ginza",
+    "name": "ソラリア西鉄ホテル銀座",
+    "match": [
+      "ソラリア西鉄ホテル銀座"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座4-9-2",
+    "officialUrl": "https://solaria-ginza.nnr-h.com/",
+    "description": "東銀座駅から徒歩約1分のホテル。銀座4丁目にあり、客室のほかレストランがあります。",
+    "category": "ホテル",
+    "highlights": [
+      "歌舞伎座のすぐ近くにあり、観劇の前後に便利です",
+      "銀座駅方面へも歩いて行けます"
+    ],
+    "latitude": 35.670933,
+    "longitude": 139.76738
+  },
+  {
+    "id": "marugoto-kochi",
+    "name": "まるごと高知",
+    "aliases": [
+      "高知県アンテナショップ"
+    ],
+    "match": [
+      "まるごと高知"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-3-13 オーブ プレミア",
+    "officialUrl": "https://www.marugotokochi.com/",
+    "description": "高知県のアンテナショップ。1階で食品など、地下1階で土佐酒などを扱い、2階に高知の料理と酒を楽しめるレストランがあります。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "1階「とさ市」、地下1階「とさ蔵」で高知の特産品や土佐酒を買えます",
+      "2階のレストランで高知の食材を使った料理を味わえます"
+    ],
+    "latitude": 35.675381,
+    "longitude": 139.766083
+  },
+  {
+    "id": "ginza-kumamoto-kan",
+    "name": "銀座熊本館",
+    "aliases": [
+      "熊本県アンテナショップ"
+    ],
+    "match": [
+      "銀座熊本館"
+    ],
+    "areaId": "ginza",
+    "address": "東京都中央区銀座5-3-16",
+    "officialUrl": "https://www.kumamotokan.or.jp/",
+    "description": "数寄屋橋交差点の近くにある熊本県のアンテナショップ。1階で物産を販売し、2階に「ASOBI・Bar」があります。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "球磨焼酎やスイーツなど、熊本の食品や特産品がそろいます",
+      "2階の「ASOBI・Bar」で熊本の料理や焼酎を楽しめます"
+    ],
+    "latitude": 35.672001,
+    "longitude": 139.762878
+  },
+  {
+    "id": "fukui-shokunokuni-291",
+    "name": "ふくい食の國291",
+    "aliases": [
+      "食の國 福井館",
+      "福井県アンテナショップ"
+    ],
+    "match": [
+      "ふくい食の國",
+      "食の國 福井館"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-5-8 Ginza Willow Avenue BLDG 1階・地下1階",
+    "officialUrl": "https://fukui291.jp/ginza/",
+    "description": "福井県のアンテナショップ。福井の日本酒や食品、手みやげを販売し、イートインを併設しています。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "福井の日本酒や海産物、菓子などを買えます",
+      "イートインで福井の食を味わえます"
+    ],
+    "latitude": 35.674572,
+    "longitude": 139.767181
+  },
+  {
+    "id": "ibaraki-sense",
+    "name": "IBARAKI sense",
+    "aliases": [
+      "イバラキセンス",
+      "茨城県アンテナショップ"
+    ],
+    "match": [
+      "IBARAKI sense",
+      "イバラキセンス"
+    ],
+    "areaId": "kyobashi",
+    "address": "東京都中央区銀座1-2-1 紺屋ビル1階",
+    "description": "銀座一丁目駅から徒歩約1分にある茨城県のアンテナショップ。県産品の販売に加え、カフェとレストランを併設しています。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "メロンや干し芋、常陸牛など茨城の特産品にふれられます",
+      "併設の「BARA dining」で茨城の食材を使った料理を味わえます"
+    ],
+    "latitude": 35.675804,
+    "longitude": 139.766449
+  },
+  {
+    "id": "iwate-ginga-plaza",
+    "name": "いわて銀河プラザ",
+    "aliases": [
+      "岩手県アンテナショップ"
+    ],
+    "match": [
+      "いわて銀河プラザ"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区銀座5-15-1 南海東京ビル1階",
+    "officialUrl": "https://www.iwate-ginpla.net/",
+    "description": "歌舞伎座の向かい側にある岩手県のアンテナショップ。食品や工芸品を販売し、産地直送の販売会や観光PRのイベントも開かれます。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "イベントコーナーで県内の事業者による販売会が開かれます",
+      "ソフトクリームのコーナーもあります"
+    ],
+    "latitude": 35.668774,
+    "longitude": 139.767761
+  },
+  {
+    "id": "washita-shop-ginza",
+    "name": "銀座わしたショップ本店",
+    "aliases": [
+      "わしたショップ",
+      "沖縄県アンテナショップ"
+    ],
+    "match": [
+      "わしたショップ"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-10-1 東京交通会館1階",
+    "officialUrl": "https://corp.washita.co.jp/shop/ginza/",
+    "description": "有楽町駅前の東京交通会館1階にある、沖縄の物産を扱うアンテナショップ。食品や工芸品、化粧品、泡盛などがそろいます。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "沖縄そばやブルーシールアイスクリームのイートインコーナーがあります",
+      "さーたーあんだぎーや沖縄風てんぷらも販売しています"
+    ],
+    "latitude": 35.674953,
+    "longitude": 139.764359
+  },
+  {
+    "id": "dosanko-plaza-yurakucho",
+    "name": "北海道どさんこプラザ 有楽町店",
+    "aliases": [
+      "北海道どさんこプラザ",
+      "北海道アンテナショップ"
+    ],
+    "match": [
+      "どさんこプラザ"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-10-1 東京交通会館1階",
+    "officialUrl": "https://www.dosanko-plaza.jp/",
+    "description": "有楽町駅前の東京交通会館1階にある北海道のアンテナショップ。乳製品や海産物、菓子など、北海道の食品がそろいます。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "道内各地の食品や菓子、日本酒などを扱っています",
+      "イートインコーナーも設けられています"
+    ],
+    "latitude": 35.674953,
+    "longitude": 139.764359
+  },
+  {
+    "id": "wakayama-kishukan",
+    "name": "わかやま紀州館",
+    "aliases": [
+      "和歌山県アンテナショップ"
+    ],
+    "match": [
+      "わかやま紀州館"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-10-1 東京交通会館地下1階",
+    "officialUrl": "https://kishukan.com/",
+    "description": "東京交通会館の地下1階にある和歌山県のアンテナショップ。県の特産品の販売と観光案内を行っています。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "梅干しやみかんの加工品など、和歌山の特産品が並びます",
+      "イートインコーナーで和歌山ならではの商品を味わえます"
+    ],
+    "latitude": 35.674953,
+    "longitude": 139.764359
+  },
+  {
+    "id": "ikiiki-toyamakan",
+    "name": "いきいき富山館",
+    "aliases": [
+      "富山県アンテナショップ"
+    ],
+    "match": [
+      "いきいき富山館"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町2-10-1 東京交通会館地下1階",
+    "officialUrl": "https://toyamakan.jp/",
+    "description": "東京交通会館の地下1階にある富山県のアンテナショップ。富山の食品や地酒などを扱っています。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "富山の海産物や菓子、地酒などを買えます",
+      "日本橋にも富山県のアンテナショップ「日本橋とやま館」があります"
+    ],
+    "latitude": 35.674953,
+    "longitude": 139.764359
+  },
+  {
+    "id": "kagoshima-yurakukan",
+    "name": "かごしま遊楽館",
+    "aliases": [
+      "鹿児島県アンテナショップ"
+    ],
+    "match": [
+      "かごしま遊楽館"
+    ],
+    "areaId": "yurakucho-hibiya",
+    "address": "東京都千代田区有楽町1-6-4 千代田ビル1〜3階",
+    "officialUrl": "https://www.pref.kagoshima.jp/yurakukan/",
+    "description": "有楽町駅の日比谷口側にある鹿児島県のアンテナショップ。物産の販売や観光案内のほか、飲食店も入っています。",
+    "category": "アンテナショップ",
+    "highlights": [
+      "1階の「さつまいもの館」で鹿児島の食品や焼酎を買えます",
+      "1階の観光案内コーナーで旅の相談ができます"
+    ],
+    "latitude": 35.673889,
+    "longitude": 139.760788
+  },
+  {
+    "id": "teppozu-inari-jinja",
+    "name": "鐵砲洲稲荷神社",
+    "aliases": [
+      "鉄砲洲稲荷神社",
+      "鐵砲洲稲荷"
+    ],
+    "match": [
+      "鐵砲洲稲荷神社",
+      "鉄砲洲稲荷神社"
+    ],
+    "areaId": "higashi-ginza",
+    "address": "東京都中央区湊1-6-7",
+    "description": "中央区湊に鎮座する神社。毎年1月の第2日曜日に行われる「寒中水浴大会」で知られています。",
+    "category": "寺社",
+    "highlights": [
+      "社殿や神楽殿など昭和初期の建造物が区民有形文化財に登録されています",
+      "「寒中水浴大会」では氷柱を浮かべた水槽に入って一年の無病息災を願います"
+    ],
+    "latitude": 35.672367,
+    "longitude": 139.780075
   }
 ]
