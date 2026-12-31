@@ -8,13 +8,14 @@ export const navItems = [
   { href: "/events/this-weekend/", label: "今週末" },
   { href: "/events/upcoming/", label: "これから" },
   { href: "/spots/", label: "スポット" },
+  { href: "/restaurants/", label: "飲食店" },
   { href: "/articles/", label: "新着記事" },
   { href: "/areas/", label: "エリア" },
   { href: "/search/", label: "検索" },
 ]
 
 export const Header = () => (
-  <header className="site-header">
+  <header className="site-header" data-nav="header">
     <div className="site-header__inner">
       <Link href="/" className="site-logo" aria-label={`${siteName} トップ`}>
         <span className="site-logo__en">{siteNameEn.toUpperCase()}</span>
@@ -41,7 +42,7 @@ export const Main = ({ children }: { children: ReactNode }) => (
 )
 
 export const Footer = () => (
-  <footer className="site-footer">
+  <footer className="site-footer" data-nav="footer">
     <div className="site-footer__inner">
       <p className="site-footer__logo">{siteNameEn.toUpperCase()}</p>
       <ul className="site-footer__links">
@@ -55,9 +56,6 @@ export const Footer = () => (
         </li>
         <li>
           <Link href="/stations/">駅から探す</Link>
-        </li>
-        <li>
-          <Link href="/restaurants/">飲食店</Link>
         </li>
         <li>
           <Link href="/tags/">タグ一覧</Link>

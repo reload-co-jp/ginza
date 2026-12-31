@@ -20,14 +20,17 @@ export const Section = ({
   eyebrow,
   title,
   more,
+  nav,
   children,
 }: {
   eyebrow?: string
   title: string
   more?: ReactNode
+  /** クリック計測で使う置き場所の名前。省略時は eyebrow。 */
+  nav?: string
   children: ReactNode
 }) => (
-  <section className="section">
+  <section className="section" data-nav={nav ?? eyebrow}>
     <div className="section__head">
       <div>
         {eyebrow && <p className="section__eyebrow">{eyebrow}</p>}

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { PageAd, TransitionOverlay } from "@/components/elements/ad"
 import { Footer, Header, Main, navItems } from "@/components/elements/layout"
+import { LinkTracker } from "@/components/elements/link-tracker"
 import { jsonLdScript } from "@/lib/json-ld"
 import {
   absoluteUrl,
@@ -106,6 +107,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
         <PageAd />
       </Main>
       <Footer />
+      <LinkTracker />
       <TransitionOverlay
         labels={{ label: "広告", close: "閉じる", top: "トップへ" }}
         links={navItems}

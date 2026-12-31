@@ -216,8 +216,15 @@ export const getEventBadge = (event: ArticleEvent, today: string): string => {
 
 // ---- related ----
 
-/** タグの一致数が多い順、同数なら新しい順。 */
-export const getRelatedArticles = (article: Article, limit = 6): Article[] =>
+/**
+ * タグの一致数が多い順、同数なら新しい順。
+ * today を渡すと、終了したイベントを後ろに回す。
+ */
+export const getRelatedArticles = (
+  article: Article,
+  limit = 6,
+  today?: string
+): Article[] =>
   getAllArticles()
     .filter((c) => c.slug !== article.slug)
     .map((c) => ({
@@ -225,9 +232,16 @@ export const getRelatedArticles = (article: Article, limit = 6): Article[] =>
       score:
         c.tagIds.filter((id) => article.tagIds.includes(id)).length +
         (c.areaId === article.areaId ? 0.5 : 0),
+      ended:
+        today && c.event && getEventStatus(c.event, today) === "ended" ? 1 : 0,
     }))
     .filter((c) => c.score >= 1)
-    .sort((a, b) => b.score - a.score || byPublishedDesc(a.article, b.article))
+    .sort(
+      (a, b) =>
+        a.ended - b.ended ||
+        b.score - a.score ||
+        byPublishedDesc(a.article, b.article)
+    )
     .slice(0, limit)
     .map((c) => c.article)
 

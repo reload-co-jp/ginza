@@ -122,11 +122,21 @@ export const getSameSpotArticles = (
     .slice(0, limit)
 }
 
-const hasCoords = (x: {
-  latitude?: number
-  longitude?: number
-}): x is { latitude: number; longitude: number } =>
+type Point = { latitude: number; longitude: number }
+
+const hasCoords = (x: Partial<Point>): x is Point =>
   x.latitude != null && x.longitude != null
+
+/** 会場の位置。記事に緯度経度がなければ、会場のスポットの位置を使う。 */
+export const getArticlePoint = (article: Article): Point | undefined => {
+  const place =
+    article.event && hasCoords(article.event)
+      ? article.event
+      : getArticleSpot(article)
+  return place && hasCoords(place)
+    ? { latitude: place.latitude, longitude: place.longitude }
+    : undefined
+}
 
 /** スポットへのアクセス（最寄り駅と徒歩の目安）。 */
 export const getSpotAccess = (spot: Spot): string[] => {
@@ -143,26 +153,29 @@ export const isRestaurant = (spot: Spot) => spot.category === "飲食店"
 export const getSpotLabel = (spot: Spot) =>
   isRestaurant(spot) ? spot.name : `${spot.name}のイベント`
 
-const nearest = (spot: Spot, limit: number, include: (s: Spot) => boolean) => {
-  if (!hasCoords(spot)) return []
-  return spots
-    .filter(
-      (s): s is Spot & { latitude: number; longitude: number } =>
-        s.id !== spot.id && hasCoords(s) && include(s)
-    )
-    .map((s) => ({ ...s, meters: distanceMeters(spot, s) }))
+const nearest = (point: Point, limit: number, include: (s: Spot) => boolean) =>
+  spots
+    .filter((s): s is Spot & Point => hasCoords(s) && include(s))
+    .map((s) => ({ ...s, meters: distanceMeters(point, s) }))
     .sort((a, b) => a.meters - b.meters)
     .slice(0, limit)
     .map((s) => ({ ...s, minutes: walkMinutes(s.meters) }))
-}
 
 /** 近くのスポット（飲食店を除く。距離の近い順）。 */
 export const getNearbySpots = (spot: Spot, limit = 6) =>
-  nearest(spot, limit, (s) => !isRestaurant(s))
+  hasCoords(spot)
+    ? nearest(spot, limit, (s) => s.id !== spot.id && !isRestaurant(s))
+    : []
 
 /** 近くの飲食店（距離の近い順）。 */
 export const getNearbyRestaurants = (spot: Spot, limit = 6) =>
-  nearest(spot, limit, isRestaurant)
+  hasCoords(spot)
+    ? nearest(spot, limit, (s) => s.id !== spot.id && isRestaurant(s))
+    : []
+
+/** 地点から近い飲食店（距離の近い順）。 */
+export const getRestaurantsNearPoint = (point: Point, limit = 6) =>
+  nearest(point, limit, isRestaurant)
 
 /** スポットの周辺（maxMeters 以内）で開催中・開催予定のイベント。スポット自身の記事は除く。 */
 export const getEventsNearSpot = (
