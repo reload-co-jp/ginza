@@ -39,7 +39,7 @@ const Page = () => {
 
   return (
     <div id="content">
-      <section className="hero">
+      <section className="hero" data-nav="hero">
         <div className="hero__text">
           <p className="hero__date">{formatJaDate(today, true)}の銀座</p>
           <h1 className="hero__title">

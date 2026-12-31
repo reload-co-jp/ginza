@@ -164,24 +164,28 @@ const Page = async ({ params }: Props) => {
         }
       />
 
-      <Section eyebrow="Now on" title={`${spot.name}で開催中のイベント`}>
-        <ArticleGrid
-          articles={ongoing}
-          today={today}
-          eagerCount={3}
-          emptyMessage={`現在${spot.name}で開催中のイベント記事はありません。周辺のイベントは下の「${spot.name}周辺のイベント」をご覧ください。`}
-        />
-      </Section>
-      <Section
-        eyebrow="Coming soon"
-        title={`${spot.name}でこれから始まるイベント`}
-      >
-        <ArticleGrid
-          articles={upcoming}
-          today={today}
-          emptyMessage={`${spot.name}で開催予定のイベント記事はありません。`}
-        />
-      </Section>
+      {listed.length > 0 && (
+        <>
+          <Section eyebrow="Now on" title={`${spot.name}で開催中のイベント`}>
+            <ArticleGrid
+              articles={ongoing}
+              today={today}
+              eagerCount={3}
+              emptyMessage={`現在${spot.name}で開催中のイベント記事はありません。周辺のイベントは下の「${spot.name}周辺のイベント」をご覧ください。`}
+            />
+          </Section>
+          <Section
+            eyebrow="Coming soon"
+            title={`${spot.name}でこれから始まるイベント`}
+          >
+            <ArticleGrid
+              articles={upcoming}
+              today={today}
+              emptyMessage={`${spot.name}で開催予定のイベント記事はありません。`}
+            />
+          </Section>
+        </>
+      )}
       {news.length > 0 && (
         <Section eyebrow="News" title={`${spot.name}のニュース`}>
           <ArticleGrid articles={news} today={today} />

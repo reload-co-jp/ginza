@@ -17,7 +17,11 @@ export const Breadcrumbs = ({ items }: { items: Item[] }) => {
     })),
   }
   return (
-    <nav className="breadcrumbs" aria-label="パンくずリスト">
+    <nav
+      className="breadcrumbs"
+      aria-label="パンくずリスト"
+      data-nav="breadcrumbs"
+    >
       <ol>
         {all.map((item, i) => (
           <li key={i}>

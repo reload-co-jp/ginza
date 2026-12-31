@@ -5,7 +5,9 @@ import { marked } from "marked"
 import { InArticleAd } from "@/components/elements/ad"
 import { ArticleGrid } from "@/components/elements/article-card"
 import { Breadcrumbs } from "@/components/elements/breadcrumbs"
+import { NextReads } from "@/components/elements/next-reads"
 import { Section } from "@/components/elements/page-header"
+import { SpotList } from "@/components/elements/spot-list"
 import {
   getAllArticles,
   getAreaById,
@@ -25,6 +27,11 @@ import { formatDateRange, formatDotDate, getToday } from "@/lib/date"
 import { googleMapsUrl, PlaceMap } from "@/components/elements/place-map"
 import { ShareButtons } from "@/components/elements/share-buttons"
 import { jsonLdScript, toOffer, toPostalAddress } from "@/lib/json-ld"
+import {
+  getArticleHubLinks,
+  getNextReads,
+  getRestaurantsNearArticle,
+} from "@/lib/recommend"
 import { absoluteUrl, siteName } from "@/lib/site"
 import { getArticleSpot, getSameSpotArticles } from "@/lib/spots"
 
@@ -95,10 +102,20 @@ const Page = async ({ params }: Props) => {
   const tags = getArticleTags(article)
   const area = getAreaById(article.areaId)
   const spot = getArticleSpot(article)
-  const sameSpot = getSameSpotArticles(article, today)
-  const related = getRelatedArticles(article, 6 + sameSpot.length)
-    .filter((a) => !sameSpot.some((b) => b.slug === a.slug))
+  const isEnded =
+    article.event != null && getEventStatus(article.event, today) === "ended"
+  // 同じ記事を1ページに何度も出さないよう、上に出したものは下の一覧から除く
+  const nextReads = getNextReads(article, today)
+  const shown = new Set(nextReads.map((r) => r.article.slug))
+  const sameSpot = getSameSpotArticles(article, today, 6 + shown.size)
+    .filter((a) => !shown.has(a.slug))
     .slice(0, 6)
+  for (const a of sameSpot) shown.add(a.slug)
+  const related = getRelatedArticles(article, 6 + shown.size, today)
+    .filter((a) => !shown.has(a.slug))
+    .slice(0, 6)
+  const restaurants = getRestaurantsNearArticle(article)
+  const hubLinks = getArticleHubLinks(article, today)
   const sources = getArticleLinkSources(article)
   const event = article.event
   const publishedIso = getArticlePublishedIso(article)
@@ -224,6 +241,14 @@ const Page = async ({ params }: Props) => {
         </p>
       </header>
 
+      {isEnded && (
+        <NextReads
+          title="このイベントは終了しました。これから行けるイベントはこちら"
+          items={nextReads}
+          today={today}
+        />
+      )}
+
       <figure className="article__figure">
         <img
           src={image.src}
@@ -252,7 +277,7 @@ const Page = async ({ params }: Props) => {
       </figure>
 
       {event && (
-        <aside className="event-box" aria-label="開催概要">
+        <aside className="event-box" aria-label="開催概要" data-nav="event_box">
           <h2 className="event-box__title">開催概要</h2>
           <dl className="event-box__list">
             <dt>期間</dt>
@@ -303,6 +328,14 @@ const Page = async ({ params }: Props) => {
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
+      {!isEnded && (
+        <NextReads
+          title="あわせて行きたいイベント"
+          items={nextReads}
+          today={today}
+        />
+      )}
+
       <ShareButtons
         url={articleUrl}
         title={article.title}
@@ -338,7 +371,7 @@ const Page = async ({ params }: Props) => {
       )}
 
       {tags.length > 0 && (
-        <ul className="tag-cloud article__tags">
+        <ul className="tag-cloud article__tags" data-nav="article_tags">
           {tags.map((tag) => (
             <li key={tag.id}>
               <Link href={`/tags/${tag.id}/`} className="tag-cloud__link">
@@ -361,17 +394,50 @@ const Page = async ({ params }: Props) => {
         </Section>
       )}
 
-      {related.length > 0 && (
-        <section className="section">
-          <div className="section__head">
-            <div>
-              <p className="section__eyebrow">Related</p>
-              <h2 className="section__title">あわせて読みたい</h2>
-            </div>
-          </div>
-          <ArticleGrid articles={related} today={today} />
-        </section>
+      {restaurants.length > 0 && (
+        <Section
+          eyebrow="Restaurants"
+          title="会場の近くの飲食店"
+          nav="article_restaurants"
+          more={<Link href="/restaurants/">ジャンルから探す →</Link>}
+        >
+          <SpotList spots={restaurants} />
+        </Section>
       )}
+
+      {related.length > 0 && (
+        <Section eyebrow="Related" title="あわせて読みたい">
+          <ArticleGrid articles={related} today={today} />
+        </Section>
+      )}
+
+      <Section
+        eyebrow="Explore"
+        title="ほかのイベントを探す"
+        more={<Link href="/events/">イベント一覧 →</Link>}
+      >
+        <ul className="tag-cloud">
+          {[
+            { href: "/events/today/", label: "今日行けるイベント" },
+            { href: "/events/this-weekend/", label: "今週末のイベント" },
+            ...hubLinks,
+            ...(area
+              ? [
+                  {
+                    href: `/areas/${area.id}/`,
+                    label: `${area.name}エリア`,
+                  },
+                ]
+              : []),
+          ].map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="tag-cloud__link">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </article>
   )
 }
